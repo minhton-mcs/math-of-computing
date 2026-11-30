@@ -2,9 +2,9 @@
 
 import pytest
 
-from optimizer_arena.landscapes import iter_landscapes
-from optimizer_arena.optimizers import iter_optimizers
-from optimizer_arena.problems import iter_problems
+from math_of_computing.landscapes import iter_landscapes
+from math_of_computing.optimizers import iter_optimizers
+from math_of_computing.problems import iter_problems
 
 EXPECTED_OPTIMIZERS = {
     "gd",

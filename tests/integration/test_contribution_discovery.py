@@ -12,9 +12,9 @@ def test_optimizer_and_landscape_registries_discover_domain_files(tmp_path) -> N
     source_root = Path(__file__).parents[2] / "src"
     copied_source = tmp_path / "src"
     shutil.copytree(source_root, copied_source)
-    package = copied_source / "optimizer_arena"
+    package = copied_source / "math_of_computing"
     (package / "optimizers" / "fixture.py").write_text(
-        '''from optimizer_arena.optimizers import register_optimizer
+        '''from math_of_computing.optimizers import register_optimizer
 
 class FixtureOptimizer:
     name = "fixture-optimizer"
@@ -26,7 +26,7 @@ register_optimizer(FixtureOptimizer())
         encoding="utf-8",
     )
     (package / "landscapes" / "fixture.py").write_text(
-        '''from optimizer_arena.landscapes import register_landscape
+        '''from math_of_computing.landscapes import register_landscape
 
 class FixtureLandscape:
     name = "fixture-landscape"
@@ -43,8 +43,8 @@ register_landscape(FixtureLandscape())
     environment["PYTHONPATH"] = str(copied_source)
     script = """
 import json
-from optimizer_arena.landscapes import iter_landscapes
-from optimizer_arena.optimizers import iter_optimizers
+from math_of_computing.landscapes import iter_landscapes
+from math_of_computing.optimizers import iter_optimizers
 print(json.dumps({
     "optimizers": [item.name for item in iter_optimizers()],
     "landscapes": [item.name for item in iter_landscapes()],

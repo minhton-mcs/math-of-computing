@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from optimizer_arena.core import StepContext, validated_vector
-from optimizer_arena.verification import check_gradient
+from math_of_computing.core import StepContext, validated_vector
+from math_of_computing.verification import check_gradient
 
 
 def test_validated_vector_copies_valid_float64_input() -> None:

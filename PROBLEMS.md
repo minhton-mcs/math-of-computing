@@ -1,6 +1,6 @@
 # Problem registry
 
-Each work package completes, registers, and tests its own file in `src/optimizer_arena/problems/`, with its statement and solution in `docs/problems/PXX.md`. The repository provides shared discovery, environment, checker, and experiment mechanisms; no work package owns another package's registrations or targeted tests.
+Each work package completes, registers, and tests its own file in `src/math_of_computing/problems/`, with its statement and solution in `docs/problems/PXX.md`. The repository provides shared discovery, environment, checker, and experiment mechanisms; no work package owns another package's registrations or targeted tests.
 
 Extension slots are independent unless a dependency is explicitly approved here.
 

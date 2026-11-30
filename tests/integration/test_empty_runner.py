@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 
-from optimizer_arena.verification.runner import main
+from math_of_computing.verification.runner import main
 
 
 def test_empty_all_runner_writes_failing_results(tmp_path) -> None:
@@ -25,15 +25,15 @@ def test_checker_cli_discovers_a_problem_file_in_a_fresh_process(tmp_path) -> No
     shutil.copytree(source_root, copied_source)
     module = (
         copied_source
-        / "optimizer_arena"
+        / "math_of_computing"
         / "problems"
         / "p99_fixture.py"
     )
     module.write_text(
-        '''from optimizer_arena.core import (
+        '''from math_of_computing.core import (
     AdversarialCase, CheckResult, InvariantResult, ProblemMetadata,
 )
-from optimizer_arena.problems import register_problem
+from math_of_computing.problems import register_problem
 
 class FixtureProblem:
     metadata = ProblemMetadata(
@@ -69,7 +69,7 @@ register_problem(FixtureProblem())
         [
             sys.executable,
             "-m",
-            "optimizer_arena.verification.runner",
+            "math_of_computing.verification.runner",
             "--problem",
             "P99",
             "--output",
@@ -96,13 +96,13 @@ def test_experiment_cli_discovers_an_experiment_file_in_a_fresh_process(
     shutil.copytree(source_root, copied_source)
     module = (
         copied_source
-        / "optimizer_arena"
+        / "math_of_computing"
         / "experiments"
         / "p99_fixture.py"
     )
     module.write_text(
-        '''from optimizer_arena.experiments import register_experiment
-from optimizer_arena.core import ExperimentResult
+        '''from math_of_computing.experiments import register_experiment
+from math_of_computing.core import ExperimentResult
 
 class FixtureExperiment:
     problem_id = "P99"
@@ -127,7 +127,7 @@ register_experiment(FixtureExperiment())
         [
             sys.executable,
             "-m",
-            "optimizer_arena.experiments.runner",
+            "math_of_computing.experiments.runner",
             "--problem",
             "P99",
             "--seed",

@@ -1,6 +1,6 @@
-# Optimizer Arena
+# Math of Computing
 
-Mathematics of Computing capstone, Topic 3: investigate when optimizer convergence theory predicts observed behavior and when it breaks. The repository will contain a NumPy/SciPy optimizer library, five test landscapes, reproducible experiments, and at least 20 machine-checkable mathematics problems.
+Math of Computing capstone, Topic 3: investigate when optimizer convergence theory predicts observed behavior and when it breaks. The repository will contain a NumPy/SciPy optimizer library, five test landscapes, reproducible experiments, and at least 20 machine-checkable mathematics problems.
 
 ## Team
 
@@ -42,14 +42,14 @@ uv run pytest
 uv run pytest -m "not compliance"
 
 # All implemented problem checkers; writes the required results file
-uv run arena-check --output results/checker_results.json
+uv run math-check --output results/checker_results.json
 
 # One problem
-uv run arena-check --problem P01 --output results/P01.json
+uv run math-check --problem P01 --output results/P01.json
 
 # All or one registered experiment
-uv run arena-experiment --all
-uv run arena-experiment --problem P01
+uv run math-experiment --all
+uv run math-experiment --problem P01
 ```
 
 Inside an activated pip environment, omit `uv run`. The all-checker command exits nonzero until the final problem count and all checks are satisfied. Targeted tests and single-problem runs remain useful during development.
@@ -60,12 +60,12 @@ Each member owns their module and targeted tests; no central registry edit or fi
 
 | Work | Folder guide |
 | --- | --- |
-| Optimizer | [`src/optimizer_arena/optimizers/`](src/optimizer_arena/optimizers/README.md) |
-| Landscape | [`src/optimizer_arena/landscapes/`](src/optimizer_arena/landscapes/README.md) |
-| Problem code | [`src/optimizer_arena/problems/`](src/optimizer_arena/problems/README.md) |
+| Optimizer | [`src/math_of_computing/optimizers/`](src/math_of_computing/optimizers/README.md) |
+| Landscape | [`src/math_of_computing/landscapes/`](src/math_of_computing/landscapes/README.md) |
+| Problem code | [`src/math_of_computing/problems/`](src/math_of_computing/problems/README.md) |
 | Problem statement and solution | `docs/problems/PXX.md` |
-| Numerical experiment | [`src/optimizer_arena/experiments/`](src/optimizer_arena/experiments/README.md) |
-| Shared gradient and problem checks | [`src/optimizer_arena/verification/`](src/optimizer_arena/verification/README.md) |
+| Numerical experiment | [`src/math_of_computing/experiments/`](src/math_of_computing/experiments/README.md) |
+| Shared gradient and problem checks | [`src/math_of_computing/verification/`](src/math_of_computing/verification/README.md) |
 
 The nine optimizer names and eight anchor IDs already have named draft files. Complete a file in place and add its matching `register_*` call once. Draft problems use status `draft`, which the registry refuses to register.
 
@@ -74,8 +74,8 @@ The nine optimizer names and eight anchor IDs already have named draft files. Co
 uv run pytest tests/unit/test_<module>.py tests/integration/test_<problem>.py
 
 # One registered problem and experiment
-uv run arena-check --problem PXX --output results/PXX.json
-uv run arena-experiment --problem PXX --output results/PXX_experiment.json
+uv run math-check --problem PXX --output results/PXX.json
+uv run math-experiment --problem PXX --output results/PXX_experiment.json
 ```
 
 ## Navigate
@@ -87,4 +87,4 @@ uv run arena-experiment --problem PXX --output results/PXX_experiment.json
 - [Discovery log](docs/DISCOVERY_LOG.md): shared synthesis of evidence, dead ends, findings, and cross-domain insight.
 - [Lecturer brief](docs/Capstone_Project_Topics.pdf): authoritative course source.
 
-Implementation lives under `src/optimizer_arena`; tests mirror its modules under `tests`. Final outputs belong in `results`, `report`, and `presentation`.
+Implementation lives under `src/math_of_computing`; tests mirror its modules under `tests`. Final outputs belong in `results`, `report`, and `presentation`.
