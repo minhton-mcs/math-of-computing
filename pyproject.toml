@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optimizer-arena"
+version = "0.1.0"
+description = "NumPy/SciPy optimizer capstone with machine-checkable mathematics problems"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-timeout>=2.3",
+]
+
+[project.scripts]
+arena-check = "optimizer_arena.verification.runner:main"
+arena-experiment = "optimizer_arena.experiments.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"optimizer_arena.optimizers" = ["README.md"]
+"optimizer_arena.landscapes" = ["README.md"]
+"optimizer_arena.problems" = ["README.md"]
+"optimizer_arena.experiments" = ["README.md"]
+"optimizer_arena.verification" = ["README.md"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+  "compliance: final project-wide requirements; intentionally red until the project is complete",
+]

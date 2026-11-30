@@ -1,0 +1,33 @@
+# Problem registry
+
+Each work package completes, registers, and tests its own file in `src/optimizer_arena/problems/`, with its statement and solution in `docs/problems/PXX.md`. The repository provides shared discovery, environment, checker, and experiment mechanisms; no work package owns another package's registrations or targeted tests.
+
+Extension slots are independent unless a dependency is explicitly approved here.
+
+| ID | Owner | Type | Dependency | Optimizer(s) | Landscape | Question / expected result | Reference |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | A | Anchor | Independent | GD | Quadratic | Derive `eta*=2/(L+mu)` and parameter contraction `(kappa-1)/(kappa+1)`; measured rate within ±1%. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
+| P02 | A | Anchor | Independent | Heavy-ball | Quadratic | Derive Polyak parameters and asymptotic rate `(sqrt(kappa)-1)/(sqrt(kappa)+1)`. | Lecturer PDF; [Polyak 1964](https://doi.org/10.1016/0041-5553(64)90137-5) |
+| P03 | A | Anchor | Independent | GD | Quadratic | Classify the spectral stability boundary and demonstrate divergence for `eta>2/L` with an excited unstable mode. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
+| P04 | A | Anchor | Independent | GD | Quadratic | Verify `f(x_next) <= f(x) - eta/2 ||grad f(x)||^2` for `eta<=1/L`. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
+| P05 | A | Extension | Independent | Nesterov |  |  |  |
+| P06 | B | Anchor | Independent | Adam |  | Prove and check first-moment bias correction under a stationary gradient mean. | Lecturer PDF; [Kingma & Ba](https://arxiv.org/abs/1412.6980) |
+| P07 | B | Extension | Independent | AdaGrad |  |  |  |
+| P08 | B | Extension | Independent | AdamW |  |  |  |
+| P09 | B | Extension | Independent | AdaGrad, Adam, AdamW |  |  |  |
+| P10 | C | Extension | Independent | AMSGrad |  |  |  |
+| P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | Reproduce Adam drift toward `+1` although the optimum is `-1`, and the paper's AMSGrad remedy. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
+| P12 | C | Extension | Independent | AMSGrad |  |  |  |
+| P13 | C | Extension | Independent | AMSGrad |  |  |  |
+| P14 | D | Extension | Independent | RMSProp |  |  |  |
+| P15 | D | Extension | Independent | RMSProp |  |  |  |
+| P16 | D | Extension | Independent | RMSProp |  |  |  |
+| P17 | D | Anchor | WP A: GD | GD | Small MLP | Measure Hessian sharpness by HVP/power iteration and test its approach to about `2/eta`. | Lecturer PDF; [Cohen et al.](https://arxiv.org/abs/2103.00065) |
+| P18 | E | Extension | Independent | SGD |  |  |  |
+| P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | Solve `Sigma=A Sigma A^T + eta^2 C/B` independently with the discrete Lyapunov equation. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
+| P20 | E | Extension | Independent | SGD |  |  |  |
+| P21 | E | Extension | Independent | SGD |  |  |  |
+
+## Coverage gate
+
+The final registry must exercise all nine optimizers and all five required landscapes meaningfully. The eight anchors cover GD, heavy-ball, Adam, AMSGrad, SGD, Quadratic, Small MLP, and the Reddi online problem. Extension approval must close Nesterov, AdaGrad, RMSProp, AdamW, Logistic regression, and Rosenbrock coverage without duplicating an anchor.

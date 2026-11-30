@@ -1,0 +1,81 @@
+# Shared interfaces
+
+The interfaces live in `optimizer_arena.core`. Adapters validate inputs at the seam and keep implementation details local.
+
+## Common numerical contract
+
+- Parameters are one-dimensional, finite `numpy.float64` arrays. Adapters return fresh arrays and never mutate caller input.
+- Shapes, domains, hyperparameters, and non-finite values are validated explicitly; invalid implementation inputs raise `ValueError`.
+- Seeds are integers consumed through `numpy.random.Generator`, never ambient global randomness.
+- A stochastic/online context is sampled once per optimizer step. Every loss/gradient evaluation during that step sees the identical context.
+- Central differences use `(f(x+h e_i)-f(x-h e_i))/(2h)`, normally `h=1e-5`. Let `s=max(||g||,||g_fd||)`: when `s>=1e-8`, require relative error `||g-g_fd||/s < 1e-6`; otherwise require absolute error `<1e-10`.
+
+## Optimizer
+
+```python
+state = optimizer.initialize(params)
+result = optimizer.step(params, state, gradient_fn, context, action=None)
+```
+
+`initialize` produces zero-based state with the same parameter geometry. The first `step` has `context.step == 1`. `StepResult` contains new parameters, new state, and diagnostics. `action` is an optional mapping of validated per-step hyperparameter overrides used by the environment.
+
+Algorithm conventions:
+
+- Heavy-ball stores velocity and applies `v_t=beta*v_(t-1)-eta*g(x_t)`, `x_(t+1)=x_t+v_t`.
+- Nesterov uses the same velocity convention and evaluates the gradient at `x_t+beta*v_(t-1)`.
+- AdaGrad/RMSProp/Adam-family epsilon is added outside the square root.
+- Adam and AdamW bias-correct first and second moments. AdamW applies decoupled shrinkage `(1-eta*weight_decay)*x` outside the gradient moments.
+- P11 names and implements the original Reddi AMSGrad algorithm/configuration exactly. Any later bias-corrected variant receives a distinct configuration name and cannot silently replace the anchor method.
+- SGD is a separate stateless adapter whose gradient is stochastic only through the frozen context.
+
+Optimizers propose an update. The environment applies a supported landscape projection afterward, so unconstrained adapters contain no projection branch.
+
+## Landscape capabilities
+
+Every `Landscape` provides:
+
+```python
+params = landscape.initialize(seed)
+value = landscape.loss(params, context)
+gradient = landscape.grad(params, context)
+```
+
+`HvpLandscape` additionally provides `hvp(params, vector, context)`. `ProjectedLandscape` provides deterministic `project(params)`. Reddi uses interval projection; ordinary landscapes do not implement the projection capability. An MLP owns its flat-vector packing scheme and documents parameter slices.
+
+Every registered landscape also supplies small deterministic gradient-check cases. HVP implementations are checked against an independent dense Hessian or finite differences of the handwritten gradient, within a problem-specific stated tolerance.
+
+## Optimization environment
+
+`OptimizationEnvironment` accepts an optimizer and landscape adapter instead of constructing them. `reset(seed)` initializes the iterate, optimizer state, and its `numpy.random.Generator`. `step(action)` asks the injected context factory for one context, freezes it for that step, calls the optimizer, applies projection if supported, stores internal optimizer state, and returns the new iterate, loss, and diagnostics.
+
+The public environment state is the iterate required by the brief. Momentum/moment state remains internal but is exposed in diagnostics for verification; therefore callers must not assume the iterate alone is a Markov state for adaptive optimizers.
+
+## Problem
+
+```python
+task = problem.generate(seed)
+reference = problem.reference_solution(task)
+edge_cases = problem.adversarial_cases()
+result = problem.check(submission, task)
+wrong = problem.incorrect_submissions(task)
+```
+
+`ProblemMetadata` declares ID, owner, type, dependencies, optimizer/landscape coverage, source, invariant names, regular instance count, and status. Status is `draft` while the file has no registration call, `implemented` for a runnable problem under review, and `verified` only after the completion gate passes. `AdversarialCase` declares its category and expected task. Invalid submissions return a failed `CheckResult`; they do not crash the all-checker runner.
+
+`CheckResult` contains `passed`, score in `[0,1]`, per-invariant `InvariantResult` values, case ID, checker runtime, and optional diagnostics. Expected answers must come from formulas or numerical references independent of the candidate implementation.
+
+## Registries and results
+
+Optimizer, landscape, problem, and experiment registries reject objects that do not satisfy their runtime interface and reject duplicate names/IDs. The problem registry also rejects `draft` metadata. Templates, draft files, and proposal-only rows have no registration call.
+
+### Runtime discovery contract
+
+Registration is decentralized. A work package edits or adds a file directly in `optimizers`, `landscapes`, `problems`, or `experiments`. The same file invokes the corresponding `register_*` function once when complete; owners do not edit registry dictionaries, runners, or a central import list.
+
+Registry reads (`get_*` and `iter_*`) automatically import domain modules recursively before returning. Discovery is deterministic by module name and idempotent within a Python process. Draft and template modules are safe to import because they do not register. Import, invalid-interface, draft-registration, and duplicate-registration errors are surfaced rather than silently skipped.
+
+Member-owned targeted tests must prove the adapter contract and registration. Project integration tests separately prove that fresh-process checker and experiment CLIs discover runtime modules without manual imports.
+
+`arena-check` writes JSON with schema version, selected scope, summary, and per-case problem ID, seed/case label, pass/fail, score, invariants, measured runtime, and diagnostics. A full run exits nonzero when fewer than 20 verified problems exist or any case fails; a selected problem run is judged only on that problem.
+
+`arena-experiment` accepts `--all` or `--problem PXX`. An experiment result records seed, configuration, iteration/gradient budget, losses, convergence metrics, runtime, and method-specific diagnostics. Long experiment runs remain separate from checker execution.
