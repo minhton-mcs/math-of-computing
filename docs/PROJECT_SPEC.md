@@ -84,6 +84,20 @@ The formulas' assumptions, tolerances, and adversarial interpretations belong in
 | D | RMSProp | MLP, backprop, HVP and sharpness | P14–P17 (4) |
 | E | SGD | Rosenbrock, stochastic quadratic and Lyapunov analysis | P18–P21 (4) |
 
+### Lecturer-PDF edge-case ownership
+
+The four topic-level edge cases on page 6 of the lecturer PDF are mandatory
+adversarial cases in the named problem; they are not satisfied merely by the
+general R4 gate. The problem owner owns the corresponding task, independent
+reference answer, checker behavior, and worked-solution discussion.
+
+| PDF edge case | Package | Problem | Required treatment |
+| --- | --- | --- | --- |
+| `kappa = 10^6` | A | P01 | Check the optimal GD step and contraction on `H = diag(1, 10^6)` without estimating the rate from an impractically long trajectory. |
+| `mu = 0` | A | P01 | Classify the loss of strong convexity: `kappa` and the unique minimax step are not defined as in the strongly convex theorem, and uniform linear parameter contraction disappears. |
+| Near-saddle higher-order landscape | D | P17 | Use the fixed one-hidden-unit MLP saddle case to show that the edge-of-stability conclusion is not applicable to a trajectory trapped at a saddle. |
+| Heavy-tailed gradient noise | E | P19 | Use Cauchy gradient noise to classify the stationary covariance as undefined rather than forcing the finite-covariance Lyapunov formula. |
+
 Each owner proposes, derives, implements, checks, documents, and defends their problems. The repository scaffold already supplies shared discovery, environment, checker, and experiment mechanisms; every package registers and tests its own work.
 
 The total problem allocation is A–E = 5/4/4/4/4. In Week 1, C completes the three independent AMSGrad extensions P10, P12, and P13; its interdependent Reddi anchor P11 remains in Week 2. P13 is a proposal slot and requires an approved question, landscape, and primary reference before implementation.
