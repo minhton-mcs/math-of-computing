@@ -15,10 +15,10 @@ Extension slots are independent unless a dependency is explicitly approved here.
 | P07 | B | Extension | Independent | AdaGrad |  |  |  |
 | P08 | B | Extension | Independent | AdamW |  |  |  |
 | P09 | B | Extension | Independent | AdaGrad, Adam, AdamW |  |  |  |
-| P10 | C | Extension | Independent | AMSGrad |  |  |  |
+| P10 | C | Extension | Independent | AMSGrad | Reddi online / synthetic | *(Proposal)* Prove $\Gamma_{t+1} \succeq 0$ under non-increasing $\alpha_t$ and derive exact early-spike lock-in threshold $c_{\text{crit}} = \sqrt{1-\beta_2}\,S$. | [Reddi et al. (2018)](https://openreview.net/references/pdf?id=HJRTlSAPf) Sec. 3 Eq. (2), Sec. 4 Alg. 2 |
 | P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | Reproduce Adam drift toward `+1` although the optimum is `-1`, and the paper's AMSGrad remedy. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
-| P12 | C | Extension | Independent | AMSGrad |  |  |  |
-| P13 | C | Extension | Independent | AMSGrad |  |  |  |
+| P12 | C | Extension | Independent | AMSGrad | Reddi online / bounded box | *(Proposal)* Verify Theorem 4 regret bound and Lemma 2 preconditioned-momentum bound on $d$-D separable convex sequences; classify $\gamma \ge 1$ breakdown. | [Reddi et al. (2018)](https://openreview.net/references/pdf?id=HJRTlSAPf) Sec. 4 Thm. 4, App. D Lemma 2 |
+| P13 | C | Extension | Independent | AMSGrad | Bounded box vs. $\ell_2$-ball | *(Proposal)* Solve exact $\sqrt{\hat{V}_t}$-weighted projection via KKT secular equation; verify Lemma 4 non-expansiveness and expose Euclidean-projection violation on anisotropic $\ell_2$-balls. | [Reddi et al. (2018)](https://openreview.net/references/pdf?id=HJRTlSAPf) Sec. 4 Alg. 2, App. G Lemma 4 |
 | P14 | D | Extension | Independent | RMSProp |  |  |  |
 | P15 | D | Extension | Independent | RMSProp |  |  |  |
 | P16 | D | Extension | Independent | RMSProp |  |  |  |
