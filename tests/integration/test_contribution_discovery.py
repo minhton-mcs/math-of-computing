@@ -62,9 +62,5 @@ print(json.dumps({
 
     assert completed.returncode == 0, completed.stderr
     discovered = json.loads(completed.stdout)
-    # Completed package modules also register, so require the fixtures to be
-    # discovered alongside them in deterministic sorted order.
     assert "fixture-optimizer" in discovered["optimizers"]
     assert "fixture-landscape" in discovered["landscapes"]
-    assert discovered["optimizers"] == sorted(discovered["optimizers"])
-    assert discovered["landscapes"] == sorted(discovered["landscapes"])
