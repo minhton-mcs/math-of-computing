@@ -18,6 +18,10 @@ def test_empty_all_runner_writes_failing_results(tmp_path, monkeypatch) -> None:
     assert exit_code == 1
     assert results["summary"]["passed"] is False
     assert results["summary"]["registered_problems"] == 0
+    assert results["summary"]["required_verified_problems"] == 8
+    assert results["summary"]["missing_verified_anchors"] == [
+        "P01", "P02", "P03", "P04", "P06", "P11", "P17", "P19"
+    ]
 
 
 def test_checker_cli_discovers_a_problem_file_in_a_fresh_process(tmp_path) -> None:

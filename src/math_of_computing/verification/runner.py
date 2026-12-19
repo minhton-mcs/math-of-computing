@@ -1,4 +1,4 @@
-"""Run reference submissions through every registered problem checker."""
+"""Check the eight required anchors or one explicitly selected problem."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from math_of_computing.problems.registry import get_problem, iter_problems
 
 SCHEMA_VERSION = 1
 CHECKER_LIMIT_SECONDS = 10.0
+REQUIRED_ANCHORS = frozenset({"P01", "P02", "P03", "P04", "P06", "P11", "P17", "P19"})
 
 
 def _jsonable(value: Any) -> Any:
@@ -69,7 +70,13 @@ def _run_case(problem, task: Any, case_id: str, seed: int | None) -> dict[str, A
 
 
 def run(problem_id: str | None = None) -> dict[str, Any]:
-    problems = (get_problem(problem_id),) if problem_id else iter_problems()
+    if problem_id is not None:
+        problems = (get_problem(problem_id),)
+    else:
+        problems = tuple(
+            p for p in iter_problems()
+            if p.metadata.kind == "anchor" and p.metadata.problem_id in REQUIRED_ANCHORS
+        )
     entries: list[dict[str, Any]] = []
     for problem in problems:
         cases = [
@@ -89,9 +96,9 @@ def run(problem_id: str | None = None) -> dict[str, Any]:
             }
         )
 
-    verified_count = sum(entry["status"] == "verified" for entry in entries)
-    selected_run = problem_id is not None
-    complete = selected_run or verified_count >= 20
+    verified = {entry["problem_id"] for entry in entries if entry["status"] == "verified"}
+    missing = REQUIRED_ANCHORS - verified if problem_id is None else set()
+    complete = not missing
     passed = bool(entries) and complete and all(entry["passed"] for entry in entries)
     return {
         "schema_version": SCHEMA_VERSION,
@@ -100,8 +107,9 @@ def run(problem_id: str | None = None) -> dict[str, Any]:
         "summary": {
             "passed": passed,
             "registered_problems": len(entries),
-            "verified_problems": verified_count,
-            "required_verified_problems": 20,
+            "verified_problems": len(verified),
+            "required_verified_problems": len(REQUIRED_ANCHORS) if problem_id is None else 0,
+            "missing_verified_anchors": sorted(missing),
             "total_cases": sum(len(entry["cases"]) for entry in entries),
         },
         "problems": entries,

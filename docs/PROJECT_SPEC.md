@@ -1,47 +1,23 @@
-# Project specification
+# Project specification · Topic 3, Optimizer Arena
 
-Labels used below:
+Use the [lecturer brief](Capstone_Project_Topics.pdf) for the course rules (pp. 1–3) and Topic 3 (p. 6). The project counts for 30% of the course. Each group selects a different topic. The default group size is 3–4. The lecturer approved a five-member team and the additional SGD adapter.
 
-- **Required:** stated in `Capstone_Project_Topics.pdf`.
-- **Approved:** lecturer-approved team exception reported by the team.
-- **Project decision:** the team's implementation policy.
+## Current scope
+
+The team reported a scope update on 19 December 2026. Only the [eight Topic 3 anchors](../PROBLEMS.md) are required. The discovery log remains required and cross-domain hooks are optional. The bundled PDF still gives the original 20-problem minimum and cross-domain requirement. Apply the update to the project plan and checks below. The remaining course requirements are unchanged.
 
 ## Goal and artefact
 
-**Required:** Answer: _When does convergence theory predict what optimizers actually do, and when does it break?_
+**Research question** — _When does convergence theory predict what optimizers actually do, and when does it break?_
 
-Build these common-interface optimizers:
-
-| Optimizer | Core behavior |
-| --- | --- |
-| GD | Fixed step along the current full gradient. |
-| Heavy-ball | GD plus a velocity recurrence using the previous update. |
-| Nesterov | Momentum with the gradient evaluated at a look-ahead iterate. |
-| AdaGrad | Coordinatewise steps scaled by accumulated squared gradients. |
-| RMSProp | Coordinatewise steps scaled by an exponential average of squared gradients. |
-| Adam | Bias-corrected exponential first and second moments. |
-| AdamW | Adam with weight decay decoupled from the gradient moments. |
-| AMSGrad | Adam-family update with a nondecreasing maximum second-moment scale. |
-| SGD | **Approved addition:** GD driven by a seeded stochastic gradient context. |
-
-Required landscapes:
-
-| Landscape | Required role |
-| --- | --- |
-| Quadratic | `f(x)=1/2 x^T Hx`, symmetric `H`, controlled `mu`, `L`, and `kappa=L/mu`; exact spectral answers. |
-| Rosenbrock | Nonconvex curved valley with analytic gradient, Hessian, and known minimizer. |
-| Logistic regression | Seeded synthetic/bundled data with handwritten gradient and Hessian structure. |
-| Small MLP | Handwritten forward/backward passes, HVPs, and sharpness measurement. |
-| Reddi online problem | Published convex sequence exposing Adam non-convergence and AMSGrad behavior. |
-
-A stochastic quadratic wrapper supports SGD analysis; it is not a sixth required landscape. The experiment runner supports multiple seeds and records convergence measurements; the environment exposes iterate state with hyperparameter actions.
+Build eight common-interface optimizers plus the approved SGD adapter and five landscapes. P19 also uses a stochastic quadratic wrapper. Benchmark across seeds, measure convergence rates, and expose the iterate as environment state with hyperparameter actions. See the [work package table](#work-packages) and [shared interfaces](INTERFACES.md).
 
 ## Ground rules
 
 - Numerical implementations use NumPy/SciPy, not PyTorch, JAX, TensorFlow, or autograd.
 - Every gradient is handwritten and verified by central differences in float64 with error below `1e-6`; the near-zero convention is in `INTERFACES.md`.
 - One full CPU training run takes at most 30 minutes; each checker takes at most 10 seconds.
-- Runs are offline. Data is seeded synthetic data or bundled data below 5 MB.
+- Runs are offline. Data is seeded synthetic data or bundled data below 5 MB. The PDF permits pretrained weight downloads only for optional bonus work. None are needed for Topic 3.
 - At least one topic setting is exactly solvable and checked against its closed form. Decreasing loss alone is not correctness evidence.
 
 ## Problem-set requirements
@@ -50,39 +26,40 @@ A stochastic quadratic wrapper supports SGD analysis; it is not a sixth required
 | --- | --- |
 | R1 | Closed-form or numeric answer with a stated tolerance; no manual grading. |
 | R2 | `check(submission, task)` returns pass/fail, score in `[0,1]`, and per-invariant results. |
-| R3 | At least two testable identities or inequalities. |
-| R4 | At least two adversarial variants; one is degenerate, ill-conditioned, or reasoning-breaking. |
+| R3 | Each problem declares at least two named, testable mathematical identities or inequalities. Report each result separately. |
+| R4 | Each problem has at least two distinct adversarial variants. At least one per problem is degenerate, ill-conditioned or designed to break a reasoning step. |
 | R5 | Changing seed/inputs produces at least 50 instances with one solution structure. |
 | R6 | Step-by-step worked solution; every step names its rule or fact. |
-| R7 | One compiled project discovery log with hypotheses, dead ends, insights, and a cross-domain connection. |
-| R8 | One command runs every checker on every instance and writes a results file. |
+| R7 | Compile one project discovery log with hypotheses, dead ends, evidence and insights. |
+| R8 | One command runs every required anchor checker on every instance and writes a results file. |
 
-Minimum scale: 20 problems, 20 checkers, 20 worked solutions, 40 invariants, 40 adversarial variants, and 1,000 regular instances. **Project decision:** adversarial cases are additional, yielding at least 1,040 total cases.
+Review R3 and R4 separately for every anchor. Each owner documents the named mathematical checks and adversarial inputs with expected outcomes in their problem statement.
+
+The eight anchors require eight checkers, eight worked solutions, at least 16 named invariants and 400 regular instances. Count at least two adversarial cases per anchor, for at least 416 cases overall. Run all additional cases supplied by each owner.
+
+Run `uv run math-check --output results/checker_results.json` for R8. Inspect `summary.missing_verified_anchors` and case totals. Every required ID must be a verified anchor and every case must pass. The experiment CLI accepts one seed per invocation. Keep separate files and record the configuration, iteration and gradient budgets, losses, rates, runtime and failure cases.
+
+```bash
+for seed in 0 1 2; do
+  uv run math-experiment --all --seed "$seed" --output "results/experiments-$seed.json"
+done
+```
+
+For R7, explain what the team expected, what happened and which assumptions account for the difference. Link findings to reproducible evidence in the [shared log](DISCOVERY_LOG.md).
 
 ## Anchor problems
 
-| ID | Owner | Result | Optimizer | Landscape | Dependency |
-| --- | --- | --- | --- | --- | --- |
-| P01 | A | Optimal GD `eta=2/(L+mu)` and rate `(kappa-1)/(kappa+1)`, measured within ±1%. | GD | Quadratic | Independent |
-| P02 | A | Polyak heavy-ball parameters and asymptotic rate `(sqrt(kappa)-1)/(sqrt(kappa)+1)`. | Heavy-ball | Quadratic | Independent |
-| P03 | A | GD unstable above `2/L`, with actual trajectory distinguished from global instability. | GD | Quadratic | Independent |
-| P04 | A | Smoothness descent inequality for `eta<=1/L`. | GD | Smooth/quadratic | Independent |
-| P06 | B | Adam first-moment bias correction is unbiased under stationary mean. | Adam | Synthetic gradients | Independent |
-| P11 | C | Adam fails on the published online counterexample; AMSGrad uses the paper's remedy. | Adam, AMSGrad | Reddi | B's Adam |
-| P17 | D | Full-batch GD sharpness approaches roughly `2/eta`. | GD | MLP | A's GD |
-| P19 | E | Stationary SGD covariance solves the discrete Lyapunov equation. | SGD | Stochastic quadratic | A's quadratic |
-
-The formulas' assumptions, tolerances, and adversarial interpretations belong in each problem specification, not in the registry summary.
+The [problem registry](../PROBLEMS.md) lists owners, dependencies, expected answers, and links to the individual statements.
 
 ## Work packages
 
 | Package | Optimizers | Landscape and theory ownership | Problems |
 | --- | --- | --- | --- |
-| A | GD, heavy-ball, Nesterov | Quadratic; classical rate theory | P01–P05 (5) |
-| B | AdaGrad, Adam, AdamW | Logistic regression; adaptive updates | P06–P09 (4) |
-| C | AMSGrad | Reddi online problem | P10–P13 (4) |
-| D | RMSProp | MLP, backprop, HVP and sharpness | P14–P17 (4) |
-| E | SGD | Rosenbrock, stochastic quadratic and Lyapunov analysis | P18–P21 (4) |
+| A | GD, heavy-ball, Nesterov | Quadratic; classical rate theory | P01–P04 (4) |
+| B | AdaGrad, Adam, AdamW | Logistic regression; adaptive updates | P06 (1) |
+| C | AMSGrad | Reddi online problem | P11 (1) |
+| D | RMSProp | MLP, backprop, HVP and sharpness | P17 (1) |
+| E | SGD | Rosenbrock, stochastic quadratic and Lyapunov analysis | P19 (1) |
 
 ### Lecturer-PDF edge-case ownership
 
@@ -95,35 +72,47 @@ reference answer, checker behavior, and worked-solution discussion.
 | --- | --- | --- | --- |
 | `kappa = 10^6` | A | P01 | Check the optimal GD step and contraction on `H = diag(1, 10^6)` without estimating the rate from an impractically long trajectory. |
 | `mu = 0` | A | P01 | Classify the loss of strong convexity: `kappa` and the unique minimax step are not defined as in the strongly convex theorem, and uniform linear parameter contraction disappears. |
-| Near-saddle higher-order landscape | D | P17 | Use the fixed one-hidden-unit MLP saddle case to show that the edge-of-stability conclusion is not applicable to a trajectory trapped at a saddle. |
+| Near-saddle higher-order landscape | D | P17 | Check the [near-saddle case in P17](problems/P17.md#a1--pdf-near-saddle-higher-order-case). |
 | Heavy-tailed gradient noise | E | P19 | Use Cauchy gradient noise to classify the stationary covariance as undefined rather than forcing the finite-covariance Lyapunov formula. |
 
 Each owner proposes, derives, implements, checks, documents, and defends their problems. The repository scaffold already supplies shared discovery, environment, checker, and experiment mechanisms; every package registers and tests its own work.
 
-The total problem allocation is A–E = 5/4/4/4/4. In Week 1, C completes the three independent AMSGrad extensions P10, P12, and P13; its interdependent Reddi anchor P11 remains in Week 2. P13 is a proposal slot and requires an approved question, landscape, and primary reference before implementation.
+A owns four anchors. B, C, D and E each own one. The five independent anchors are P01–P04 and P06. P11 needs B’s Adam, P17 needs A’s GD and P19 needs A’s quadratic.
 
 ### Internal two-week schedule
 
-- **Week 1:** freeze the shared interfaces; review and approve the 13 extension proposals, each with a primary reference; finish nine optimizers, five landscapes, and all 18 independent problems. Prototype Reddi and edge-of-stability risks early and retain substantive evidence for later synthesis.
+- **Week 1** — Freeze the shared interfaces, finish the nine optimizers and five landscapes, and complete P01–P04 and P06. Prototype Reddi and edge-of-stability experiments early and retain evidence for the discovery log.
 - **Week 2:** integrate P11, P17, and P19; run all experiments and checkers; synthesize one project-wide discovery log; write the report; prepare the presentation; cross-review and freeze the project.
 
-This is an internal compression, not a replacement for the official milestones: Week 7 proposal; Week 9 core artefact plus five checked problems; Week 11 15 problems plus generator; Week 14 freeze with at least 20; Week 15 final submission.
+### Milestones under the revised scope
+
+The dates and topic focus follow pp. 3 and 6 of the brief. The problem targets below reflect the current plan.
+
+| Week | Project deliverable | Topic 3 focus |
+| --- | --- | --- |
+| 7 · Kickoff | Choose topic and group, submit a one-page proposal. | Define the theory-versus-observation question. |
+| 9 · M1 | Working core and five problems with working checkers. | Optimizer library and quadratics. |
+| 11 · M2 | Instance generator and integration of the remaining anchors. | Adam, AMSGrad and Lyapunov analysis. |
+| 14 · Freeze | Eight verified anchors, all checks passing and a draft discovery log. | Edge of stability and the environment interface. |
+| 15 · Final | Submit the repository and report, present and answer individual questions. | Explain where predictions held or failed. |
+
+The two-week plan above is internal. The PDF suggests dividing the work across first-order theory, adaptive methods, stochastic analysis and the benchmark harness. The team uses packages A–E and the shared scaffold.
 
 ## Deliverables and grading
 
 1. Repository: artefact, problem set, generators, checkers, solutions, discovery evidence, and reproducible results.
-2. Report, 10–15 pages: motivation/syllabus 1–2; mathematics 2–3; problem design 3–4; results 2–3; compiled discovery log 1–2; contributions 0.5.
+2. Report of 10–15 pages. Allocate 1–2 to motivation and syllabus links, 2–3 to mathematics with proofs or sketches, 3–4 to problems, invariants, edge rationale and generation, 2–3 to pass rates, difficulty spread and example solutions, 1–2 to the compiled discovery log and half a page to individual contributions.
 3. Presentation, 15 minutes.
 4. Individual questioning: each member defends their own work.
 
-| Course criterion | Points |
+| Course criterion (original point allocation) | Points |
 | --- | ---: |
 | Mathematical correctness | 6 |
 | Checkers and invariants (R2–R3) | 6 |
 | Edge cases (R4) | 4 |
 | Instance generator (R5) | 3 |
 | Worked solutions (R6) | 3 |
-| Discovery log and cross-domain connection (R7) | 3 |
+| Discovery log (R7) | 3 |
 | Reproducibility (R8) | 2 |
 | Report and presentation | 2 |
 | Individual questioning | 1 |

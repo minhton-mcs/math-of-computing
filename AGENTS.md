@@ -1,6 +1,6 @@
 # Math of Computing agent guide
 
-The lecturer PDF is authoritative. The approved five-person team and SGD addition are recorded in `docs/PROJECT_SPEC.md`; project decisions never override course requirements.
+Use the lecturer PDF for course requirements and `docs/PROJECT_SPEC.md` for the team-reported scope update, approved five-person team and SGD addition. The required set is the eight anchors. Cross-domain hooks are optional.
 
 ## Read before changing
 

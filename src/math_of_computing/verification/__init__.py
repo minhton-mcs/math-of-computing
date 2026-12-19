@@ -1,4 +1,4 @@
-"""Independent numerical checks and the all-problem runner."""
+"""Independent numerical checks and the anchor runner."""
 
 from math_of_computing.verification.gradients import GradientError, check_gradient
 
