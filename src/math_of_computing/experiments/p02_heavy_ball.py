@@ -1,0 +1,30 @@
+"""Reproducible P02 experiment: compare GD and Polyak momentum."""
+from time import perf_counter
+import numpy as np
+from math_of_computing.core import ExperimentResult, StepContext
+from math_of_computing.experiments.registry import register_experiment
+from math_of_computing.optimizers.gd import GradientDescent
+from math_of_computing.optimizers.heavy_ball import HeavyBall
+from math_of_computing.landscapes.quadratic import QuadraticLandscape
+
+
+class P02Experiment:
+    problem_id='P02'
+    def run(self,seed):
+        start=perf_counter(); mu,L=1.,100.
+        q=QuadraticLandscape(np.diag([mu,L])); x0=q.initialize(seed)
+        r=(np.sqrt(L)-np.sqrt(mu))/(np.sqrt(L)+np.sqrt(mu))
+        variants=[('gd',GradientDescent(2/(L+mu))),('heavy_ball',HeavyBall(4/(np.sqrt(L)+np.sqrt(mu))**2,r*r))]
+        curves={}
+        for name,opt in variants:
+            x=x0.copy(); state=opt.initialize(x); losses=[q.loss(x)]
+            for k in range(80):
+                result=opt.step(x,state,q.grad,StepContext(k+1))
+                x,state=result.params,result.state
+                losses.append(q.loss(x))
+            curves[name]=losses
+        return ExperimentResult('P02',int(seed),{'mu':mu,'L':L,'iterations':80},
+                                {'losses':curves,'gd_rate':(L-mu)/(L+mu),'hb_rate':r},perf_counter()-start)
+
+
+register_experiment(P02Experiment())

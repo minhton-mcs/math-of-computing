@@ -1,0 +1,1828 @@
+{
+  "scope": "Package A",
+  "harness": "local equivalent of shared core",
+  "total_cases": 260,
+  "passed": 260,
+  "cases": [
+    {
+      "problem_id": "P01",
+      "case": "seed-0",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006873190000078466
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-1",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004610470000443456
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-2",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005748610001319321
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-3",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00041988099997070094
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-4",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005479540000123961
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-5",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004485219999423862
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-6",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004987209999853803
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-7",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00040594100005364453
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-8",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004531550000592688
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-9",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004379419999622769
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-10",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000561284000013984
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-11",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004645989999971789
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-12",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004628200001661753
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-13",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004152110000177345
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-14",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008115420000649465
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-15",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005822619998525624
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-16",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00041836300010800187
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-17",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005113089998758369
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-18",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004544900000382768
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-19",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003998800000317715
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-20",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00043300499987708463
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-21",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005401400001119327
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-22",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008191409999653843
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-23",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000585694999927
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-24",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005225019999670621
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-25",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00045892599996477657
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-26",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004004820000318432
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-27",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00039676199980931415
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-28",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004847430000154418
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-29",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004010870000001887
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-30",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005205939999086695
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-31",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004006550000212883
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-32",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00042783599997164856
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-33",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005427059998055483
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-34",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00044763899995814427
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-35",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00046578100000260747
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-36",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000449943999910829
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-37",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005032860001392692
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-38",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00043484800016813097
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-39",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004410890001054213
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-40",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00039752399993631116
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-41",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004565909998746065
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-42",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003956650000418449
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-43",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004262080001353752
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-44",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003917910000836855
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-45",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00039470299998356495
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-46",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004250069998761319
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-47",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00039387500009979703
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-48",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00042666700005611347
+    },
+    {
+      "problem_id": "P01",
+      "case": "seed-49",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00043701200002033147
+    },
+    {
+      "problem_id": "P01",
+      "case": "pdf-kappa-million",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005099400000290188
+    },
+    {
+      "problem_id": "P01",
+      "case": "pdf-mu-zero",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00020239199989191548
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-0",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0009644080000725808
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-1",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006111479999617586
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-2",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006658410000000003
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-3",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006014369998865732
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-4",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005622869998660462
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-5",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006954030000088096
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-6",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006191679999574262
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-7",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006620159999783937
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-8",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006747939999058872
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-9",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005770620000475901
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-10",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000807863999852998
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-11",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0019921779999094724
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-12",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008362060000308702
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-13",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006276029998844024
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-14",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000567023000030531
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-15",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006115070000305423
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-16",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006222150000212423
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-17",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005723439999201219
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-18",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0013142529999186081
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-19",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0011642879999271827
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-20",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0010516340000776836
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-21",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0014442019999023614
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-22",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006518190000406321
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-23",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00059024799998042
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-24",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006608959999994113
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-25",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007340339998336276
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-26",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007360320000771026
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-27",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006828699999914534
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-28",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006747299999005918
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-29",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005771899998308072
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-30",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008687890001510823
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-31",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.003838309000002482
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-32",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0018716209999638522
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-33",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006540290000884852
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-34",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0009240229999250005
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-35",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006085530001200823
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-36",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000757995999947525
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-37",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000801184000010835
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-38",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008249329998761823
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-39",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007902080001258582
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-40",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0009295029999520921
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-41",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0009860229999958392
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-42",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008771140001044841
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-43",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000649794000082693
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-44",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007638160000169592
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-45",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006136859999514854
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-46",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007876239999404788
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-47",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000998742999854585
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-48",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007349279999289138
+    },
+    {
+      "problem_id": "P02",
+      "case": "seed-49",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007927409999410884
+    },
+    {
+      "problem_id": "P02",
+      "case": "kappa-one",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00046109599998089834
+    },
+    {
+      "problem_id": "P02",
+      "case": "kappa-million",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007823739999821555
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-0",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008409659999415453
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-1",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00040735000015956757
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-2",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006451050001032854
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-3",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007004860001416091
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-4",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00046672600001329556
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-5",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003976169998622936
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-6",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005473680000704917
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-7",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004011549999631825
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-8",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008990040000753652
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-9",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005803980000109732
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-10",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006057789998976659
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-11",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00035724500003198045
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-12",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00042159500003435824
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-13",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003481479998299619
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-14",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004657709998809878
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-15",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00042823199987651606
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-16",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005535220000183472
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-17",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003853200000776269
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-18",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005341720000160421
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-19",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006544029999986378
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-20",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003461039998455817
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-21",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000390368999887869
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-22",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00034580100009407033
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-23",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000340635999918959
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-24",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004268840000349883
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-25",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003439039999193483
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-26",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003834480000932672
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-27",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004362899999250658
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-28",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003540010000051552
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-29",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00042489800011935586
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-30",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000346263999972507
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-31",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032090000013340614
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-32",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003621329999532463
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-33",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000318885000069713
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-34",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00031509099994764256
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-35",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005303300001742173
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-36",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032284299982165976
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-37",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003702179999436339
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-38",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003215810002075159
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-39",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006577710000783554
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-40",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00048642899992046296
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-41",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032040900009633333
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-42",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004580810000334168
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-43",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032194799996432266
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-44",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00035918000003221096
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-45",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00045568099994852673
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-46",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032156499992197496
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-47",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003641890000380954
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-48",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032517299996470683
+    },
+    {
+      "problem_id": "P03",
+      "case": "seed-49",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032190599995374214
+    },
+    {
+      "problem_id": "P03",
+      "case": "exact-boundary",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006634160001794953
+    },
+    {
+      "problem_id": "P03",
+      "case": "unexcited-unstable",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003440049999881012
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-0",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00043789700021079625
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-1",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032538699997530784
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-2",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005769760000475799
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-3",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003140660001008655
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-4",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002969150000353693
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-5",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004573050000544754
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-6",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003034399999251036
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-7",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00025312799994026136
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-8",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003411909999613272
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-9",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00047902699998303433
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-10",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003008689998296177
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-11",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00036498899999060086
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-12",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00029605400004584226
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-13",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000434249999898384
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-14",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006308489998900768
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-15",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00027798299993264663
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-16",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002505970001038804
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-17",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00029266500018820807
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-18",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00025357599997732905
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-19",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00025063199996111507
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-20",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002483979999396979
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-21",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002911420001510123
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-22",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000375814999870272
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-23",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00029346299993449065
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-24",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00030198800004654913
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-25",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004887049999524606
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-26",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002704839998841635
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-27",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006513689997973415
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-28",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002583960001629748
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-29",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00043038800004069344
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-30",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00033501799998703063
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-31",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00032061499996416387
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-32",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00031648300000597374
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-33",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002663339998889569
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-34",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002601389999199455
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-35",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000330653999981223
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-36",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004442560000370577
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-37",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000274994000164952
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-38",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003299510001397721
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-39",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00031177699997897435
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-40",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002709839998260577
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-41",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002635719999943831
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-42",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003127370000584051
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-43",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004323539999404602
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-44",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00044737000007444294
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-45",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002766720001545764
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-46",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003830650000509195
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-47",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003159139998842875
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-48",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00029424100011965493
+    },
+    {
+      "problem_id": "P04",
+      "case": "seed-49",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002659959998254635
+    },
+    {
+      "problem_id": "P04",
+      "case": "psd-flat-direction",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0002685829999791167
+    },
+    {
+      "problem_id": "P04",
+      "case": "step-too-large",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0003581759999633505
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-0",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007358679999924789
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-1",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005631690000882372
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-2",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005459480000808981
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-3",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006452479999552452
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-4",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008940349998738384
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-5",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005509950001396646
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-6",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00048300999992534344
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-7",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004961119998370123
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-8",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0010736179999639717
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-9",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006559569999353698
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-10",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005875090000699856
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-11",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006546710001202882
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-12",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007548170001427934
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-13",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004542219999166264
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-14",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004921160000321834
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-15",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006062129998554155
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-16",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0009267620000628085
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-17",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005006850001336716
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-18",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004556569999749627
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-19",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004916369998682057
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-20",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005281839999042859
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-21",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005243989999144105
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-22",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005480620000071212
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-23",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005050820000178646
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-24",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004940779999742517
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-25",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004976720001650392
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-26",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004472429998259031
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-27",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006690570000955631
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-28",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00048737499992057565
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-29",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006699670000216429
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-30",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005361440000797302
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-31",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005320169998412894
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-32",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005306909999944764
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-33",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00046021699995435483
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-34",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00046053599999140715
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-35",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005114379998758523
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-36",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00045429400006469223
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-37",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006350610001391033
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-38",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004973679999693559
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-39",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0008928529998684098
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-40",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005133739998655074
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-41",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000453036999942924
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-42",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0010320449998744152
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-43",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.000762233999921591
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-44",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0007034919999568956
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-45",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0006190249998780928
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-46",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004623239999546058
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-47",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005561289999604924
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-48",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.00056584699996165
+    },
+    {
+      "problem_id": "P05",
+      "case": "seed-49",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005939850000231672
+    },
+    {
+      "problem_id": "P05",
+      "case": "kappa-one",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0004704590000983444
+    },
+    {
+      "problem_id": "P05",
+      "case": "kappa-million",
+      "passed": true,
+      "score": 1.0,
+      "checker_runtime_seconds": 0.0005038409999542637
+    }
+  ]
+}

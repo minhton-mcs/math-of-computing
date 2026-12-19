@@ -1,19 +1,32 @@
-"""P02 draft: Polyak heavy-ball parameters and rate."""
-
+"""P02: Polyak heavy-ball spectral rate on strongly convex quadratics."""
+import numpy as np
 from math_of_computing.core import ProblemMetadata
-from math_of_computing.problems._problem_template import ProblemTemplate
+from math_of_computing.problems.registry import register_problem
+from ._package_a_common import task_for, edge, spectrum, hb_params, mode_radius, checked, wrong, numeric_close
 
 
-class P02HeavyBall(ProblemTemplate):
-    metadata = ProblemMetadata(
-        problem_id="P02",
-        owner="A",
-        kind="anchor",
-        status="draft",
-        title="Polyak heavy-ball parameters and asymptotic rate",
-        dependency="Independent",
-        optimizers=("heavy-ball",),
-        landscapes=("quadratic",),
-        source="Lecturer PDF; Polyak (1964), doi:10.1016/0041-5553(64)90137-5",
-        invariant_names=("polyak-parameters", "asymptotic-rate"),
-    )
+class P02HeavyBall:
+    metadata=ProblemMetadata("P02","A","anchor","implemented","Polyak heavy-ball parameters and asymptotic rate", "Independent",
+                             ("heavy-ball",), ("quadratic",), "Polyak 1964; Nocedal & Wright Numerical Optimization §5.2", ("polyak-parameters","characteristic-roots"))
+    def generate(self, seed):
+        return task_for("P02", seed)
+    def adversarial_cases(self):
+        return (edge("P02", "kappa-one", "degenerate", "equal curvature yields exact one-step solution",[3.,3.],[1.,1.]),
+                edge("P02", "kappa-million", "ill-conditioned", "check radius from roots, not slope",[1.,1e6],[1.,1.]))
+    def reference_solution(self, task):
+        mu,L=spectrum(task)
+        eta,beta,rho=hb_params(mu,L)
+        return {"eta_star":eta,"beta_star":beta,"rho_asymptotic":rho}
+    def incorrect_submissions(self,task):
+        return wrong(self.reference_solution(task))
+    def check(self, submission, task):
+        mu,L=spectrum(task)
+        eta,beta,rho=hb_params(mu,L)
+        radii=[mode_radius(lam,eta,beta) for lam in (mu,L)]
+        inv=[("polyak-parameters",numeric_close(beta,rho**2),"beta=rho^2"),
+             ("characteristic-roots",all(numeric_close(t,rho,rtol=1e-6,atol=1e-7) for t in radii),"both endpoint characteristic roots have modulus rho"),
+             ("accelerated-rate",bool(rho < (L-mu)/(L+mu)) if L>mu else bool(rho==0),"compare asymptotic factors, not finite-step ratios")]
+        return checked(submission,self.reference_solution(task),inv,task["case"])
+
+
+register_problem(P02HeavyBall())
