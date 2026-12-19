@@ -61,7 +61,6 @@ print(json.dumps({
     )
 
     assert completed.returncode == 0, completed.stderr
-    assert json.loads(completed.stdout) == {
-        "optimizers": ["fixture-optimizer"],
-        "landscapes": ["fixture-landscape"],
-    }
+    discovered = json.loads(completed.stdout)
+    assert "fixture-optimizer" in discovered["optimizers"]
+    assert "fixture-landscape" in discovered["landscapes"]

@@ -1,6 +1,7 @@
-"""The five required landscape drafts are named, importable, and unregistered."""
+"""The five required landscape modules keep exact registry names and never register placeholders."""
 
 from math_of_computing.landscapes import iter_landscapes
+from math_of_computing.landscapes._template import LandscapeTemplate
 from math_of_computing.landscapes.logistic_regression import (
     LogisticRegressionLandscape,
 )
@@ -29,4 +30,6 @@ def test_required_landscape_drafts_have_exact_registry_names() -> None:
 
 
 def test_landscape_drafts_do_not_register_placeholders() -> None:
-    assert iter_landscapes() == ()
+    assert not any(
+        isinstance(landscape, LandscapeTemplate) for landscape in iter_landscapes()
+    )

@@ -7,12 +7,13 @@ import shutil
 import subprocess
 import sys
 
-from math_of_computing.verification.runner import main
+from math_of_computing.verification import runner
 
 
-def test_empty_all_runner_writes_failing_results(tmp_path) -> None:
+def test_empty_all_runner_writes_failing_results(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(runner, "iter_problems", lambda: ())
     output = tmp_path / "checker-results.json"
-    exit_code = main(["--output", str(output)])
+    exit_code = runner.main(["--output", str(output)])
     results = json.loads(output.read_text(encoding="utf-8"))
     assert exit_code == 1
     assert results["summary"]["passed"] is False

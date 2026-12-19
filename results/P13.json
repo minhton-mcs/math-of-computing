@@ -1,0 +1,4483 @@
+{
+  "generated_at_utc": "2026-12-15T12:48:27.438494+00:00",
+  "problems": [
+    {
+      "cases": [
+        {
+          "case_id": "seed-0",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.30135897203823,
+                "ratio_weighted": 0.9999133756580456
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.30135897203823,
+                "ratio_weighted": 0.9999133756580456
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.0100650063734774,
+                "u_euclidean": [
+                  0.0650301619964356,
+                  1.1355183350274334,
+                  -0.08688862563977327,
+                  0.2796135391935805,
+                  0.002837598089537215
+                ],
+                "u_weighted": [
+                  0.06832482701017072,
+                  1.0601268288013088,
+                  -0.14860671048672572,
+                  0.4782547277321233,
+                  0.004849077385267186
+                ]
+              },
+              "expected": {
+                "nu_star": 0.0100650063734774,
+                "u_euclidean": [
+                  0.0650301619964356,
+                  1.1355183350274334,
+                  -0.08688862563977327,
+                  0.2796135391935805,
+                  0.002837598089537215
+                ],
+                "u_weighted": [
+                  0.06832482701017072,
+                  1.0601268288013088,
+                  -0.14860671048672572,
+                  0.4782547277321233,
+                  0.004849077385267186
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.0100650063734774
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0004930999712087214,
+          "score": 1.0,
+          "seed": 0
+        },
+        {
+          "case_id": "seed-1",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.41399357065161635,
+                "ratio_weighted": 0.6908214259029445
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.41399357065161635,
+                "ratio_weighted": 0.6908214259029445
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 252.71479126672335,
+                "u_euclidean": [
+                  1.4132371960838108,
+                  -1.7000123478132987,
+                  1.8398398363477377
+                ],
+                "u_weighted": [
+                  0.0007243431554851471,
+                  -2.8761518242138786,
+                  0.006491372948308103
+                ]
+              },
+              "expected": {
+                "nu_star": 252.71479126672335,
+                "u_euclidean": [
+                  1.4132371960838108,
+                  -1.7000123478132987,
+                  1.8398398363477377
+                ],
+                "u_weighted": [
+                  0.0007243431554851471,
+                  -2.8761518242138786,
+                  0.006491372948308103
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 252.71479126672335
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00021979998564347625,
+          "score": 1.0,
+          "seed": 1
+        },
+        {
+          "case_id": "seed-2",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.271012566295392,
+                "ratio_weighted": 0.9982822316333396
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.271012566295392,
+                "ratio_weighted": 0.9982822316333396
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.051909202198087166,
+                "u_euclidean": [
+                  0.12971676274723398,
+                  1.2382797495355329,
+                  -0.025676507854527155,
+                  0.04532228844017678,
+                  -0.014398119913320084
+                ],
+                "u_weighted": [
+                  0.34852755556483755,
+                  1.1880670947600243,
+                  -0.06866293320389943,
+                  0.12168340752665875,
+                  -0.024239362337184583
+                ]
+              },
+              "expected": {
+                "nu_star": 0.051909202198087166,
+                "u_euclidean": [
+                  0.12971676274723398,
+                  1.2382797495355329,
+                  -0.025676507854527155,
+                  0.04532228844017678,
+                  -0.014398119913320084
+                ],
+                "u_weighted": [
+                  0.34852755556483755,
+                  1.1880670947600243,
+                  -0.06866293320389943,
+                  0.12168340752665875,
+                  -0.024239362337184583
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.051909202198087166
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002595999976620078,
+          "score": 1.0,
+          "seed": 2
+        },
+        {
+          "case_id": "seed-3",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.4421896192931019,
+                "ratio_weighted": 0.9842938597249148
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.4421896192931019,
+                "ratio_weighted": 0.9842938597249148
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.049468573897500784,
+                "u_euclidean": [
+                  -0.07305358034355447,
+                  -0.27252302427094477,
+                  1.0466715110523566,
+                  0.07111780018592101,
+                  -0.11107091785850347
+                ],
+                "u_weighted": [
+                  -0.15994184089790506,
+                  -0.5933422159050842,
+                  0.8574812062265018,
+                  0.15068890840991994,
+                  -0.23854522193969402
+                ]
+              },
+              "expected": {
+                "nu_star": 0.049468573897500784,
+                "u_euclidean": [
+                  -0.07305358034355447,
+                  -0.27252302427094477,
+                  1.0466715110523566,
+                  0.07111780018592101,
+                  -0.11107091785850347
+                ],
+                "u_weighted": [
+                  -0.15994184089790506,
+                  -0.5933422159050842,
+                  0.8574812062265018,
+                  0.15068890840991994,
+                  -0.23854522193969402
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.049468573897500784
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00025510002160444856,
+          "score": 1.0,
+          "seed": 3
+        },
+        {
+          "case_id": "seed-4",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.5004934306318658,
+                "ratio_weighted": 0.9997087805642706
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.5004934306318658,
+                "ratio_weighted": 0.9997087805642706
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.0417860226903346,
+                "u_euclidean": [
+                  0.3109089381906684,
+                  1.7467990097856605,
+                  -0.11885954911041333,
+                  0.017869117372819383
+                ],
+                "u_weighted": [
+                  0.7480345760659118,
+                  1.5874623154719552,
+                  -0.28489327991421165,
+                  0.04076193360793847
+                ]
+              },
+              "expected": {
+                "nu_star": 0.0417860226903346,
+                "u_euclidean": [
+                  0.3109089381906684,
+                  1.7467990097856605,
+                  -0.11885954911041333,
+                  0.017869117372819383
+                ],
+                "u_weighted": [
+                  0.7480345760659118,
+                  1.5874623154719552,
+                  -0.28489327991421165,
+                  0.04076193360793847
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.0417860226903346
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00035340001340955496,
+          "score": 1.0,
+          "seed": 4
+        },
+        {
+          "case_id": "seed-5",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.37600438611680215,
+                "ratio_weighted": 0.35371149252810374
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.37600438611680215,
+                "ratio_weighted": 0.35371149252810374
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 1.3453641895191777,
+                "u_euclidean": [
+                  -0.6832302854880179,
+                  -0.9702131654361403,
+                  0.9256641038276808,
+                  2.0210598036878227
+                ],
+                "u_weighted": [
+                  -1.3600134200109508,
+                  -0.4359459371330458,
+                  0.03409871569509478,
+                  2.0757663373960638
+                ]
+              },
+              "expected": {
+                "nu_star": 1.3453641895191777,
+                "u_euclidean": [
+                  -0.6832302854880179,
+                  -0.9702131654361403,
+                  0.9256641038276808,
+                  2.0210598036878227
+                ],
+                "u_weighted": [
+                  -1.3600134200109508,
+                  -0.4359459371330458,
+                  0.03409871569509478,
+                  2.0757663373960638
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 1.3453641895191777
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020109995966777205,
+          "score": 1.0,
+          "seed": 5
+        },
+        {
+          "case_id": "seed-6",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.314247362992113,
+                "ratio_weighted": 0.996776747291282
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.314247362992113,
+                "ratio_weighted": 0.996776747291282
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.6472777318800126,
+                "u_euclidean": [
+                  1.3305265499268661,
+                  0.07506755164263566,
+                  0.2621243980507621
+                ],
+                "u_weighted": [
+                  1.268238095580959,
+                  0.07369819246149273,
+                  0.48040185966383797
+                ]
+              },
+              "expected": {
+                "nu_star": 0.6472777318800126,
+                "u_euclidean": [
+                  1.3305265499268661,
+                  0.07506755164263566,
+                  0.2621243980507621
+                ],
+                "u_weighted": [
+                  1.268238095580959,
+                  0.07369819246149273,
+                  0.48040185966383797
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.6472777318800126
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0005278000026009977,
+          "score": 1.0,
+          "seed": 6
+        },
+        {
+          "case_id": "seed-7",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.7111747674845648,
+                "ratio_weighted": 0.81478109784038
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.7111747674845648,
+                "ratio_weighted": 0.81478109784038
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 44.97183403556032,
+                "u_euclidean": [
+                  2.200622777959581,
+                  -0.8081991902249012,
+                  -1.018814852483627,
+                  0.8043167519661715,
+                  0.5860056300060343
+                ],
+                "u_weighted": [
+                  2.46443184057957,
+                  -0.004278139209752104,
+                  -0.01273113854019464,
+                  1.2044224919584823,
+                  0.0002472379969115797
+                ]
+              },
+              "expected": {
+                "nu_star": 44.97183403556032,
+                "u_euclidean": [
+                  2.200622777959581,
+                  -0.8081991902249012,
+                  -1.018814852483627,
+                  0.8043167519661715,
+                  0.5860056300060343
+                ],
+                "u_weighted": [
+                  2.46443184057957,
+                  -0.004278139209752104,
+                  -0.01273113854019464,
+                  1.2044224919584823,
+                  0.0002472379969115797
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 44.97183403556032
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.001146900001913309,
+          "score": 1.0,
+          "seed": 7
+        },
+        {
+          "case_id": "seed-8",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1612910673931423,
+                "ratio_weighted": 0.9942891558555401
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1612910673931423,
+                "ratio_weighted": 0.9942891558555401
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.42419420812148423,
+                "u_euclidean": [
+                  2.940403406956781,
+                  0.1306305412627134,
+                  0.32512269003035466,
+                  0.203526643253948
+                ],
+                "u_weighted": [
+                  2.868331454500015,
+                  0.26396020872383563,
+                  0.6588927137599432,
+                  0.28111289392482197
+                ]
+              },
+              "expected": {
+                "nu_star": 0.42419420812148423,
+                "u_euclidean": [
+                  2.940403406956781,
+                  0.1306305412627134,
+                  0.32512269003035466,
+                  0.203526643253948
+                ],
+                "u_weighted": [
+                  2.868331454500015,
+                  0.26396020872383563,
+                  0.6588927137599432,
+                  0.28111289392482197
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.42419420812148423
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.000574899953790009,
+          "score": 1.0,
+          "seed": 8
+        },
+        {
+          "case_id": "seed-9",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.8176245682516611,
+                "ratio_weighted": 0.908858726000767
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.8176245682516611,
+                "ratio_weighted": 0.908858726000767
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 6.243436060241166,
+                "u_euclidean": [
+                  -0.8183026375976206,
+                  0.7783010547561114,
+                  0.45367607454551806
+                ],
+                "u_weighted": [
+                  -0.6441489750843111,
+                  0.9081217436240498,
+                  0.4915086121359172
+                ]
+              },
+              "expected": {
+                "nu_star": 6.243436060241166,
+                "u_euclidean": [
+                  -0.8183026375976206,
+                  0.7783010547561114,
+                  0.45367607454551806
+                ],
+                "u_weighted": [
+                  -0.6441489750843111,
+                  0.9081217436240498,
+                  0.4915086121359172
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 6.243436060241166
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001990000018849969,
+          "score": 1.0,
+          "seed": 9
+        },
+        {
+          "case_id": "seed-10",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3182039396078618,
+                "ratio_weighted": 0.9974393793822616
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3182039396078618,
+                "ratio_weighted": 0.9974393793822616
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.09460277251304826,
+                "u_euclidean": [
+                  0.11640430418130636,
+                  0.01713932259524142,
+                  -0.016258700292497028,
+                  1.0118330216199947,
+                  -0.02938939939845278
+                ],
+                "u_weighted": [
+                  0.32870188502250675,
+                  0.017962241670479117,
+                  -0.044786356665500196,
+                  0.9599762384651088,
+                  -0.08276531084725654
+                ]
+              },
+              "expected": {
+                "nu_star": 0.09460277251304826,
+                "u_euclidean": [
+                  0.11640430418130636,
+                  0.01713932259524142,
+                  -0.016258700292497028,
+                  1.0118330216199947,
+                  -0.02938939939845278
+                ],
+                "u_weighted": [
+                  0.32870188502250675,
+                  0.017962241670479117,
+                  -0.044786356665500196,
+                  0.9599762384651088,
+                  -0.08276531084725654
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.09460277251304826
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002525000018067658,
+          "score": 1.0,
+          "seed": 10
+        },
+        {
+          "case_id": "seed-11",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.7143710426605193,
+                "ratio_weighted": 0.9965898069264001
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.7143710426605193,
+                "ratio_weighted": 0.9965898069264001
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.00829539096640423,
+                "u_euclidean": [
+                  -0.8599554905304763,
+                  -1.522058182174417
+                ],
+                "u_weighted": [
+                  -1.1702770915755187,
+                  -1.2987055418959084
+                ]
+              },
+              "expected": {
+                "nu_star": 0.00829539096640423,
+                "u_euclidean": [
+                  -0.8599554905304763,
+                  -1.522058182174417
+                ],
+                "u_weighted": [
+                  -1.1702770915755187,
+                  -1.2987055418959084
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.00829539096640423
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0003163999645039439,
+          "score": 1.0,
+          "seed": 11
+        },
+        {
+          "case_id": "seed-12",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.072137372508385,
+                "ratio_weighted": 0.9569893623979682
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.072137372508385,
+                "ratio_weighted": 0.9569893623979682
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.11808439550199824,
+                "u_euclidean": [
+                  -0.07265872630240214,
+                  2.8582819192936704,
+                  0.17481993567919396,
+                  0.1157480848645887
+                ],
+                "u_weighted": [
+                  -0.07696569173079602,
+                  2.829679749456562,
+                  0.42607785031627177,
+                  0.15639984978062127
+                ]
+              },
+              "expected": {
+                "nu_star": 0.11808439550199824,
+                "u_euclidean": [
+                  -0.07265872630240214,
+                  2.8582819192936704,
+                  0.17481993567919396,
+                  0.1157480848645887
+                ],
+                "u_weighted": [
+                  -0.07696569173079602,
+                  2.829679749456562,
+                  0.42607785031627177,
+                  0.15639984978062127
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.11808439550199824
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002294000005349517,
+          "score": 1.0,
+          "seed": 12
+        },
+        {
+          "case_id": "seed-13",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.747316806288138,
+                "ratio_weighted": 0.999689445582411
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.747316806288138,
+                "ratio_weighted": 0.999689445582411
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.07495595228391799,
+                "u_euclidean": [
+                  0.08738410991174499,
+                  -1.4210746213622214,
+                  1.5979568747968502,
+                  1.1895022667047606,
+                  -0.982306143361591
+                ],
+                "u_weighted": [
+                  0.12134345153559122,
+                  -1.4419034632531005,
+                  0.543976995388014,
+                  1.6526294916108413,
+                  -1.3562784371256218
+                ]
+              },
+              "expected": {
+                "nu_star": 0.07495595228391799,
+                "u_euclidean": [
+                  0.08738410991174499,
+                  -1.4210746213622214,
+                  1.5979568747968502,
+                  1.1895022667047606,
+                  -0.982306143361591
+                ],
+                "u_weighted": [
+                  0.12134345153559122,
+                  -1.4419034632531005,
+                  0.543976995388014,
+                  1.6526294916108413,
+                  -1.3562784371256218
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.07495595228391799
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002615000121295452,
+          "score": 1.0,
+          "seed": 13
+        },
+        {
+          "case_id": "seed-14",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3021914775883936,
+                "ratio_weighted": 0.9153474479807571
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3021914775883936,
+                "ratio_weighted": 0.9153474479807571
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 63.89092712991804,
+                "u_euclidean": [
+                  1.3892194468025394,
+                  0.19157661020734346
+                ],
+                "u_weighted": [
+                  1.302046774457476,
+                  0.5208708727484891
+                ]
+              },
+              "expected": {
+                "nu_star": 63.89092712991804,
+                "u_euclidean": [
+                  1.3892194468025394,
+                  0.19157661020734346
+                ],
+                "u_weighted": [
+                  1.302046774457476,
+                  0.5208708727484891
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 63.89092712991804
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00023090001195669174,
+          "score": 1.0,
+          "seed": 14
+        },
+        {
+          "case_id": "seed-15",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.17167355979248045,
+                "ratio_weighted": 0.35016310764476544
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.17167355979248045,
+                "ratio_weighted": 0.35016310764476544
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 31.4622168436493,
+                "u_euclidean": [
+                  0.7028123359498932,
+                  -1.2566604489330666,
+                  0.8854007941235873,
+                  -0.5185395363653352,
+                  1.8229972689323806
+                ],
+                "u_weighted": [
+                  0.02869130783231856,
+                  -0.001656810076019808,
+                  0.4088858459765012,
+                  -0.002194630400044665,
+                  2.506244029501578
+                ]
+              },
+              "expected": {
+                "nu_star": 31.4622168436493,
+                "u_euclidean": [
+                  0.7028123359498932,
+                  -1.2566604489330666,
+                  0.8854007941235873,
+                  -0.5185395363653352,
+                  1.8229972689323806
+                ],
+                "u_weighted": [
+                  0.02869130783231856,
+                  -0.001656810076019808,
+                  0.4088858459765012,
+                  -0.002194630400044665,
+                  2.506244029501578
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 31.4622168436493
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020060001406818628,
+          "score": 1.0,
+          "seed": 15
+        },
+        {
+          "case_id": "seed-16",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1514111474547848,
+                "ratio_weighted": 0.9953384979530441
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1514111474547848,
+                "ratio_weighted": 0.9953384979530441
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.022626401127456893,
+                "u_euclidean": [
+                  0.03161130804431647,
+                  -0.021273854613847502,
+                  0.1141470935585725,
+                  1.5722618089981482
+                ],
+                "u_weighted": [
+                  0.04858869586583042,
+                  -0.05546640226707056,
+                  0.309306846033093,
+                  1.5444677071855757
+                ]
+              },
+              "expected": {
+                "nu_star": 0.022626401127456893,
+                "u_euclidean": [
+                  0.03161130804431647,
+                  -0.021273854613847502,
+                  0.1141470935585725,
+                  1.5722618089981482
+                ],
+                "u_weighted": [
+                  0.04858869586583042,
+                  -0.05546640226707056,
+                  0.309306846033093,
+                  1.5444677071855757
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.022626401127456893
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00023629999486729503,
+          "score": 1.0,
+          "seed": 16
+        },
+        {
+          "case_id": "seed-17",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.5169136041930809,
+                "ratio_weighted": 0.789212029856872
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.5169136041930809,
+                "ratio_weighted": 0.789212029856872
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.3342379767412024,
+                "u_euclidean": [
+                  -0.2697093927938943,
+                  -0.5763403740073224,
+                  -0.6201321179261329,
+                  -0.15782775887157696
+                ],
+                "u_weighted": [
+                  -0.4564264728065342,
+                  -0.6935840579596871,
+                  -0.2901040759536,
+                  -0.2020902842958935
+                ]
+              },
+              "expected": {
+                "nu_star": 0.3342379767412024,
+                "u_euclidean": [
+                  -0.2697093927938943,
+                  -0.5763403740073224,
+                  -0.6201321179261329,
+                  -0.15782775887157696
+                ],
+                "u_weighted": [
+                  -0.4564264728065342,
+                  -0.6935840579596871,
+                  -0.2901040759536,
+                  -0.2020902842958935
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.3342379767412024
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022740004351362586,
+          "score": 1.0,
+          "seed": 17
+        },
+        {
+          "case_id": "seed-18",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.5051006756964325,
+                "ratio_weighted": 0.9995738243870517
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.5051006756964325,
+                "ratio_weighted": 0.9995738243870517
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.06164586655099695,
+                "u_euclidean": [
+                  0.042832721032886545,
+                  2.2686549961831273,
+                  0.3169884642929849,
+                  -0.06931612167830375,
+                  0.07996274862263122
+                ],
+                "u_weighted": [
+                  0.10526082973397356,
+                  2.0514405208005715,
+                  0.9682849810649383,
+                  -0.20979499967320475,
+                  0.24337786871798195
+                ]
+              },
+              "expected": {
+                "nu_star": 0.06164586655099695,
+                "u_euclidean": [
+                  0.042832721032886545,
+                  2.2686549961831273,
+                  0.3169884642929849,
+                  -0.06931612167830375,
+                  0.07996274862263122
+                ],
+                "u_weighted": [
+                  0.10526082973397356,
+                  2.0514405208005715,
+                  0.9682849810649383,
+                  -0.20979499967320475,
+                  0.24337786871798195
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.06164586655099695
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002843000111170113,
+          "score": 1.0,
+          "seed": 18
+        },
+        {
+          "case_id": "seed-19",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.31072337655440535,
+                "ratio_weighted": 0.5320817057590457
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.31072337655440535,
+                "ratio_weighted": 0.5320817057590457
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 11.984032254430254,
+                "u_euclidean": [
+                  1.488517239612174,
+                  -1.409123638285614,
+                  1.5837458363163044,
+                  1.1012820984381342
+                ],
+                "u_weighted": [
+                  0.09509119173317342,
+                  -0.00781459715169934,
+                  0.15278833142326323,
+                  2.808903426266997
+                ]
+              },
+              "expected": {
+                "nu_star": 11.984032254430254,
+                "u_euclidean": [
+                  1.488517239612174,
+                  -1.409123638285614,
+                  1.5837458363163044,
+                  1.1012820984381342
+                ],
+                "u_weighted": [
+                  0.09509119173317342,
+                  -0.00781459715169934,
+                  0.15278833142326323,
+                  2.808903426266997
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 11.984032254430254
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001846000086516142,
+          "score": 1.0,
+          "seed": 19
+        },
+        {
+          "case_id": "seed-20",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1447584323956042,
+                "ratio_weighted": 0.9873220318394333
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1447584323956042,
+                "ratio_weighted": 0.9873220318394333
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.017807029999428067,
+                "u_euclidean": [
+                  -0.08557745055665365,
+                  0.22864947960659257,
+                  0.08831903275966974,
+                  1.632303763706492,
+                  0.01219266764180176
+                ],
+                "u_weighted": [
+                  -0.10345162981892826,
+                  0.3958988129583172,
+                  0.15116306101044924,
+                  1.5942075690576842,
+                  0.01350630229639067
+                ]
+              },
+              "expected": {
+                "nu_star": 0.017807029999428067,
+                "u_euclidean": [
+                  -0.08557745055665365,
+                  0.22864947960659257,
+                  0.08831903275966974,
+                  1.632303763706492,
+                  0.01219266764180176
+                ],
+                "u_weighted": [
+                  -0.10345162981892826,
+                  0.3958988129583172,
+                  0.15116306101044924,
+                  1.5942075690576842,
+                  0.01350630229639067
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.017807029999428067
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00021199998445808887,
+          "score": 1.0,
+          "seed": 20
+        },
+        {
+          "case_id": "seed-21",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.4632263945637396,
+                "ratio_weighted": 0.5380069348505901
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.4632263945637396,
+                "ratio_weighted": 0.5380069348505901
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 41.51556746753659,
+                "u_euclidean": [
+                  -1.0281370397604923,
+                  -1.0319645545842775,
+                  -1.3916419635565067
+                ],
+                "u_weighted": [
+                  -1.610766758247681,
+                  -0.002358536857001671,
+                  -1.210003659914032
+                ]
+              },
+              "expected": {
+                "nu_star": 41.51556746753659,
+                "u_euclidean": [
+                  -1.0281370397604923,
+                  -1.0319645545842775,
+                  -1.3916419635565067
+                ],
+                "u_weighted": [
+                  -1.610766758247681,
+                  -0.002358536857001671,
+                  -1.210003659914032
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 41.51556746753659
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001742999884299934,
+          "score": 1.0,
+          "seed": 21
+        },
+        {
+          "case_id": "seed-22",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.262212356335821,
+                "ratio_weighted": 0.9998506365128004
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.262212356335821,
+                "ratio_weighted": 0.9998506365128004
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.034671445379185976,
+                "u_euclidean": [
+                  0.986653734946994,
+                  -0.01648644801446741,
+                  -0.03250977891384958,
+                  0.13598693064664213,
+                  0.05633181387646123
+                ],
+                "u_weighted": [
+                  0.9434760598398013,
+                  -0.03541688473158993,
+                  -0.06876604019797522,
+                  0.2926702074877425,
+                  0.12121860454965752
+                ]
+              },
+              "expected": {
+                "nu_star": 0.034671445379185976,
+                "u_euclidean": [
+                  0.986653734946994,
+                  -0.01648644801446741,
+                  -0.03250977891384958,
+                  0.13598693064664213,
+                  0.05633181387646123
+                ],
+                "u_weighted": [
+                  0.9434760598398013,
+                  -0.03541688473158993,
+                  -0.06876604019797522,
+                  0.2926702074877425,
+                  0.12121860454965752
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.034671445379185976
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002549999626353383,
+          "score": 1.0,
+          "seed": 22
+        },
+        {
+          "case_id": "seed-23",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.689960126547625,
+                "ratio_weighted": 0.6880471882189577
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.689960126547625,
+                "ratio_weighted": 0.6880471882189577
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.024760626170779357,
+                "u_euclidean": [
+                  0.41837307659060047,
+                  -2.0616228020800382
+                ],
+                "u_weighted": [
+                  0.44542082767060537,
+                  -2.0559486607280504
+                ]
+              },
+              "expected": {
+                "nu_star": 0.024760626170779357,
+                "u_euclidean": [
+                  0.41837307659060047,
+                  -2.0616228020800382
+                ],
+                "u_weighted": [
+                  0.44542082767060537,
+                  -2.0559486607280504
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.024760626170779357
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00016820000018924475,
+          "score": 1.0,
+          "seed": 23
+        },
+        {
+          "case_id": "seed-24",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.328283847432361,
+                "ratio_weighted": 0.9083324818706766
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.328283847432361,
+                "ratio_weighted": 0.9083324818706766
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 6.739855544686701,
+                "u_euclidean": [
+                  0.21628078339533366,
+                  1.4957750265126477,
+                  -0.06983615697644299
+                ],
+                "u_weighted": [
+                  0.5876569892057086,
+                  1.3908479702729188,
+                  -0.09590924174255938
+                ]
+              },
+              "expected": {
+                "nu_star": 6.739855544686701,
+                "u_euclidean": [
+                  0.21628078339533366,
+                  1.4957750265126477,
+                  -0.06983615697644299
+                ],
+                "u_weighted": [
+                  0.5876569892057086,
+                  1.3908479702729188,
+                  -0.09590924174255938
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 6.739855544686701
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002239999594166875,
+          "score": 1.0,
+          "seed": 24
+        },
+        {
+          "case_id": "seed-25",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.5854444400387789,
+                "ratio_weighted": 0.7798410623676326
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.5854444400387789,
+                "ratio_weighted": 0.7798410623676326
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.12801383796513138,
+                "u_euclidean": [
+                  0.1642076602290844,
+                  -0.08439078003981959,
+                  0.35087361057927774,
+                  0.3059124816513792
+                ],
+                "u_weighted": [
+                  0.23653536171791276,
+                  -0.21106713561020335,
+                  0.07699303781516961,
+                  0.37994006831993365
+                ]
+              },
+              "expected": {
+                "nu_star": 0.12801383796513138,
+                "u_euclidean": [
+                  0.1642076602290844,
+                  -0.08439078003981959,
+                  0.35087361057927774,
+                  0.3059124816513792
+                ],
+                "u_weighted": [
+                  0.23653536171791276,
+                  -0.21106713561020335,
+                  0.07699303781516961,
+                  0.37994006831993365
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.12801383796513138
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019400002202019095,
+          "score": 1.0,
+          "seed": 25
+        },
+        {
+          "case_id": "seed-26",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.5662038253414305,
+                "ratio_weighted": 0.9978826121134419
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.5662038253414305,
+                "ratio_weighted": 0.9978826121134419
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.03803444098139605,
+                "u_euclidean": [
+                  1.0666687684397316,
+                  0.0600192578346364,
+                  0.19245104532910218,
+                  0.0025607938323927884,
+                  0.031062511964305872
+                ],
+                "u_weighted": [
+                  0.9615483634491627,
+                  0.14843702502357692,
+                  0.4762995023937581,
+                  0.006296403783179333,
+                  0.07670559763046875
+                ]
+              },
+              "expected": {
+                "nu_star": 0.03803444098139605,
+                "u_euclidean": [
+                  1.0666687684397316,
+                  0.0600192578346364,
+                  0.19245104532910218,
+                  0.0025607938323927884,
+                  0.031062511964305872
+                ],
+                "u_weighted": [
+                  0.9615483634491627,
+                  0.14843702502357692,
+                  0.4762995023937581,
+                  0.006296403783179333,
+                  0.07670559763046875
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.03803444098139605
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002475999644957483,
+          "score": 1.0,
+          "seed": 26
+        },
+        {
+          "case_id": "seed-27",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.9896923516140794,
+                "ratio_weighted": 0.7443299527506075
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.9896923516140794,
+                "ratio_weighted": 0.7443299527506075
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.00940717520327685,
+                "u_euclidean": [
+                  1.261035925564341,
+                  -0.24458190664428675
+                ],
+                "u_weighted": [
+                  1.250789401141005,
+                  -0.2925026300992775
+                ]
+              },
+              "expected": {
+                "nu_star": 0.00940717520327685,
+                "u_euclidean": [
+                  1.261035925564341,
+                  -0.24458190664428675
+                ],
+                "u_weighted": [
+                  1.250789401141005,
+                  -0.2925026300992775
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.00940717520327685
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00018289999570697546,
+          "score": 1.0,
+          "seed": 27
+        },
+        {
+          "case_id": "seed-28",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.2266153356472804,
+                "ratio_weighted": 0.9985718871109628
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.2266153356472804,
+                "ratio_weighted": 0.9985718871109628
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.029071650055083262,
+                "u_euclidean": [
+                  0.23108175944561335,
+                  2.7017642601358443,
+                  0.03802834061162692,
+                  -0.042772183713283236
+                ],
+                "u_weighted": [
+                  0.674514882482034,
+                  2.6240639382381263,
+                  0.04220745258196834,
+                  -0.1172227093187865
+                ]
+              },
+              "expected": {
+                "nu_star": 0.029071650055083262,
+                "u_euclidean": [
+                  0.23108175944561335,
+                  2.7017642601358443,
+                  0.03802834061162692,
+                  -0.042772183713283236
+                ],
+                "u_weighted": [
+                  0.674514882482034,
+                  2.6240639382381263,
+                  0.04220745258196834,
+                  -0.1172227093187865
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.029071650055083262
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002449000021442771,
+          "score": 1.0,
+          "seed": 28
+        },
+        {
+          "case_id": "seed-29",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.3034323282425296,
+                "ratio_weighted": 0.3890322629294683
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.3034323282425296,
+                "ratio_weighted": 0.3890322629294683
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 1.3047941899681383,
+                "u_euclidean": [
+                  -0.06783688303681344,
+                  0.7881739105658574,
+                  -0.9116057655825424,
+                  -0.5004012739504643,
+                  -1.1877809020644086
+                ],
+                "u_weighted": [
+                  -0.17641301155490785,
+                  0.3809654123262865,
+                  -0.10351710381160004,
+                  -0.016686132572813178,
+                  -1.7119636445566708
+                ]
+              },
+              "expected": {
+                "nu_star": 1.3047941899681383,
+                "u_euclidean": [
+                  -0.06783688303681344,
+                  0.7881739105658574,
+                  -0.9116057655825424,
+                  -0.5004012739504643,
+                  -1.1877809020644086
+                ],
+                "u_weighted": [
+                  -0.17641301155490785,
+                  0.3809654123262865,
+                  -0.10351710381160004,
+                  -0.016686132572813178,
+                  -1.7119636445566708
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 1.3047941899681383
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00018839997937902808,
+          "score": 1.0,
+          "seed": 29
+        },
+        {
+          "case_id": "seed-30",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1564911049752107,
+                "ratio_weighted": 0.9930670727498482
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1564911049752107,
+                "ratio_weighted": 0.9930670727498482
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.024077456567102088,
+                "u_euclidean": [
+                  1.557650655289286,
+                  0.21753628350522394
+                ],
+                "u_weighted": [
+                  1.5239204722880448,
+                  0.38892671894045516
+                ]
+              },
+              "expected": {
+                "nu_star": 0.024077456567102088,
+                "u_euclidean": [
+                  1.557650655289286,
+                  0.21753628350522394
+                ],
+                "u_weighted": [
+                  1.5239204722880448,
+                  0.38892671894045516
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.024077456567102088
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022159999934956431,
+          "score": 1.0,
+          "seed": 30
+        },
+        {
+          "case_id": "seed-31",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.328311915100733,
+                "ratio_weighted": 0.4203692043803622
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.328311915100733,
+                "ratio_weighted": 0.4203692043803622
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 26.36704271562522,
+                "u_euclidean": [
+                  0.30679022601437084,
+                  0.10673997472532933,
+                  0.4553025548092016,
+                  -0.3674353609586274
+                ],
+                "u_weighted": [
+                  0.36643699096487414,
+                  0.02194962392587411,
+                  0.559521809522212,
+                  -0.0005623273126035995
+                ]
+              },
+              "expected": {
+                "nu_star": 26.36704271562522,
+                "u_euclidean": [
+                  0.30679022601437084,
+                  0.10673997472532933,
+                  0.4553025548092016,
+                  -0.3674353609586274
+                ],
+                "u_weighted": [
+                  0.36643699096487414,
+                  0.02194962392587411,
+                  0.559521809522212,
+                  -0.0005623273126035995
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 26.36704271562522
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019300001440569758,
+          "score": 1.0,
+          "seed": 31
+        },
+        {
+          "case_id": "seed-32",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3736022981464804,
+                "ratio_weighted": 0.9935643424550993
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3736022981464804,
+                "ratio_weighted": 0.9935643424550993
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.93256841972998,
+                "u_euclidean": [
+                  0.029864934603210252,
+                  1.917943957546273,
+                  -0.06635357559494919,
+                  0.20701006606750014,
+                  0.021402276212231407
+                ],
+                "u_weighted": [
+                  0.041571323189033525,
+                  1.8100405974859095,
+                  -0.19763582400690047,
+                  0.6369800803921096,
+                  0.06585043109670662
+                ]
+              },
+              "expected": {
+                "nu_star": 0.93256841972998,
+                "u_euclidean": [
+                  0.029864934603210252,
+                  1.917943957546273,
+                  -0.06635357559494919,
+                  0.20701006606750014,
+                  0.021402276212231407
+                ],
+                "u_weighted": [
+                  0.041571323189033525,
+                  1.8100405974859095,
+                  -0.19763582400690047,
+                  0.6369800803921096,
+                  0.06585043109670662
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.93256841972998
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002475999644957483,
+          "score": 1.0,
+          "seed": 32
+        },
+        {
+          "case_id": "seed-33",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.8475373273749043,
+                "ratio_weighted": 0.99925072897551
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.8475373273749043,
+                "ratio_weighted": 0.99925072897551
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.16930659082334684,
+                "u_euclidean": [
+                  0.5101506473174113,
+                  1.5118712106166046,
+                  0.22094100767748304,
+                  -0.8843803488966735,
+                  -0.5605043974602909
+                ],
+                "u_weighted": [
+                  0.7443102075601864,
+                  1.1574908305808682,
+                  0.316414615054833,
+                  -1.0156452990510396,
+                  -0.815892554414066
+                ]
+              },
+              "expected": {
+                "nu_star": 0.16930659082334684,
+                "u_euclidean": [
+                  0.5101506473174113,
+                  1.5118712106166046,
+                  0.22094100767748304,
+                  -0.8843803488966735,
+                  -0.5605043974602909
+                ],
+                "u_weighted": [
+                  0.7443102075601864,
+                  1.1574908305808682,
+                  0.316414615054833,
+                  -1.0156452990510396,
+                  -0.815892554414066
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.16930659082334684
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00021899997955188155,
+          "score": 1.0,
+          "seed": 33
+        },
+        {
+          "case_id": "seed-34",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3554623076039358,
+                "ratio_weighted": 0.8960321199289155
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3554623076039358,
+                "ratio_weighted": 0.8960321199289155
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.3803797100307467,
+                "u_euclidean": [
+                  2.655894423504074,
+                  0.3619332231805303
+                ],
+                "u_weighted": [
+                  2.450006247778998,
+                  1.0873087108479187
+                ]
+              },
+              "expected": {
+                "nu_star": 0.3803797100307467,
+                "u_euclidean": [
+                  2.655894423504074,
+                  0.3619332231805303
+                ],
+                "u_weighted": [
+                  2.450006247778998,
+                  1.0873087108479187
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.3803797100307467
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00021899997955188155,
+          "score": 1.0,
+          "seed": 34
+        },
+        {
+          "case_id": "seed-35",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.5590010095772608,
+                "ratio_weighted": 0.5589549417364849
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.5590010095772608,
+                "ratio_weighted": 0.5589549417364849
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 587.9667040082808,
+                "u_euclidean": [
+                  1.6462345926477853,
+                  0.0037616178606708532
+                ],
+                "u_weighted": [
+                  1.6462339161197503,
+                  0.004046877336926878
+                ]
+              },
+              "expected": {
+                "nu_star": 587.9667040082808,
+                "u_euclidean": [
+                  1.6462345926477853,
+                  0.0037616178606708532
+                ],
+                "u_weighted": [
+                  1.6462339161197503,
+                  0.004046877336926878
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 587.9667040082808
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00016549997963011265,
+          "score": 1.0,
+          "seed": 35
+        },
+        {
+          "case_id": "seed-36",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1406641375437998,
+                "ratio_weighted": 0.9918705575010137
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1406641375437998,
+                "ratio_weighted": 0.9918705575010137
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.9094696447864462,
+                "u_euclidean": [
+                  0.18181439168059127,
+                  1.4844993910462763,
+                  0.0004709649241977941
+                ],
+                "u_weighted": [
+                  0.33370640986525224,
+                  1.4578869870379774,
+                  0.0008377870137691059
+                ]
+              },
+              "expected": {
+                "nu_star": 0.9094696447864462,
+                "u_euclidean": [
+                  0.18181439168059127,
+                  1.4844993910462763,
+                  0.0004709649241977941
+                ],
+                "u_weighted": [
+                  0.33370640986525224,
+                  1.4578869870379774,
+                  0.0008377870137691059
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.9094696447864462
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00021889997879043221,
+          "score": 1.0,
+          "seed": 36
+        },
+        {
+          "case_id": "seed-37",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.24219896753724676,
+                "ratio_weighted": 0.5737175741712047
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.24219896753724676,
+                "ratio_weighted": 0.5737175741712047
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 21.6583936856428,
+                "u_euclidean": [
+                  1.8882311697244745,
+                  1.0368409724926568
+                ],
+                "u_weighted": [
+                  0.006659653098756617,
+                  2.1541615077749343
+                ]
+              },
+              "expected": {
+                "nu_star": 21.6583936856428,
+                "u_euclidean": [
+                  1.8882311697244745,
+                  1.0368409724926568
+                ],
+                "u_weighted": [
+                  0.006659653098756617,
+                  2.1541615077749343
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 21.6583936856428
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001878999755717814,
+          "score": 1.0,
+          "seed": 37
+        },
+        {
+          "case_id": "seed-38",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3344859901074668,
+                "ratio_weighted": 0.9310321296442811
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3344859901074668,
+                "ratio_weighted": 0.9310321296442811
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 23.916105043781045,
+                "u_euclidean": [
+                  0.1854866623092191,
+                  1.108933876032136
+                ],
+                "u_weighted": [
+                  0.44321255182494984,
+                  1.033296800155254
+                ]
+              },
+              "expected": {
+                "nu_star": 23.916105043781045,
+                "u_euclidean": [
+                  0.1854866623092191,
+                  1.108933876032136
+                ],
+                "u_weighted": [
+                  0.44321255182494984,
+                  1.033296800155254
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 23.916105043781045
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002885999856516719,
+          "score": 1.0,
+          "seed": 38
+        },
+        {
+          "case_id": "seed-39",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1052678380922794,
+                "ratio_weighted": 0.9939193381950484
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1052678380922794,
+                "ratio_weighted": 0.9939193381950484
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.04386354503063669,
+                "u_euclidean": [
+                  1.7081893738781018,
+                  -0.5482594134302708,
+                  0.36810269585518673,
+                  0.15559582104222733,
+                  -0.19531075821388208
+                ],
+                "u_weighted": [
+                  1.5031471768602926,
+                  -0.8195990661662782,
+                  0.6177551197057642,
+                  0.26245137144061537,
+                  -0.18616952780533796
+                ]
+              },
+              "expected": {
+                "nu_star": 0.04386354503063669,
+                "u_euclidean": [
+                  1.7081893738781018,
+                  -0.5482594134302708,
+                  0.36810269585518673,
+                  0.15559582104222733,
+                  -0.19531075821388208
+                ],
+                "u_weighted": [
+                  1.5031471768602926,
+                  -0.8195990661662782,
+                  0.6177551197057642,
+                  0.26245137144061537,
+                  -0.18616952780533796
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.04386354503063669
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00023630005307495594,
+          "score": 1.0,
+          "seed": 39
+        },
+        {
+          "case_id": "seed-40",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1038639034594966,
+                "ratio_weighted": 0.9999329768241725
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1038639034594966,
+                "ratio_weighted": 0.9999329768241725
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.016236450605732613,
+                "u_euclidean": [
+                  0.2295757048216794,
+                  2.21703668555636,
+                  -0.11466999769122675,
+                  -0.08708274091664661
+                ],
+                "u_weighted": [
+                  0.41024042010492745,
+                  2.180420748903247,
+                  -0.20479882531540028,
+                  -0.15561130452805796
+                ]
+              },
+              "expected": {
+                "nu_star": 0.016236450605732613,
+                "u_euclidean": [
+                  0.2295757048216794,
+                  2.21703668555636,
+                  -0.11466999769122675,
+                  -0.08708274091664661
+                ],
+                "u_weighted": [
+                  0.41024042010492745,
+                  2.180420748903247,
+                  -0.20479882531540028,
+                  -0.15561130452805796
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.016236450605732613
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002579999854788184,
+          "score": 1.0,
+          "seed": 40
+        },
+        {
+          "case_id": "seed-41",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.4144349861181674,
+                "ratio_weighted": 0.47166420771909445
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.4144349861181674,
+                "ratio_weighted": 0.47166420771909445
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 211.06247278909018,
+                "u_euclidean": [
+                  0.10216164579982545,
+                  -1.2758023915418926,
+                  -1.4800303985498808,
+                  -1.4237203379686278
+                ],
+                "u_weighted": [
+                  5.9531349941377826e-05,
+                  -1.4450049022192424,
+                  -1.9409844523429673,
+                  -0.010886243383743303
+                ]
+              },
+              "expected": {
+                "nu_star": 211.06247278909018,
+                "u_euclidean": [
+                  0.10216164579982545,
+                  -1.2758023915418926,
+                  -1.4800303985498808,
+                  -1.4237203379686278
+                ],
+                "u_weighted": [
+                  5.9531349941377826e-05,
+                  -1.4450049022192424,
+                  -1.9409844523429673,
+                  -0.010886243383743303
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 211.06247278909018
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001748999929986894,
+          "score": 1.0,
+          "seed": 41
+        },
+        {
+          "case_id": "seed-42",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3112326386381306,
+                "ratio_weighted": 0.8923926907748108
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.3112326386381306,
+                "ratio_weighted": 0.8923926907748108
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 63.715582983787726,
+                "u_euclidean": [
+                  0.20962950786026718,
+                  1.5833795657735916
+                ],
+                "u_weighted": [
+                  0.5919914387425641,
+                  1.483435713582025
+                ]
+              },
+              "expected": {
+                "nu_star": 63.715582983787726,
+                "u_euclidean": [
+                  0.20962950786026718,
+                  1.5833795657735916
+                ],
+                "u_weighted": [
+                  0.5919914387425641,
+                  1.483435713582025
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 63.715582983787726
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002142000012099743,
+          "score": 1.0,
+          "seed": 42
+        },
+        {
+          "case_id": "seed-43",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.3796761818953613,
+                "ratio_weighted": 0.8231379119876827
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.3796761818953613,
+                "ratio_weighted": 0.8231379119876827
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 8.883267587614684,
+                "u_euclidean": [
+                  0.006905814492732827,
+                  0.08529248163932565,
+                  -0.32486421373611457,
+                  0.508483822290565
+                ],
+                "u_weighted": [
+                  3.321230146610304e-05,
+                  0.27424624285375737,
+                  -0.5436503451567476,
+                  0.025462756804788933
+                ]
+              },
+              "expected": {
+                "nu_star": 8.883267587614684,
+                "u_euclidean": [
+                  0.006905814492732827,
+                  0.08529248163932565,
+                  -0.32486421373611457,
+                  0.508483822290565
+                ],
+                "u_weighted": [
+                  3.321230146610304e-05,
+                  0.27424624285375737,
+                  -0.5436503451567476,
+                  0.025462756804788933
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 8.883267587614684
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020640000002458692,
+          "score": 1.0,
+          "seed": 43
+        },
+        {
+          "case_id": "seed-44",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.45009976815665,
+                "ratio_weighted": 0.9994446881893843
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.45009976815665,
+                "ratio_weighted": 0.9994446881893843
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.09822769541076799,
+                "u_euclidean": [
+                  -0.018873220792453894,
+                  0.21725840011588513,
+                  1.1240398789404475,
+                  -0.02548279132230483
+                ],
+                "u_weighted": [
+                  -0.039770313286936865,
+                  0.49982395443173255,
+                  1.0280235077436106,
+                  -0.05860407212672382
+                ]
+              },
+              "expected": {
+                "nu_star": 0.09822769541076799,
+                "u_euclidean": [
+                  -0.018873220792453894,
+                  0.21725840011588513,
+                  1.1240398789404475,
+                  -0.02548279132230483
+                ],
+                "u_weighted": [
+                  -0.039770313286936865,
+                  0.49982395443173255,
+                  1.0280235077436106,
+                  -0.05860407212672382
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.09822769541076799
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002487000310793519,
+          "score": 1.0,
+          "seed": 44
+        },
+        {
+          "case_id": "seed-45",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.3430775935210892,
+                "ratio_weighted": 0.36974985820179707
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.3430775935210892,
+                "ratio_weighted": 0.36974985820179707
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 162.16505682144214,
+                "u_euclidean": [
+                  0.9228635352727316,
+                  -1.193232888542573,
+                  0.6272146935549188,
+                  -0.0237973035059474,
+                  -0.8046269410075252
+                ],
+                "u_weighted": [
+                  0.7633523265084959,
+                  -1.4144514229761094,
+                  0.038582540709933014,
+                  -0.022306307036267844,
+                  -0.8552807390382985
+                ]
+              },
+              "expected": {
+                "nu_star": 162.16505682144214,
+                "u_euclidean": [
+                  0.9228635352727316,
+                  -1.193232888542573,
+                  0.6272146935549188,
+                  -0.0237973035059474,
+                  -0.8046269410075252
+                ],
+                "u_weighted": [
+                  0.7633523265084959,
+                  -1.4144514229761094,
+                  0.038582540709933014,
+                  -0.022306307036267844,
+                  -0.8552807390382985
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 162.16505682144214
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00017469999147579074,
+          "score": 1.0,
+          "seed": 45
+        },
+        {
+          "case_id": "seed-46",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.4882833249389515,
+                "ratio_weighted": 0.9992386916942202
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.4882833249389515,
+                "ratio_weighted": 0.9992386916942202
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.05466135290821844,
+                "u_euclidean": [
+                  -0.0005637926517897926,
+                  -0.010847957075385358,
+                  0.08941786152636502,
+                  0.6871886880403406
+                ],
+                "u_weighted": [
+                  -0.001303880709807842,
+                  -0.030903669645035478,
+                  0.2557865154876102,
+                  0.6433959624971919
+                ]
+              },
+              "expected": {
+                "nu_star": 0.05466135290821844,
+                "u_euclidean": [
+                  -0.0005637926517897926,
+                  -0.010847957075385358,
+                  0.08941786152636502,
+                  0.6871886880403406
+                ],
+                "u_weighted": [
+                  -0.001303880709807842,
+                  -0.030903669645035478,
+                  0.2557865154876102,
+                  0.6433959624971919
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.05466135290821844
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00025460001779720187,
+          "score": 1.0,
+          "seed": 46
+        },
+        {
+          "case_id": "seed-47",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.49423337581762267,
+                "ratio_weighted": 0.606792178189554
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.49423337581762267,
+                "ratio_weighted": 0.606792178189554
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.9422215925273869,
+                "u_euclidean": [
+                  -2.0734658229323575,
+                  -1.1768669469383073
+                ],
+                "u_weighted": [
+                  -2.383254086499945,
+                  -0.06615352481738063
+                ]
+              },
+              "expected": {
+                "nu_star": 0.9422215925273869,
+                "u_euclidean": [
+                  -2.0734658229323575,
+                  -1.1768669469383073
+                ],
+                "u_weighted": [
+                  -2.383254086499945,
+                  -0.06615352481738063
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.9422215925273869
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00026999996043741703,
+          "score": 1.0,
+          "seed": 47
+        },
+        {
+          "case_id": "seed-48",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.2284725148834899,
+                "ratio_weighted": 0.9503538302348077
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.2284725148834899,
+                "ratio_weighted": 0.9503538302348077
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 5.864805076668554,
+                "u_euclidean": [
+                  1.9718779533775181,
+                  0.26371174308876616
+                ],
+                "u_weighted": [
+                  1.8835701625546364,
+                  0.6403202239451183
+                ]
+              },
+              "expected": {
+                "nu_star": 5.864805076668554,
+                "u_euclidean": [
+                  1.9718779533775181,
+                  0.26371174308876616
+                ],
+                "u_weighted": [
+                  1.8835701625546364,
+                  0.6403202239451183
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 5.864805076668554
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0007091000443324447,
+          "score": 1.0,
+          "seed": 48
+        },
+        {
+          "case_id": "seed-49",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.34644793347219155,
+                "ratio_weighted": 0.47509534229411676
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.34644793347219155,
+                "ratio_weighted": 0.47509534229411676
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 13.4821179966273,
+                "u_euclidean": [
+                  1.4685407113807605,
+                  1.3326095885375224
+                ],
+                "u_weighted": [
+                  0.277648266363525,
+                  1.9635100143951858
+                ]
+              },
+              "expected": {
+                "nu_star": 13.4821179966273,
+                "u_euclidean": [
+                  1.4685407113807605,
+                  1.3326095885375224
+                ],
+                "u_weighted": [
+                  0.277648266363525,
+                  1.9635100143951858
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 13.4821179966273
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002652999828569591,
+          "score": 1.0,
+          "seed": 49
+        },
+        {
+          "case_id": "anisotropic-l2-ball-violation",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": true,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1256175208641093,
+                "ratio_weighted": 0.9999978853211495
+              },
+              "expected": {
+                "euclidean_violates_lemma4": true,
+                "ratio_euclidean": 1.1256175208641093,
+                "ratio_weighted": 0.9999978853211495
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 1.0412413637600826,
+                "u_euclidean": [
+                  0.09950371902099893,
+                  0.9950371902099893
+                ],
+                "u_weighted": [
+                  0.1999997917519441,
+                  0.9797959396217045
+                ]
+              },
+              "expected": {
+                "nu_star": 1.0412413637600826,
+                "u_euclidean": [
+                  0.09950371902099893,
+                  0.9950371902099893
+                ],
+                "u_weighted": [
+                  0.1999997917519441,
+                  0.9797959396217045
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 1.0412413637600826
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00036449998151510954,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "box-domain-decoupling",
+          "diagnostics": {
+            "domain": "box",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.9999976562619017,
+                "ratio_weighted": 0.9999976562619017
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.9999976562619017,
+                "ratio_weighted": 0.9999976562619017
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.0,
+                "u_euclidean": [
+                  0.2,
+                  1.0
+                ],
+                "u_weighted": [
+                  0.2,
+                  1.0
+                ]
+              },
+              "expected": {
+                "nu_star": 0.0,
+                "u_euclidean": [
+                  0.2,
+                  1.0
+                ],
+                "u_weighted": [
+                  0.2,
+                  1.0
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.0
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00021500000730156898,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "interior-point-degenerate",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 1.0,
+                "ratio_weighted": 1.0
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 1.0,
+                "ratio_weighted": 1.0
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 0.0,
+                "u_euclidean": [
+                  0.5,
+                  -0.5,
+                  0.5
+                ],
+                "u_weighted": [
+                  0.5,
+                  -0.5,
+                  0.5
+                ]
+              },
+              "expected": {
+                "nu_star": 0.0,
+                "u_euclidean": [
+                  0.5,
+                  -0.5,
+                  0.5
+                ],
+                "u_weighted": [
+                  0.5,
+                  -0.5,
+                  0.5
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 0.0
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00013509998098015785,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "isotropic-metric-degenerate",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": false,
+            "lemma4_applies": true
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.33333333333333337,
+                "ratio_weighted": 0.33333333333333337
+              },
+              "expected": {
+                "euclidean_violates_lemma4": false,
+                "ratio_euclidean": 0.33333333333333337,
+                "ratio_weighted": 0.33333333333333337
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": 8.0,
+                "u_euclidean": [
+                  0.6666666666666666,
+                  -0.3333333333333333,
+                  0.6666666666666666
+                ],
+                "u_weighted": [
+                  0.6666666666666666,
+                  -0.3333333333333333,
+                  0.6666666666666666
+                ]
+              },
+              "expected": {
+                "nu_star": 8.0,
+                "u_euclidean": [
+                  0.6666666666666666,
+                  -0.3333333333333333,
+                  0.6666666666666666
+                ],
+                "u_weighted": [
+                  0.6666666666666666,
+                  -0.3333333333333333,
+                  0.6666666666666666
+                ]
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": 8.0
+              },
+              "expected": {
+                "feasible": true,
+                "vi_upper": 0.0
+              },
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00015310000162571669,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "non-pd-metric",
+          "diagnostics": {
+            "domain": "l2_ball",
+            "euclidean_violates_lemma4": null,
+            "lemma4_applies": false
+          },
+          "invariants": {
+            "box-projection-equivalence": {
+              "actual": true,
+              "expected": true,
+              "message": "On boxes, weighted and Euclidean projections must agree identically",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lemma4-weighted-contraction": {
+              "actual": {
+                "euclidean_violates_lemma4": null,
+                "ratio_euclidean": null,
+                "ratio_weighted": null
+              },
+              "expected": {
+                "euclidean_violates_lemma4": null,
+                "ratio_euclidean": null,
+                "ratio_weighted": null
+              },
+              "message": "Weighted projection must satisfy Lemma 4 contraction r_Q <= 1 and classify Euclidean violation",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "projection-accuracy": {
+              "actual": {
+                "nu_star": null,
+                "u_euclidean": [
+                  0.5773502691896258,
+                  0.5773502691896258,
+                  0.5773502691896258
+                ],
+                "u_weighted": null
+              },
+              "expected": {
+                "nu_star": null,
+                "u_euclidean": [
+                  0.5773502691896258,
+                  0.5773502691896258,
+                  0.5773502691896258
+                ],
+                "u_weighted": null
+              },
+              "message": "Weighted/Euclidean projections and multiplier nu_star must match KKT secular reference",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "variational-inequality-and-feasibility": {
+              "actual": {
+                "nu_star": null
+              },
+              "expected": null,
+              "message": "u_weighted must be feasible and satisfy <Q(y - u_Q), x_star - u_Q> <= 0",
+              "passed": true,
+              "tolerance": 1e-11
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 6.520003080368042e-05,
+          "score": 1.0,
+          "seed": null
+        }
+      ],
+      "passed": true,
+      "problem_id": "P13",
+      "status": "implemented"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "P13",
+  "summary": {
+    "passed": true,
+    "registered_problems": 1,
+    "required_verified_problems": 20,
+    "total_cases": 55,
+    "verified_problems": 0
+  }
+}
