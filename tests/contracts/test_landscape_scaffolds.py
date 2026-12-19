@@ -29,4 +29,13 @@ def test_required_landscape_drafts_have_exact_registry_names() -> None:
 
 
 def test_landscape_drafts_do_not_register_placeholders() -> None:
-    assert iter_landscapes() == ()
+    # Only completed required landscapes may register; drafts and templates never do.
+    registered = {landscape.name for landscape in iter_landscapes()}
+    assert registered <= {
+        "quadratic",
+        "rosenbrock",
+        "logistic-regression",
+        "mlp",
+        "reddi-online",
+    }
+    assert "replace-me" not in registered

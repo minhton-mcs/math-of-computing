@@ -23,10 +23,10 @@ Extension slots are independent unless a dependency is explicitly approved here.
 | P15 | D | Extension | Independent | RMSProp |  |  |  |
 | P16 | D | Extension | Independent | RMSProp |  |  |  |
 | P17 | D | Anchor | WP A: GD | GD | Small MLP | Measure Hessian sharpness by HVP/power iteration and test its approach to about `2/eta`. | Lecturer PDF; [Cohen et al.](https://arxiv.org/abs/2103.00065) |
-| P18 | E | Extension | Independent | SGD |  |  |  |
+| P18 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Closed-form `lambda_max(H(x*))`, linear stability threshold `eta<2/lambda_max`; nonlinear period-2 orbit just above it. [Proposal](docs/problems/P18.md) | Wu, Ma & E (NeurIPS 2018) |
 | P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | Solve `Sigma=A Sigma A^T + eta^2 C/B` independently with the discrete Lyapunov equation. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
-| P20 | E | Extension | Independent | SGD |  |  |  |
-| P21 | E | Extension | Independent | SGD |  |  |  |
+| P20 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Robbins–Monro `eta_t=c/(t+t0)`: MSE exponent `min(1, 2c mu)` and regime. [Proposal](docs/problems/P20.md) | [Nemirovski et al. 2009](https://doi.org/10.1137/070704277) |
+| P21 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Exact expected one-step change of Gaussian-noise SGD and critical noise level; where the L-smooth descent bound fails. [Proposal](docs/problems/P21.md) | [Bottou, Curtis & Nocedal 2018](https://arxiv.org/abs/1606.04838) |
 
 ## Coverage gate
 
