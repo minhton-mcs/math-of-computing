@@ -1,0 +1,3761 @@
+{
+  "generated_at_utc": "2026-12-15T12:48:23.168922+00:00",
+  "problems": [
+    {
+      "cases": [
+        {
+          "case_id": "seed-0",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0005454833621524086,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.25527131990292773,
+                -0.11058054786182045,
+                0.0356188168880862,
+                -0.022225187570529614
+              ],
+              "expected": [
+                0.25527131990292773,
+                -0.11058054786182045,
+                0.0356188168880862,
+                -0.022225187570529614
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 87.82900699949889,
+                "lhs": 2.8586281703740255
+              },
+              "expected": {
+                "bound": 87.82900699949889,
+                "lhs": 2.8586281703740255
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.7174759798837801,
+                "regret": 22.809633974976943,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.7174759798837801,
+                "regret": 22.809633974976943,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 41815.45315144536,
+                "regret": 22.809633974976943
+              },
+              "expected": {
+                "bound": 41815.45315144536,
+                "regret": 22.809633974976943
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0037962999776937068,
+          "score": 1.0,
+          "seed": 0
+        },
+        {
+          "case_id": "seed-1",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.002948777279277123,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.06801927273742409,
+                0.1607138196101459,
+                0.42542457018438573
+              ],
+              "expected": [
+                -0.06801927273742409,
+                0.1607138196101459,
+                0.42542457018438573
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 93.7174825255912,
+                "lhs": 7.676303697619926
+              },
+              "expected": {
+                "bound": 93.7174825255912,
+                "lhs": 7.676303697619926
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.3351163204832844,
+                "regret": 21.474142685962722,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.3351163204832844,
+                "regret": 21.474142685962722,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 7282.388818197552,
+                "regret": 21.474142685962722
+              },
+              "expected": {
+                "bound": 7282.388818197552,
+                "regret": 21.474142685962722
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.005336600006558001,
+          "score": 1.0,
+          "seed": 1
+        },
+        {
+          "case_id": "seed-2",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.004909736385368037,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.08649680445509283,
+                0.28234971311877133,
+                -0.02420720719736918,
+                -0.08434237946277355
+              ],
+              "expected": [
+                -0.08649680445509283,
+                0.28234971311877133,
+                -0.02420720719736918,
+                -0.08434237946277355
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 160.9494305625093,
+                "lhs": 10.97174538958682
+              },
+              "expected": {
+                "bound": 160.9494305625093,
+                "lhs": 10.97174538958682
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.564252738332878,
+                "regret": 17.355539818963084,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.564252738332878,
+                "regret": 17.355539818963084,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 3534.9229483452405,
+                "regret": 17.355539818963084
+              },
+              "expected": {
+                "bound": 3534.9229483452405,
+                "regret": 17.355539818963084
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.002274799975566566,
+          "score": 1.0,
+          "seed": 2
+        },
+        {
+          "case_id": "seed-3",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.01643285738824787,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.18250754518086737,
+                -0.002723598597859163,
+                0.049166060759896844,
+                -0.23862448589340216
+              ],
+              "expected": [
+                -0.18250754518086737,
+                -0.002723598597859163,
+                0.049166060759896844,
+                -0.23862448589340216
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 71.89005205743548,
+                "lhs": 15.226837930016693
+              },
+              "expected": {
+                "bound": 71.89005205743548,
+                "lhs": 15.226837930016693
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.18223501383793758,
+                "regret": 10.327450926348398,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.18223501383793758,
+                "regret": 10.327450926348398,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 628.4634913057897,
+                "regret": 10.327450926348398
+              },
+              "expected": {
+                "bound": 628.4634913057897,
+                "regret": 10.327450926348398
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0017733999993652105,
+          "score": 1.0,
+          "seed": 3
+        },
+        {
+          "case_id": "seed-4",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.006504991146056722,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.036089350954896765,
+                -0.011299607213834197,
+                -0.064253773876753,
+                0.08863513778397587
+              ],
+              "expected": [
+                -0.036089350954896765,
+                -0.011299607213834197,
+                -0.064253773876753,
+                0.08863513778397587
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 281.3595678899148,
+                "lhs": 19.593407256985774
+              },
+              "expected": {
+                "bound": 281.3595678899148,
+                "lhs": 19.593407256985774
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5697038832793867,
+                "regret": 28.06664353385144,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5697038832793867,
+                "regret": 28.06664353385144,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 4314.632088448765,
+                "regret": 28.06664353385144
+              },
+              "expected": {
+                "bound": 4314.632088448765,
+                "regret": 28.06664353385144
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.004447200044523925,
+          "score": 1.0,
+          "seed": 4
+        },
+        {
+          "case_id": "seed-5",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.016963381157796668,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.09891609005933731,
+                0.15946132284049752,
+                0.03973544692668766,
+                -0.09446114867118716
+              ],
+              "expected": [
+                0.09891609005933731,
+                0.15946132284049752,
+                0.03973544692668766,
+                -0.09446114867118716
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 65.31450083036593,
+                "lhs": 15.837382991897577
+              },
+              "expected": {
+                "bound": 65.31450083036593,
+                "lhs": 15.837382991897577
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.16409581658369857,
+                "regret": 95.16189244903964,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.16409581658369857,
+                "regret": 95.16189244903964,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 5609.842257497207,
+                "regret": 95.16189244903964
+              },
+              "expected": {
+                "bound": 5609.842257497207,
+                "regret": 95.16189244903964
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0035708999494090676,
+          "score": 1.0,
+          "seed": 5
+        },
+        {
+          "case_id": "seed-6",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0005644251961937901,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.018037985246347445,
+                -0.18849458458608032,
+                0.008576103618376494
+              ],
+              "expected": [
+                0.018037985246347445,
+                -0.18849458458608032,
+                0.008576103618376494
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 503.78795241257075,
+                "lhs": 5.456893959115991
+              },
+              "expected": {
+                "bound": 503.78795241257075,
+                "lhs": 5.456893959115991
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.840846853255489,
+                "regret": 6.511280029546948,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.840846853255489,
+                "regret": 6.511280029546948,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 11536.125731905422,
+                "regret": 6.511280029546948
+              },
+              "expected": {
+                "bound": 11536.125731905422,
+                "regret": 6.511280029546948
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0034397999988868833,
+          "score": 1.0,
+          "seed": 6
+        },
+        {
+          "case_id": "seed-7",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0030491168697641723,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.16735491899024718,
+                0.10763166539880539,
+                0.18171259463227368,
+                0.12997978101425642
+              ],
+              "expected": [
+                0.16735491899024718,
+                0.10763166539880539,
+                0.18171259463227368,
+                0.12997978101425642
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 108.71112437021516,
+                "lhs": 13.974179905550113
+              },
+              "expected": {
+                "bound": 108.71112437021516,
+                "lhs": 13.974179905550113
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.34472006059752885,
+                "regret": 45.14958186146491,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.34472006059752885,
+                "regret": 45.14958186146491,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 14807.42909830049,
+                "regret": 45.14958186146491
+              },
+              "expected": {
+                "bound": 14807.42909830049,
+                "regret": 45.14958186146491
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003119200002402067,
+          "score": 1.0,
+          "seed": 7
+        },
+        {
+          "case_id": "seed-8",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.000749876350065838,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.15390541215131293,
+                0.2697578671333165,
+                -0.2603681419686222,
+                -0.23205160557921412
+              ],
+              "expected": [
+                0.15390541215131293,
+                0.2697578671333165,
+                -0.2603681419686222,
+                -0.23205160557921412
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 639.9478301699547,
+                "lhs": 9.23620090897118
+              },
+              "expected": {
+                "bound": 639.9478301699547,
+                "lhs": 9.23620090897118
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.7532310397277188,
+                "regret": 23.679258991973402,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.7532310397277188,
+                "regret": 23.679258991973402,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 31577.55140550092,
+                "regret": 23.679258991973402
+              },
+              "expected": {
+                "bound": 31577.55140550092,
+                "regret": 23.679258991973402
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.004319500003475696,
+          "score": 1.0,
+          "seed": 8
+        },
+        {
+          "case_id": "seed-9",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0017239280053621014,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.05359496983407969,
+                -0.042530966765372616,
+                -0.10406063702067656
+              ],
+              "expected": [
+                0.05359496983407969,
+                -0.042530966765372616,
+                -0.10406063702067656
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 484.5248622867202,
+                "lhs": 10.309115897501401
+              },
+              "expected": {
+                "bound": 484.5248622867202,
+                "lhs": 10.309115897501401
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6389129415659065,
+                "regret": 20.353344493646567,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6389129415659065,
+                "regret": 20.353344493646567,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 11806.377314098718,
+                "regret": 20.353344493646567
+              },
+              "expected": {
+                "bound": 11806.377314098718,
+                "regret": 20.353344493646567
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003742900036741048,
+          "score": 1.0,
+          "seed": 9
+        },
+        {
+          "case_id": "seed-10",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.008120549290026206,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.25834295995286527,
+                -0.01461131837444333,
+                0.31835001573095967,
+                0.10152413269649595
+              ],
+              "expected": [
+                0.25834295995286527,
+                -0.01461131837444333,
+                0.31835001573095967,
+                0.10152413269649595
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 197.23375767489296,
+                "lhs": 17.67205287466632
+              },
+              "expected": {
+                "bound": 197.23375767489296,
+                "lhs": 17.67205287466632
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5002370551372465,
+                "regret": 13.285949406332838,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5002370551372465,
+                "regret": 13.285949406332838,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 1636.089989953126,
+                "regret": 13.285949406332838
+              },
+              "expected": {
+                "bound": 1636.089989953126,
+                "regret": 13.285949406332838
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.004629799979738891,
+          "score": 1.0,
+          "seed": 10
+        },
+        {
+          "case_id": "seed-11",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.007751332912430194,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.10158771395642902,
+                0.11852322772163436
+              ],
+              "expected": [
+                -0.10158771395642902,
+                0.11852322772163436
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 22.133411332623602,
+                "lhs": 4.466994232973671
+              },
+              "expected": {
+                "bound": 22.133411332623602,
+                "lhs": 4.466994232973671
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.2445795605663234,
+                "regret": 18.65633409747224,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.2445795605663234,
+                "regret": 18.65633409747224,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 2406.8549639449193,
+                "regret": 18.65633409747224
+              },
+              "expected": {
+                "bound": 2406.8549639449193,
+                "regret": 18.65633409747224
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0018225000239908695,
+          "score": 1.0,
+          "seed": 11
+        },
+        {
+          "case_id": "seed-12",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.006775052572240921,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.1526770822493484,
+                0.09225526142605084,
+                0.13531457029941277
+              ],
+              "expected": [
+                -0.1526770822493484,
+                0.09225526142605084,
+                0.13531457029941277
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 31.861588533587398,
+                "lhs": 4.616614586518848
+              },
+              "expected": {
+                "bound": 31.861588533587398,
+                "lhs": 4.616614586518848
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.38219749961745136,
+                "regret": 73.92661189436939,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.38219749961745136,
+                "regret": 73.92661189436939,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 10911.592361255638,
+                "regret": 73.92661189436939
+              },
+              "expected": {
+                "bound": 10911.592361255638,
+                "regret": 73.92661189436939
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0021983999758958817,
+          "score": 1.0,
+          "seed": 12
+        },
+        {
+          "case_id": "seed-13",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.005135616057044202,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.15005916039703618,
+                -0.08295297470755121,
+                -0.04654054350784378,
+                0.17151758462986091
+              ],
+              "expected": [
+                -0.15005916039703618,
+                -0.08295297470755121,
+                -0.04654054350784378,
+                0.17151758462986091
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 97.9191880286991,
+                "lhs": 21.200079709761763
+              },
+              "expected": {
+                "bound": 97.9191880286991,
+                "lhs": 21.200079709761763
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.1820563844676501,
+                "regret": 56.26053216915821,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.1820563844676501,
+                "regret": 56.26053216915821,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 10954.972401410183,
+                "regret": 56.26053216915821
+              },
+              "expected": {
+                "bound": 10954.972401410183,
+                "regret": 56.26053216915821
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0037721999688073993,
+          "score": 1.0,
+          "seed": 13
+        },
+        {
+          "case_id": "seed-14",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.005246093034014406,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.06827255490196787,
+                0.010127812993947341
+              ],
+              "expected": [
+                -0.06827255490196787,
+                0.010127812993947341
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 323.2489610104147,
+                "lhs": 10.646947484981654
+              },
+              "expected": {
+                "bound": 323.2489610104147,
+                "lhs": 10.646947484981654
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5824854956793807,
+                "regret": 13.464493966364792,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5824854956793807,
+                "regret": 13.464493966364792,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 2566.575521833915,
+                "regret": 13.464493966364792
+              },
+              "expected": {
+                "bound": 2566.575521833915,
+                "regret": 13.464493966364792
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003576399991288781,
+          "score": 1.0,
+          "seed": 14
+        },
+        {
+          "case_id": "seed-15",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.007200516227065802,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.07769780480781437,
+                -0.012601444498839813,
+                -0.25307565992564607,
+                -0.07800572445737494
+              ],
+              "expected": [
+                0.07769780480781437,
+                -0.012601444498839813,
+                -0.25307565992564607,
+                -0.07800572445737494
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 110.0194800985913,
+                "lhs": 8.832645502915451
+              },
+              "expected": {
+                "bound": 110.0194800985913,
+                "lhs": 8.832645502915451
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5451541845880447,
+                "regret": 88.94418912662496,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5451541845880447,
+                "regret": 88.94418912662496,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 12352.473950728054,
+                "regret": 88.94418912662496
+              },
+              "expected": {
+                "bound": 12352.473950728054,
+                "regret": 88.94418912662496
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.004208099970128387,
+          "score": 1.0,
+          "seed": 15
+        },
+        {
+          "case_id": "seed-16",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0068577487521412975,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.006658732509125793,
+                0.03082334110667302,
+                -0.10047616890263711
+              ],
+              "expected": [
+                -0.006658732509125793,
+                0.03082334110667302,
+                -0.10047616890263711
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 59.43649528406846,
+                "lhs": 4.042065180907916
+              },
+              "expected": {
+                "bound": 59.43649528406846,
+                "lhs": 4.042065180907916
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5745034361753568,
+                "regret": 47.581427544353325,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5745034361753568,
+                "regret": 47.581427544353325,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 6938.345113547104,
+                "regret": 47.581427544353325
+              },
+              "expected": {
+                "bound": 6938.345113547104,
+                "regret": 47.581427544353325
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0029439000063575804,
+          "score": 1.0,
+          "seed": 16
+        },
+        {
+          "case_id": "seed-17",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.011698248560354122,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.07852940778900999,
+                0.3079860617893488,
+                -0.15114400324294483,
+                -0.05178273926932714
+              ],
+              "expected": [
+                0.07852940778900999,
+                0.3079860617893488,
+                -0.15114400324294483,
+                -0.05178273926932714
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 92.40126108103192,
+                "lhs": 14.53911779935411
+              },
+              "expected": {
+                "bound": 92.40126108103192,
+                "lhs": 14.53911779935411
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.2778778071631164,
+                "regret": 15.045260820774152,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.2778778071631164,
+                "regret": 15.045260820774152,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 1286.1122537405472,
+                "regret": 15.045260820774152
+              },
+              "expected": {
+                "bound": 1286.1122537405472,
+                "regret": 15.045260820774152
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003727499977685511,
+          "score": 1.0,
+          "seed": 17
+        },
+        {
+          "case_id": "seed-18",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0013896454976452615,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.049185287251869075,
+                0.11143296728793628,
+                0.2806994569738841,
+                0.16540361248823746
+              ],
+              "expected": [
+                -0.049185287251869075,
+                0.11143296728793628,
+                0.2806994569738841,
+                0.16540361248823746
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 325.815684270396,
+                "lhs": 5.416689661945747
+              },
+              "expected": {
+                "bound": 325.815684270396,
+                "lhs": 5.416689661945747
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.8284171867643312,
+                "regret": 37.66938917673983,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.8284171867643312,
+                "regret": 37.66938917673983,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 27107.193338567413,
+                "regret": 37.66938917673983
+              },
+              "expected": {
+                "bound": 27107.193338567413,
+                "regret": 37.66938917673983
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.002563700021710247,
+          "score": 1.0,
+          "seed": 18
+        },
+        {
+          "case_id": "seed-19",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0022939098846540694,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.14635666854957963,
+                -0.17870993185040465,
+                0.02743301339765386
+              ],
+              "expected": [
+                0.14635666854957963,
+                -0.17870993185040465,
+                0.02743301339765386
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 33.85057880745562,
+                "lhs": 5.2495301193988135
+              },
+              "expected": {
+                "bound": 33.85057880745562,
+                "lhs": 5.2495301193988135
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.3587175992708977,
+                "regret": 32.04044866599253,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.3587175992708977,
+                "regret": 32.04044866599253,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 13967.614368959552,
+                "regret": 32.04044866599253
+              },
+              "expected": {
+                "bound": 13967.614368959552,
+                "regret": 32.04044866599253
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0026478999643586576,
+          "score": 1.0,
+          "seed": 19
+        },
+        {
+          "case_id": "seed-20",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.005000557089234452,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.2167922404881842,
+                0.2929599028953073,
+                0.28979770144931954,
+                0.1871605324216861
+              ],
+              "expected": [
+                0.2167922404881842,
+                0.2929599028953073,
+                0.28979770144931954,
+                0.1871605324216861
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 51.87068047195065,
+                "lhs": 5.396310208862532
+              },
+              "expected": {
+                "bound": 51.87068047195065,
+                "lhs": 5.396310208862532
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.41574172686108074,
+                "regret": 32.06911748770227,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.41574172686108074,
+                "regret": 32.06911748770227,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 6413.1089627479505,
+                "regret": 32.06911748770227
+              },
+              "expected": {
+                "bound": 6413.1089627479505,
+                "regret": 32.06911748770227
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0028921999619342387,
+          "score": 1.0,
+          "seed": 20
+        },
+        {
+          "case_id": "seed-21",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0014076381270963065,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.11731722755846066,
+                0.08711784580372425
+              ],
+              "expected": [
+                0.11731722755846066,
+                0.08711784580372425
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 98.9814079999097,
+                "lhs": 4.2451787542503014
+              },
+              "expected": {
+                "bound": 98.9814079999097,
+                "lhs": 4.2451787542503014
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5861913080165639,
+                "regret": 24.439272912250207,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5861913080165639,
+                "regret": 24.439272912250207,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 17361.900364736386,
+                "regret": 24.439272912250207
+              },
+              "expected": {
+                "bound": 17361.900364736386,
+                "regret": 24.439272912250207
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0037121999775990844,
+          "score": 1.0,
+          "seed": 21
+        },
+        {
+          "case_id": "seed-22",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0015438263014408318,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.2307547208208071,
+                -0.41995150640972667,
+                0.052699581666301974,
+                -0.13880780410834706
+              ],
+              "expected": [
+                0.2307547208208071,
+                -0.41995150640972667,
+                0.052699581666301974,
+                -0.13880780410834706
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 60.15151916052829,
+                "lhs": 3.776940686425595
+              },
+              "expected": {
+                "bound": 60.15151916052829,
+                "lhs": 3.776940686425595
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.45014039607046924,
+                "regret": 29.15426237931211,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.45014039607046924,
+                "regret": 29.15426237931211,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 18884.4187666079,
+                "regret": 29.15426237931211
+              },
+              "expected": {
+                "bound": 18884.4187666079,
+                "regret": 29.15426237931211
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00242239999352023,
+          "score": 1.0,
+          "seed": 22
+        },
+        {
+          "case_id": "seed-23",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0016269447273201405,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.058236731514842266,
+                0.06746591984142027
+              ],
+              "expected": [
+                0.058236731514842266,
+                0.06746591984142027
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 45.15646297782842,
+                "lhs": 2.4214683949147324
+              },
+              "expected": {
+                "bound": 45.15646297782842,
+                "lhs": 2.4214683949147324
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6018455179698275,
+                "regret": 45.84451451122876,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6018455179698275,
+                "regret": 45.84451451122876,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 28178.286417106872,
+                "regret": 45.84451451122876
+              },
+              "expected": {
+                "bound": 28178.286417106872,
+                "regret": 45.84451451122876
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0033441000268794596,
+          "score": 1.0,
+          "seed": 23
+        },
+        {
+          "case_id": "seed-24",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.004218570327243612,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.18708999773542093,
+                0.19075884455922706,
+                0.23024257328179987
+              ],
+              "expected": [
+                0.18708999773542093,
+                0.19075884455922706,
+                0.23024257328179987
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 133.07941673171726,
+                "lhs": 8.375579406839456
+              },
+              "expected": {
+                "bound": 133.07941673171726,
+                "lhs": 8.375579406839456
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5299636886754174,
+                "regret": 14.09565898400189,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5299636886754174,
+                "regret": 14.09565898400189,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 3341.3355451186485,
+                "regret": 14.09565898400189
+              },
+              "expected": {
+                "bound": 3341.3355451186485,
+                "regret": 14.09565898400189
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0022628000006079674,
+          "score": 1.0,
+          "seed": 24
+        },
+        {
+          "case_id": "seed-25",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.036148353384844,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.01716515088900417,
+                -0.30054720510374716,
+                0.06451735503042047
+              ],
+              "expected": [
+                -0.01716515088900417,
+                -0.30054720510374716,
+                0.06451735503042047
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 17.49047818522476,
+                "lhs": 4.562728868311005
+              },
+              "expected": {
+                "bound": 17.49047818522476,
+                "lhs": 4.562728868311005
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.12271463324375011,
+                "regret": 13.305520554989869,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.12271463324375011,
+                "regret": 13.305520554989869,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 368.0809583035808,
+                "regret": 13.305520554989869
+              },
+              "expected": {
+                "bound": 368.0809583035808,
+                "regret": 13.305520554989869
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0018623999785631895,
+          "score": 1.0,
+          "seed": 25
+        },
+        {
+          "case_id": "seed-26",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0013808134591107356,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.02020127533063348,
+                0.037487078196025855,
+                -0.23830671025037145,
+                0.05609614695490787
+              ],
+              "expected": [
+                0.02020127533063348,
+                0.037487078196025855,
+                -0.23830671025037145,
+                0.05609614695490787
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 226.47702034694993,
+                "lhs": 4.185315111362502
+              },
+              "expected": {
+                "bound": 226.47702034694993,
+                "lhs": 4.185315111362502
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.7114267692566015,
+                "regret": 19.14808020422726,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.7114267692566015,
+                "regret": 19.14808020422726,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 13867.246207578906,
+                "regret": 19.14808020422726
+              },
+              "expected": {
+                "bound": 13867.246207578906,
+                "regret": 19.14808020422726
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.002925699984189123,
+          "score": 1.0,
+          "seed": 26
+        },
+        {
+          "case_id": "seed-27",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0016838938599446633,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.059338164023300874,
+                0.03414458697827706
+              ],
+              "expected": [
+                0.059338164023300874,
+                0.03414458697827706
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 143.61664171637995,
+                "lhs": 2.133386941661271
+              },
+              "expected": {
+                "bound": 143.61664171637995,
+                "lhs": 2.133386941661271
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.8000065727408073,
+                "regret": 32.97013455376877,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.8000065727408073,
+                "regret": 32.97013455376877,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 19579.69877914529,
+                "regret": 32.97013455376877
+              },
+              "expected": {
+                "bound": 19579.69877914529,
+                "regret": 32.97013455376877
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0032427000114694238,
+          "score": 1.0,
+          "seed": 27
+        },
+        {
+          "case_id": "seed-28",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.011053305387481711,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.130666693237565,
+                -0.14694386464277326,
+                0.08368681322757528
+              ],
+              "expected": [
+                0.130666693237565,
+                -0.14694386464277326,
+                0.08368681322757528
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 57.25105412846596,
+                "lhs": 13.308897340047064
+              },
+              "expected": {
+                "bound": 57.25105412846596,
+                "lhs": 13.308897340047064
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.17492144032649926,
+                "regret": 44.1503791681955,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.17492144032649926,
+                "regret": 44.1503791681955,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 3994.31460730267,
+                "regret": 44.1503791681955
+              },
+              "expected": {
+                "bound": 3994.31460730267,
+                "regret": 44.1503791681955
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.004252800019457936,
+          "score": 1.0,
+          "seed": 28
+        },
+        {
+          "case_id": "seed-29",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0136517682693178,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.260168193475977,
+                -0.29583804166488226,
+                0.18252343356236442,
+                0.16771158118044266
+              ],
+              "expected": [
+                -0.260168193475977,
+                -0.29583804166488226,
+                0.18252343356236442,
+                0.16771158118044266
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 46.474608668927516,
+                "lhs": 11.071354314848687
+              },
+              "expected": {
+                "bound": 46.474608668927516,
+                "lhs": 11.071354314848687
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.21955054959348236,
+                "regret": 26.318148873885345,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.21955054959348236,
+                "regret": 26.318148873885345,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 1927.8197779722864,
+                "regret": 26.318148873885345
+              },
+              "expected": {
+                "bound": 1927.8197779722864,
+                "regret": 26.318148873885345
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0016638000379316509,
+          "score": 1.0,
+          "seed": 29
+        },
+        {
+          "case_id": "seed-30",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0007605116737873239,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.1659494937038618,
+                -0.06184737434209675
+              ],
+              "expected": [
+                -0.1659494937038618,
+                -0.06184737434209675
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 75.61680785197345,
+                "lhs": 1.6400474330139152
+              },
+              "expected": {
+                "bound": 75.61680785197345,
+                "lhs": 1.6400474330139152
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6897363806363324,
+                "regret": 17.174597242901537,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6897363806363324,
+                "regret": 17.174597242901537,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 22582.950183226763,
+                "regret": 17.174597242901537
+              },
+              "expected": {
+                "bound": 22582.950183226763,
+                "regret": 17.174597242901537
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0020488000009208918,
+          "score": 1.0,
+          "seed": 30
+        },
+        {
+          "case_id": "seed-31",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.007523193678017317,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.019657119043561377,
+                -0.2275660641693979,
+                0.020250954855346826
+              ],
+              "expected": [
+                -0.019657119043561377,
+                -0.2275660641693979,
+                0.020250954855346826
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 247.45500171341547,
+                "lhs": 11.874307261808573
+              },
+              "expected": {
+                "bound": 247.45500171341547,
+                "lhs": 11.874307261808573
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6135278953721057,
+                "regret": 9.230281862196643,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6135278953721057,
+                "regret": 9.230281862196643,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 1226.9100407673163,
+                "regret": 9.230281862196643
+              },
+              "expected": {
+                "bound": 1226.9100407673163,
+                "regret": 9.230281862196643
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.004556200001388788,
+          "score": 1.0,
+          "seed": 31
+        },
+        {
+          "case_id": "seed-32",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.001382098977959211,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.20846890380234587,
+                -0.10005597569073929,
+                -0.12877384922843998,
+                -0.032779819373795656
+              ],
+              "expected": [
+                -0.20846890380234587,
+                -0.10005597569073929,
+                -0.12877384922843998,
+                -0.032779819373795656
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 137.9544228800216,
+                "lhs": 5.094296508201299
+              },
+              "expected": {
+                "bound": 137.9544228800216,
+                "lhs": 5.094296508201299
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6222485570418217,
+                "regret": 51.52696398605357,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6222485570418217,
+                "regret": 51.52696398605357,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 37281.6743285185,
+                "regret": 51.52696398605357
+              },
+              "expected": {
+                "bound": 37281.6743285185,
+                "regret": 51.52696398605357
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0019236000371165574,
+          "score": 1.0,
+          "seed": 32
+        },
+        {
+          "case_id": "seed-33",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.005015619619630535,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.1037727766209934,
+                -0.14107257409849036,
+                -0.2688846739838383,
+                0.417642539984154
+              ],
+              "expected": [
+                -0.1037727766209934,
+                -0.14107257409849036,
+                -0.2688846739838383,
+                0.417642539984154
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 212.97527680106327,
+                "lhs": 15.738331478735217
+              },
+              "expected": {
+                "bound": 212.97527680106327,
+                "lhs": 15.738331478735217
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5524969830374789,
+                "regret": 18.341873451759188,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5524969830374789,
+                "regret": 18.341873451759188,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 3656.950654705012,
+                "regret": 18.341873451759188
+              },
+              "expected": {
+                "bound": 3656.950654705012,
+                "regret": 18.341873451759188
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0026112000341527164,
+          "score": 1.0,
+          "seed": 33
+        },
+        {
+          "case_id": "seed-34",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.002109284947297072,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.09816254966557517,
+                0.19735862512335334
+              ],
+              "expected": [
+                0.09816254966557517,
+                0.19735862512335334
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 37.71347130830171,
+                "lhs": 2.873929436019175
+              },
+              "expected": {
+                "bound": 37.71347130830171,
+                "lhs": 2.873929436019175
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.46848506480352103,
+                "regret": 22.733608452025283,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.46848506480352103,
+                "regret": 22.733608452025283,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 10777.874502521388,
+                "regret": 22.733608452025283
+              },
+              "expected": {
+                "bound": 10777.874502521388,
+                "regret": 22.733608452025283
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.001428399991709739,
+          "score": 1.0,
+          "seed": 34
+        },
+        {
+          "case_id": "seed-35",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.026474313781228078,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.05565856519141295,
+                -0.11613383381024281
+              ],
+              "expected": [
+                0.05565856519141295,
+                -0.11613383381024281
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 133.42593432167115,
+                "lhs": 21.98994350689566
+              },
+              "expected": {
+                "bound": 133.42593432167115,
+                "lhs": 21.98994350689566
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.17426267159464476,
+                "regret": 13.471165123796675,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.17426267159464476,
+                "regret": 13.471165123796675,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 508.83906699589556,
+                "regret": 13.471165123796675
+              },
+              "expected": {
+                "bound": 508.83906699589556,
+                "regret": 13.471165123796675
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.002391300047747791,
+          "score": 1.0,
+          "seed": 35
+        },
+        {
+          "case_id": "seed-36",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.004498128409638231,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.24236528994384096,
+                -0.25525007373164604,
+                -0.08982431729134603
+              ],
+              "expected": [
+                0.24236528994384096,
+                -0.25525007373164604,
+                -0.08982431729134603
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 193.4210698331824,
+                "lhs": 9.107989987239945
+              },
+              "expected": {
+                "bound": 193.4210698331824,
+                "lhs": 9.107989987239945
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6185056338484083,
+                "regret": 10.899032447445961,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6185056338484083,
+                "regret": 10.899032447445961,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 2423.0149641998623,
+                "regret": 10.899032447445961
+              },
+              "expected": {
+                "bound": 2423.0149641998623,
+                "regret": 10.899032447445961
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0019120000069960952,
+          "score": 1.0,
+          "seed": 36
+        },
+        {
+          "case_id": "seed-37",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.015074472991749627,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.07529104082945078,
+                0.08849655777812393
+              ],
+              "expected": [
+                0.07529104082945078,
+                0.08849655777812393
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 30.60534351920969,
+                "lhs": 3.5419285946257375
+              },
+              "expected": {
+                "bound": 30.60534351920969,
+                "lhs": 3.5419285946257375
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.3452325366377172,
+                "regret": 98.35600915409515,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.3452325366377172,
+                "regret": 98.35600915409515,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 6524.673148303502,
+                "regret": 98.35600915409515
+              },
+              "expected": {
+                "bound": 6524.673148303502,
+                "regret": 98.35600915409515
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0033914000377990305,
+          "score": 1.0,
+          "seed": 37
+        },
+        {
+          "case_id": "seed-38",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0017354310929068911,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.13227631689726196,
+                -0.15133026473412914
+              ],
+              "expected": [
+                0.13227631689726196,
+                -0.15133026473412914
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 589.1068913615035,
+                "lhs": 7.974925014252836
+              },
+              "expected": {
+                "bound": 589.1068913615035,
+                "lhs": 7.974925014252836
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.8001735696105471,
+                "regret": 6.109945487207659,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.8001735696105471,
+                "regret": 6.109945487207659,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 3520.7076283123088,
+                "regret": 6.109945487207659
+              },
+              "expected": {
+                "bound": 3520.7076283123088,
+                "regret": 6.109945487207659
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0027962999884039164,
+          "score": 1.0,
+          "seed": 38
+        },
+        {
+          "case_id": "seed-39",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.002082712147343906,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.04075083506209588,
+                -0.1272770570164488,
+                0.06538828507079485,
+                -0.049168354945122186
+              ],
+              "expected": [
+                -0.04075083506209588,
+                -0.1272770570164488,
+                0.06538828507079485,
+                -0.049168354945122186
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 70.37460635291454,
+                "lhs": 4.387868278941096
+              },
+              "expected": {
+                "bound": 70.37460635291454,
+                "lhs": 4.387868278941096
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.544497498208001,
+                "regret": 49.87175744748123,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.544497498208001,
+                "regret": 49.87175744748123,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 23945.583412034615,
+                "regret": 49.87175744748123
+              },
+              "expected": {
+                "bound": 23945.583412034615,
+                "regret": 49.87175744748123
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00277220003772527,
+          "score": 1.0,
+          "seed": 39
+        },
+        {
+          "case_id": "seed-40",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.00048023217363463004,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.06197488730203189,
+                -0.1140337137123816,
+                0.115752970670676
+              ],
+              "expected": [
+                -0.06197488730203189,
+                -0.1140337137123816,
+                0.115752970670676
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 234.44087858033993,
+                "lhs": 10.165301498729182
+              },
+              "expected": {
+                "bound": 234.44087858033993,
+                "lhs": 10.165301498729182
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.6294839725748289,
+                "regret": 8.254141975654278,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.6294839725748289,
+                "regret": 8.254141975654278,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 17187.81545431021,
+                "regret": 8.254141975654278
+              },
+              "expected": {
+                "bound": 17187.81545431021,
+                "regret": 8.254141975654278
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003451300028245896,
+          "score": 1.0,
+          "seed": 40
+        },
+        {
+          "case_id": "seed-41",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0004885637539019033,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.10371898828153833,
+                0.06952042795890405,
+                0.12035151505464663
+              ],
+              "expected": [
+                -0.10371898828153833,
+                0.06952042795890405,
+                0.12035151505464663
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 390.46529533985296,
+                "lhs": 5.760875997075414
+              },
+              "expected": {
+                "bound": 390.46529533985296,
+                "lhs": 5.760875997075414
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.7375744893457274,
+                "regret": 12.109380760513334,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.7375744893457274,
+                "regret": 12.109380760513334,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 24785.67160130493,
+                "regret": 12.109380760513334
+              },
+              "expected": {
+                "bound": 24785.67160130493,
+                "regret": 12.109380760513334
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003948400029912591,
+          "score": 1.0,
+          "seed": 41
+        },
+        {
+          "case_id": "seed-42",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0052990309989062725,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.04201048635660807,
+                0.05356016576543233
+              ],
+              "expected": [
+                0.04201048635660807,
+                0.05356016576543233
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 63.651391299697174,
+                "lhs": 10.621440284345999
+              },
+              "expected": {
+                "bound": 63.651391299697174,
+                "lhs": 10.621440284345999
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.17878363523378096,
+                "regret": 9.483823306295976,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.17878363523378096,
+                "regret": 9.483823306295976,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 1789.7278404775232,
+                "regret": 9.483823306295976
+              },
+              "expected": {
+                "bound": 1789.7278404775232,
+                "regret": 9.483823306295976
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0035549000022001565,
+          "score": 1.0,
+          "seed": 42
+        },
+        {
+          "case_id": "seed-43",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.005775772020978596,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.026020303009727692,
+                0.3245725194690923,
+                -0.2064872206138991
+              ],
+              "expected": [
+                -0.026020303009727692,
+                0.3245725194690923,
+                -0.2064872206138991
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 88.01814661761293,
+                "lhs": 4.029741515605265
+              },
+              "expected": {
+                "bound": 88.01814661761293,
+                "lhs": 4.029741515605265
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5423219150390609,
+                "regret": 11.920895935077997,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5423219150390609,
+                "regret": 11.920895935077997,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 2063.9484889256805,
+                "regret": 11.920895935077997
+              },
+              "expected": {
+                "bound": 2063.9484889256805,
+                "regret": 11.920895935077997
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.003465099958702922,
+          "score": 1.0,
+          "seed": 43
+        },
+        {
+          "case_id": "seed-44",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.008601666930254489,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.21532150531183436,
+                -0.29545452799688554,
+                0.061234803596944096,
+                0.12088399477953327
+              ],
+              "expected": [
+                -0.21532150531183436,
+                -0.29545452799688554,
+                0.061234803596944096,
+                0.12088399477953327
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 157.06328792992701,
+                "lhs": 18.561082793473194
+              },
+              "expected": {
+                "bound": 157.06328792992701,
+                "lhs": 18.561082793473194
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.22280934356775878,
+                "regret": 12.91371680022413,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.22280934356775878,
+                "regret": 12.91371680022413,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 1501.3039803718677,
+                "regret": 12.91371680022413
+              },
+              "expected": {
+                "bound": 1501.3039803718677,
+                "regret": 12.91371680022413
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0017793999868445098,
+          "score": 1.0,
+          "seed": 44
+        },
+        {
+          "case_id": "seed-45",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0026327535357876714,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.37287056644016325,
+                -0.27864988882801206,
+                0.15366367898136174,
+                -0.191344839003482
+              ],
+              "expected": [
+                0.37287056644016325,
+                -0.27864988882801206,
+                0.15366367898136174,
+                -0.191344839003482
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 359.0394205329777,
+                "lhs": 18.290065546928513
+              },
+              "expected": {
+                "bound": 359.0394205329777,
+                "lhs": 18.290065546928513
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.4853861843079124,
+                "regret": 18.441557085664098,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.4853861843079124,
+                "regret": 18.441557085664098,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 7004.665205072727,
+                "regret": 18.441557085664098
+              },
+              "expected": {
+                "bound": 7004.665205072727,
+                "regret": 18.441557085664098
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0030694000306539237,
+          "score": 1.0,
+          "seed": 45
+        },
+        {
+          "case_id": "seed-46",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0016413638810663228,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                0.21133957978446136,
+                -0.1114554973587457,
+                -0.05438368230366942
+              ],
+              "expected": [
+                0.21133957978446136,
+                -0.1114554973587457,
+                -0.05438368230366942
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 545.1166088591463,
+                "lhs": 6.684581394388053
+              },
+              "expected": {
+                "bound": 545.1166088591463,
+                "lhs": 6.684581394388053
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.8012783928957644,
+                "regret": 7.398402997311811,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.8012783928957644,
+                "regret": 7.398402997311811,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 4507.472768625437,
+                "regret": 7.398402997311811
+              },
+              "expected": {
+                "bound": 4507.472768625437,
+                "regret": 7.398402997311811
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0038172999629750848,
+          "score": 1.0,
+          "seed": 46
+        },
+        {
+          "case_id": "seed-47",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.004690387623981383,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.05168411217207782,
+                -0.14187998424271903
+              ],
+              "expected": [
+                -0.05168411217207782,
+                -0.14187998424271903
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 286.3370765826831,
+                "lhs": 5.091025932597268
+              },
+              "expected": {
+                "bound": 286.3370765826831,
+                "lhs": 5.091025932597268
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.8262904184319525,
+                "regret": 45.401830062979734,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.8262904184319525,
+                "regret": 45.401830062979734,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 9679.760758118515,
+                "regret": 45.401830062979734
+              },
+              "expected": {
+                "bound": 9679.760758118515,
+                "regret": 45.401830062979734
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0036481000133790076,
+          "score": 1.0,
+          "seed": 47
+        },
+        {
+          "case_id": "seed-48",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.0005298625645558744,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.09068874871970861,
+                -0.22016849938101335
+              ],
+              "expected": [
+                -0.09068874871970861,
+                -0.22016849938101335
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 138.48357014654258,
+                "lhs": 4.6281606754881075
+              },
+              "expected": {
+                "bound": 138.48357014654258,
+                "lhs": 4.6281606754881075
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5925311581995248,
+                "regret": 4.703512061822149,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5925311581995248,
+                "regret": 4.703512061822149,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 8876.852935939316,
+                "regret": 4.703512061822149
+              },
+              "expected": {
+                "bound": 8876.852935939316,
+                "regret": 4.703512061822149
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0027110999799333513,
+          "score": 1.0,
+          "seed": 48
+        },
+        {
+          "case_id": "seed-49",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.010761739079743206,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -0.2703249998982016,
+                -0.18762568321130288
+              ],
+              "expected": [
+                -0.2703249998982016,
+                -0.18762568321130288
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 110.83696752279045,
+                "lhs": 5.296282379048997
+              },
+              "expected": {
+                "bound": 110.83696752279045,
+                "lhs": 5.296282379048997
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.5957892818166431,
+                "regret": 36.975989144957545,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.5957892818166431,
+                "regret": 36.975989144957545,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 3435.8748963313333,
+                "regret": 36.975989144957545
+              },
+              "expected": {
+                "bound": 3435.8748963313333,
+                "regret": 36.975989144957545
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0025330999633297324,
+          "score": 1.0,
+          "seed": 49
+        },
+        {
+          "case_id": "gamma-equals-one",
+          "diagnostics": {
+            "regret_to_bound_ratio": null,
+            "theorem_applies": false
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -1.0,
+                1.0
+              ],
+              "expected": [
+                -1.0,
+                1.0
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": null,
+                "lhs": null
+              },
+              "expected": {
+                "bound": null,
+                "lhs": null
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 1.0,
+                "regret": 23.456835533348233,
+                "theorem_applies": false
+              },
+              "expected": {
+                "gamma": 1.0,
+                "regret": 23.456835533348233,
+                "theorem_applies": false
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": null,
+                "regret": 23.456835533348233
+              },
+              "expected": {
+                "bound": null,
+                "regret": 23.456835533348233
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0008657000144012272,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "gamma-exceeds-one",
+          "diagnostics": {
+            "regret_to_bound_ratio": null,
+            "theorem_applies": false
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -1.0,
+                1.0
+              ],
+              "expected": [
+                -1.0,
+                1.0
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": null,
+                "lhs": null
+              },
+              "expected": {
+                "bound": null,
+                "lhs": null
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 1.0555555555555556,
+                "regret": 25.371277327311375,
+                "theorem_applies": false
+              },
+              "expected": {
+                "gamma": 1.0555555555555556,
+                "regret": 25.371277327311375,
+                "theorem_applies": false
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": null,
+                "regret": 25.371277327311375
+              },
+              "expected": {
+                "bound": null,
+                "regret": 25.371277327311375
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0008503000135533512,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "sparse-anisotropic-scales",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.018871038160413692,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                -1.0,
+                1.0
+              ],
+              "expected": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                -1.0,
+                1.0
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 84940.03052451847,
+                "lhs": 3186.573220088857
+              },
+              "expected": {
+                "bound": 84940.03052451847,
+                "lhs": 3186.573220088857
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.502518907629606,
+                "regret": 11968.34193661911,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.502518907629606,
+                "regret": 11968.34193661911,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 634217.4624883881,
+                "regret": 11968.34193661911
+              },
+              "expected": {
+                "bound": 634217.4624883881,
+                "regret": 11968.34193661911
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.002827799995429814,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "beta1-zero-linear-only",
+          "diagnostics": {
+            "regret_to_bound_ratio": 0.04938904429308428,
+            "theorem_applies": true
+          },
+          "invariants": {
+            "hindsight-kkt-optimality": {
+              "actual": [
+                -1.5,
+                1.5
+              ],
+              "expected": [
+                -1.5,
+                1.5
+              ],
+              "message": "x_star must satisfy box KKT optimality on [-r, r]^d",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "lemma2-inequality": {
+              "actual": {
+                "bound": 30.315348802320116,
+                "lhs": 11.567656412263325
+              },
+              "expected": {
+                "bound": 30.315348802320116,
+                "lhs": 11.567656412263325
+              },
+              "message": "Lemma 2 momentum sum must satisfy S_mom <= B_L2 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "reference-accuracy": {
+              "actual": {
+                "gamma": 0.0,
+                "regret": 25.913419226815165,
+                "theorem_applies": true
+              },
+              "expected": {
+                "gamma": 0.0,
+                "regret": 25.913419226815165,
+                "theorem_applies": true
+              },
+              "message": "Classification, gamma, x_star, and regret must match independent reference",
+              "passed": true,
+              "tolerance": 1e-09
+            },
+            "theorem4-regret-inequality": {
+              "actual": {
+                "bound": 524.6795032728281,
+                "regret": 25.913419226815165
+              },
+              "expected": {
+                "bound": 524.6795032728281,
+                "regret": 25.913419226815165
+              },
+              "message": "Regret R_T must satisfy R_T <= B_T4 when gamma < 1 (or None when inapplicable)",
+              "passed": true,
+              "tolerance": 1e-09
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0014073999482207,
+          "score": 1.0,
+          "seed": null
+        }
+      ],
+      "passed": true,
+      "problem_id": "P12",
+      "status": "implemented"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "P12",
+  "summary": {
+    "passed": true,
+    "registered_problems": 1,
+    "required_verified_problems": 20,
+    "total_cases": 54,
+    "verified_problems": 0
+  }
+}

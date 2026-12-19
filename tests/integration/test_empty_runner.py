@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 
+from optimizer_arena.problems import iter_problems
 from optimizer_arena.verification.runner import main
 
 
@@ -16,7 +17,8 @@ def test_empty_all_runner_writes_failing_results(tmp_path) -> None:
     results = json.loads(output.read_text(encoding="utf-8"))
     assert exit_code == 1
     assert results["summary"]["passed"] is False
-    assert results["summary"]["registered_problems"] == 0
+    assert results["summary"]["registered_problems"] == len(iter_problems())
+    assert results["summary"]["verified_problems"] < 20
 
 
 def test_checker_cli_discovers_a_problem_file_in_a_fresh_process(tmp_path) -> None:

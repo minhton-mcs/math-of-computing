@@ -1,0 +1,4880 @@
+{
+  "generated_at_utc": "2026-12-15T12:48:18.675314+00:00",
+  "problems": [
+    {
+      "cases": [
+        {
+          "case_id": "seed-0",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.86767553334073
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.86767553334073
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  33.01866040974476,
+                  29.25598661434465,
+                  3.5932143140072377,
+                  30.567371423147097,
+                  4.566780676457529
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  33.01866040974476,
+                  29.25598661434465,
+                  3.5932143140072377,
+                  30.567371423147097,
+                  4.566780676457529
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.16425391591641997,
+                -0.058916579334250874,
+                -0.46165770204277523,
+                0.535874369727602,
+                0.3185066730457613
+              ],
+              "expected": [
+                0.16425391591641997,
+                -0.058916579334250874,
+                -0.46165770204277523,
+                0.535874369727602,
+                0.3185066730457613
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                1090.231935254046,
+                2162.813720176493,
+                12.911189106386503,
+                934.3641957206298,
+                20.85548574686588
+              ],
+              "expected": [
+                1090.231935254046,
+                2162.813720176493,
+                12.911189106386503,
+                934.3641957206298,
+                20.85548574686588
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0004891999997198582,
+          "score": 1.0,
+          "seed": 0
+        },
+        {
+          "case_id": "seed-1",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 0.43198130623574826
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 0.43198130623574826
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  4.390462409455809,
+                  5.575134444990821,
+                  1.1701218845606383
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  4.390462409455809,
+                  5.575134444990821,
+                  1.1701218845606383
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -2.0950222793433575,
+                -4.325178230530568,
+                -2.0536065260094754
+              ],
+              "expected": [
+                -2.0950222793433575,
+                -4.325178230530568,
+                -2.0536065260094754
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                19.27616016884451,
+                133.3640456384922,
+                1.3691852247277398
+              ],
+              "expected": [
+                19.27616016884451,
+                133.3640456384922,
+                1.3691852247277398
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022929999977350235,
+          "score": 1.0,
+          "seed": 1
+        },
+        {
+          "case_id": "seed-2",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.115513008667222
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.115513008667222
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  23.32751601030239,
+                  20.438914231181585,
+                  7.92736014388558,
+                  16.504124478383993,
+                  23.687631010312543
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  23.32751601030239,
+                  20.438914231181585,
+                  7.92736014388558,
+                  16.504124478383993,
+                  23.687631010312543
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.17356532651257206,
+                0.9488233973232851,
+                -0.40265956515227286,
+                -1.4139431592302198,
+                -1.0481945387144747
+              ],
+              "expected": [
+                -0.17356532651257206,
+                0.9488233973232851,
+                -0.40265956515227286,
+                -1.4139431592302198,
+                -1.0481945387144747
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                544.1730032109142,
+                1220.272524433524,
+                62.8430388508656,
+                272.38612479799366,
+                804.8754066930912
+              ],
+              "expected": [
+                544.1730032109142,
+                1220.272524433524,
+                62.8430388508656,
+                272.38612479799366,
+                804.8754066930912
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002115000388585031,
+          "score": 1.0,
+          "seed": 2
+        },
+        {
+          "case_id": "seed-3",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 8.610484901385803
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 8.610484901385803
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  4.687414007543889,
+                  10.475306879459755,
+                  13.092614803334396,
+                  11.29691352674942,
+                  14.553545930938519
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  4.687414007543889,
+                  10.475306879459755,
+                  13.092614803334396,
+                  11.29691352674942,
+                  14.553545930938519
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.6989023473908463,
+                -0.571684833686277,
+                -0.3789697519409869,
+                -0.8116162210559719,
+                0.031115440845315145
+              ],
+              "expected": [
+                -0.6989023473908463,
+                -0.571684833686277,
+                -0.3789697519409869,
+                -0.8116162210559719,
+                0.031115440845315145
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                21.97185007811866,
+                485.12487075472285,
+                171.41656238849097,
+                127.62025523085403,
+                972.756056697169
+              ],
+              "expected": [
+                21.97185007811866,
+                485.12487075472285,
+                171.41656238849097,
+                127.62025523085403,
+                972.756056697169
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020589999621734023,
+          "score": 1.0,
+          "seed": 3
+        },
+        {
+          "case_id": "seed-4",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 16.008750854997288
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 16.008750854997288
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  30.006619696881735,
+                  20.00100117318962,
+                  30.940326102338826,
+                  17.961738090456322
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  30.006619696881735,
+                  20.00100117318962,
+                  30.940326102338826,
+                  17.961738090456322
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.8903033609483566,
+                1.00727839633854,
+                1.8668871882813798,
+                -2.0119504403193993
+              ],
+              "expected": [
+                -0.8903033609483566,
+                1.00727839633854,
+                1.8668871882813798,
+                -2.0119504403193993
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                900.397225633291,
+                1129.9381884630548,
+                4368.972275718623,
+                1361.7918831261386
+              ],
+              "expected": [
+                900.397225633291,
+                1129.9381884630548,
+                4368.972275718623,
+                1361.7918831261386
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022059999173507094,
+          "score": 1.0,
+          "seed": 4
+        },
+        {
+          "case_id": "seed-5",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.5947345661938357
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.5947345661938357
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  4.316202334523751,
+                  29.975978195806547,
+                  20.61274413412562,
+                  9.33122231047207
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  4.316202334523751,
+                  29.975978195806547,
+                  20.61274413412562,
+                  9.33122231047207
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.5117032764666525,
+                1.8768820727648863,
+                1.2691424300749252,
+                -3.3809806396386226
+              ],
+              "expected": [
+                0.5117032764666525,
+                1.8768820727648863,
+                1.2691424300749252,
+                -3.3809806396386226
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                18.62960259254827,
+                4743.052156862687,
+                424.8852207389301,
+                117.30457153563715
+              ],
+              "expected": [
+                18.62960259254827,
+                4743.052156862687,
+                424.8852207389301,
+                117.30457153563715
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022600003285333514,
+          "score": 1.0,
+          "seed": 5
+        },
+        {
+          "case_id": "seed-6",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.129260911833626
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.129260911833626
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  11.166293627106503,
+                  20.025773893227647,
+                  5.926084014944068
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  11.166293627106503,
+                  20.025773893227647,
+                  5.926084014944068
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.7630575433632326,
+                1.0847065015632806,
+                -0.6772253877771854
+              ],
+              "expected": [
+                0.7630575433632326,
+                1.0847065015632806,
+                -0.6772253877771854
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                124.68611336675927,
+                2451.406442289887,
+                119.59031927315489
+              ],
+              "expected": [
+                124.68611336675927,
+                2451.406442289887,
+                119.59031927315489
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019890000112354755,
+          "score": 1.0,
+          "seed": 6
+        },
+        {
+          "case_id": "seed-7",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.756132108687723
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.756132108687723
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  16.26530154387846,
+                  11.633218747537285,
+                  10.942017673312172,
+                  10.280333112013434,
+                  15.623206192832376
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  16.26530154387846,
+                  11.633218747537285,
+                  10.942017673312172,
+                  10.280333112013434,
+                  15.623206192832376
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.7737412689283181,
+                -1.53460462898316,
+                -3.2694011948354076,
+                -0.7905820605560174,
+                -0.6026758726339569
+              ],
+              "expected": [
+                0.7737412689283181,
+                -1.53460462898316,
+                -3.2694011948354076,
+                -0.7905820605560174,
+                -0.6026758726339569
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                264.56003431329515,
+                546.1192140096573,
+                567.6212117801547,
+                105.68524889395984,
+                244.08457174375593
+              ],
+              "expected": [
+                264.56003431329515,
+                546.1192140096573,
+                567.6212117801547,
+                105.68524889395984,
+                244.08457174375593
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019379996228963137,
+          "score": 1.0,
+          "seed": 7
+        },
+        {
+          "case_id": "seed-8",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.3489884435206534
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.3489884435206534
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  3.307563033284224,
+                  8.950166469997214,
+                  5.34609405483798,
+                  5.5856407737235205
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  3.307563033284224,
+                  8.950166469997214,
+                  5.34609405483798,
+                  5.5856407737235205
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                1.5128811915287437,
+                1.4945824399262537,
+                0.6584939035360573,
+                1.3334980302117048
+              ],
+              "expected": [
+                1.5128811915287437,
+                1.4945824399262537,
+                0.6584939035360573,
+                1.3334980302117048
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                10.939973219148335,
+                243.5999885921343,
+                28.580721643173998,
+                57.548825839682074
+              ],
+              "expected": [
+                10.939973219148335,
+                243.5999885921343,
+                28.580721643173998,
+                57.548825839682074
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019479996990412474,
+          "score": 1.0,
+          "seed": 8
+        },
+        {
+          "case_id": "seed-9",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.440784765586955
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.440784765586955
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  15.979518014258723,
+                  2.1376245946790107,
+                  8.51267792389918
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  15.979518014258723,
+                  2.1376245946790107,
+                  8.51267792389918
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.19216401462503813,
+                1.7031299095065178,
+                -0.41035114354766034
+              ],
+              "expected": [
+                0.19216401462503813,
+                1.7031299095065178,
+                -0.41035114354766034
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                255.34499596801905,
+                23.747674724670876,
+                339.87531052571796
+              ],
+              "expected": [
+                255.34499596801905,
+                23.747674724670876,
+                339.87531052571796
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00026050000451505184,
+          "score": 1.0,
+          "seed": 9
+        },
+        {
+          "case_id": "seed-10",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 23.1898508110703
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 23.1898508110703
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  31.40056023559629,
+                  27.53169002992444,
+                  13.210310050795014,
+                  20.19419981776114,
+                  25.41395925807538
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  31.40056023559629,
+                  27.53169002992444,
+                  13.210310050795014,
+                  20.19419981776114,
+                  25.41395925807538
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.44566980794558353,
+                -1.454744642508166,
+                1.029562141640902,
+                0.21790986087839098,
+                -0.873122723039101
+              ],
+              "expected": [
+                -0.44566980794558353,
+                -1.454744642508166,
+                1.029562141640902,
+                0.21790986087839098,
+                -0.873122723039101
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                985.995183109311,
+                1445.9448279917444,
+                703.9138424613008,
+                407.80570627966404,
+                2329.481689248642
+              ],
+              "expected": [
+                985.995183109311,
+                1445.9448279917444,
+                703.9138424613008,
+                407.80570627966404,
+                2329.481689248642
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00023040000814944506,
+          "score": 1.0,
+          "seed": 10
+        },
+        {
+          "case_id": "seed-11",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.274755339066928
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.274755339066928
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  5.694522967013224,
+                  7.556397068475007
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  5.694522967013224,
+                  7.556397068475007
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.2328924681586941,
+                -0.029423628871466545
+              ],
+              "expected": [
+                -1.2328924681586941,
+                -0.029423628871466545
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                32.4275918218411,
+                161.09733462866024
+              ],
+              "expected": [
+                32.4275918218411,
+                161.09733462866024
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00018740002997219563,
+          "score": 1.0,
+          "seed": 11
+        },
+        {
+          "case_id": "seed-12",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.6375677891961686
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.6375677891961686
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  29.103784960231373,
+                  28.000819451020394,
+                  3.2916059096331924,
+                  18.852573383842405
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  29.103784960231373,
+                  28.000819451020394,
+                  3.2916059096331924,
+                  18.852573383842405
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.11312732670035697,
+                1.0239454044713134,
+                -1.7204839488956483,
+                0.8049267198258951
+              ],
+              "expected": [
+                0.11312732670035697,
+                1.0239454044713134,
+                -1.7204839488956483,
+                0.8049267198258951
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                847.0302990113897,
+                2511.322106204015,
+                13.3421935946267,
+                1495.7048038618052
+              ],
+              "expected": [
+                847.0302990113897,
+                2511.322106204015,
+                13.3421935946267,
+                1495.7048038618052
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00018729997100308537,
+          "score": 1.0,
+          "seed": 12
+        },
+        {
+          "case_id": "seed-13",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.8203544522781385
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 1.8203544522781385
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  30.074417224243852,
+                  10.905781879592569,
+                  25.3778773945231,
+                  5.310608028381309,
+                  15.076557172688831
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  30.074417224243852,
+                  10.905781879592569,
+                  25.3778773945231,
+                  5.310608028381309,
+                  15.076557172688831
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.6172782835731936,
+                -1.5509461566573581,
+                -2.2264617178191424,
+                0.31608253729795477,
+                -1.6286688791084272
+              ],
+              "expected": [
+                -0.6172782835731936,
+                -1.5509461566573581,
+                -2.2264617178191424,
+                0.31608253729795477,
+                -1.6286688791084272
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                904.4705713778955,
+                606.5151879593052,
+                882.5687461571941,
+                28.202557631108014,
+                689.9278512940484
+              ],
+              "expected": [
+                904.4705713778955,
+                606.5151879593052,
+                882.5687461571941,
+                28.202557631108014,
+                689.9278512940484
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022039999021217227,
+          "score": 1.0,
+          "seed": 13
+        },
+        {
+          "case_id": "seed-14",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 8.407317223838845
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 8.407317223838845
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  11.015096605586052,
+                  10.434984817275836
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  11.015096605586052,
+                  10.434984817275836
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.4466321898250031,
+                1.128100415670096
+              ],
+              "expected": [
+                -0.4466321898250031,
+                1.128100415670096
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                121.33235323039338,
+                511.4210931000399
+              ],
+              "expected": [
+                121.33235323039338,
+                511.4210931000399
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019679998513311148,
+          "score": 1.0,
+          "seed": 14
+        },
+        {
+          "case_id": "seed-15",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 8.009387156038997
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 8.009387156038997
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  33.82119042488394,
+                  27.770616986616993,
+                  29.709694679108313,
+                  20.72817266715937,
+                  32.75350559952093
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  33.82119042488394,
+                  27.770616986616993,
+                  29.709694679108313,
+                  20.72817266715937,
+                  32.75350559952093
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.6350057394378099,
+                1.2904617169277393,
+                -1.9537420595477262,
+                -2.307511587553869,
+                1.9157815262422648
+              ],
+              "expected": [
+                -0.6350057394378099,
+                1.2904617169277393,
+                -1.9537420595477262,
+                -2.307511587553869,
+                1.9157815262422648
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                1143.8729217562607,
+                2768.583943588911,
+                3843.094441573095,
+                429.6571421195729,
+                4345.724609571933
+              ],
+              "expected": [
+                1143.8729217562607,
+                2768.583943588911,
+                3843.094441573095,
+                429.6571421195729,
+                4345.724609571933
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022250000620260835,
+          "score": 1.0,
+          "seed": 15
+        },
+        {
+          "case_id": "seed-16",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.987821274980547
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.987821274980547
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  4.014164789493598,
+                  23.595280842573377,
+                  7.642853276768039,
+                  20.83685953288014
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  4.014164789493598,
+                  23.595280842573377,
+                  7.642853276768039,
+                  20.83685953288014
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.7796410950278343,
+                0.07694885765630799,
+                1.7541741957168064,
+                0.0065975913774978245
+              ],
+              "expected": [
+                -0.7796410950278343,
+                0.07694885765630799,
+                1.7541741957168064,
+                0.0065975913774978245
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                16.113518957210182,
+                3425.483898417143,
+                133.1447874515048,
+                434.17471519297794
+              ],
+              "expected": [
+                16.113518957210182,
+                3425.483898417143,
+                133.1447874515048,
+                434.17471519297794
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001889999839477241,
+          "score": 1.0,
+          "seed": 16
+        },
+        {
+          "case_id": "seed-17",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.8878378308626225
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.8878378308626225
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  21.56164035522596,
+                  3.2158319770257373,
+                  9.290035016840378,
+                  18.19724882783166
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  21.56164035522596,
+                  3.2158319770257373,
+                  9.290035016840378,
+                  18.19724882783166
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.2446193876871398,
+                0.28442323444529316,
+                -0.7682601540759345,
+                -0.4028248610417814
+              ],
+              "expected": [
+                -0.2446193876871398,
+                0.28442323444529316,
+                -0.7682601540759345,
+                -0.4028248610417814
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                464.9043348081087,
+                16.10215546869475,
+                148.89021857148833,
+                648.2437420231659
+              ],
+              "expected": [
+                464.9043348081087,
+                16.10215546869475,
+                148.89021857148833,
+                648.2437420231659
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.000229199999012053,
+          "score": 1.0,
+          "seed": 17
+        },
+        {
+          "case_id": "seed-18",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.6907277950585353
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.6907277950585353
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  7.122785778777155,
+                  12.954727688474843,
+                  25.845559158195538,
+                  31.06702927034531,
+                  30.49397190538645
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  7.122785778777155,
+                  12.954727688474843,
+                  25.845559158195538,
+                  31.06702927034531,
+                  30.49397190538645
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.14810041830427556,
+                -1.657835017991154,
+                1.6845935250354507,
+                0.5933839535299503,
+                -1.825287932316874
+              ],
+              "expected": [
+                -0.14810041830427556,
+                -1.657835017991154,
+                1.6845935250354507,
+                0.5933839535299503,
+                -1.825287932316874
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                50.73407725035008,
+                679.8821344384704,
+                1418.3003725529506,
+                965.1603076844923,
+                1911.2105355740566
+              ],
+              "expected": [
+                50.73407725035008,
+                679.8821344384704,
+                1418.3003725529506,
+                965.1603076844923,
+                1911.2105355740566
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00026540004182606936,
+          "score": 1.0,
+          "seed": 18
+        },
+        {
+          "case_id": "seed-19",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.261630739985719
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.261630739985719
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  13.050836664958668,
+                  31.717048348901667,
+                  32.079015622107846,
+                  16.90504658701776
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  13.050836664958668,
+                  31.717048348901667,
+                  32.079015622107846,
+                  16.90504658701776
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.8329141361035053,
+                2.266030181333645,
+                1.8205045324781006,
+                -2.1859335983611703
+              ],
+              "expected": [
+                -1.8329141361035053,
+                2.266030181333645,
+                1.8205045324781006,
+                -2.1859335983611703
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                170.32433765542947,
+                4048.6824808457245,
+                1029.063243283439,
+                318.6184975339046
+              ],
+              "expected": [
+                170.32433765542947,
+                4048.6824808457245,
+                1029.063243283439,
+                318.6184975339046
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022230000467970967,
+          "score": 1.0,
+          "seed": 19
+        },
+        {
+          "case_id": "seed-20",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.923524478349691
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.923524478349691
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  12.44143512549665,
+                  16.69722592066643,
+                  8.480984057748243,
+                  9.178511952554295,
+                  4.099435536169962
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  12.44143512549665,
+                  16.69722592066643,
+                  8.480984057748243,
+                  9.178511952554295,
+                  4.099435536169962
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.2746395380892088,
+                -0.03633222118637325,
+                -1.3080788904935483,
+                -0.1799689958123809,
+                -0.7946166625015425
+              ],
+              "expected": [
+                -0.2746395380892088,
+                -0.03633222118637325,
+                -1.3080788904935483,
+                -0.1799689958123809,
+                -0.7946166625015425
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                154.78930798194182,
+                739.873843498813,
+                71.92709058777984,
+                103.66501207538373,
+                33.70752976788625
+              ],
+              "expected": [
+                154.78930798194182,
+                739.873843498813,
+                71.92709058777984,
+                103.66501207538373,
+                33.70752976788625
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00018809997709468007,
+          "score": 1.0,
+          "seed": 20
+        },
+        {
+          "case_id": "seed-21",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.3298896534493565
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.3298896534493565
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  6.794583860622941,
+                  32.50789286002728,
+                  23.926764109932964
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  6.794583860622941,
+                  32.50789286002728,
+                  23.926764109932964
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.1623857006003389,
+                2.48129151336298,
+                -1.9047894600324333
+              ],
+              "expected": [
+                -1.1623857006003389,
+                2.48129151336298,
+                -1.9047894600324333
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                46.166369839037756,
+                2290.807627962423,
+                2067.5867119389623
+              ],
+              "expected": [
+                46.166369839037756,
+                2290.807627962423,
+                2067.5867119389623
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019839999731630087,
+          "score": 1.0,
+          "seed": 21
+        },
+        {
+          "case_id": "seed-22",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.128490687539397
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.128490687539397
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  12.721645480022907,
+                  13.716525705097826,
+                  3.078065354735696,
+                  11.232414688084686,
+                  8.411819937028076
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  12.721645480022907,
+                  13.716525705097826,
+                  3.078065354735696,
+                  11.232414688084686,
+                  8.411819937028076
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.10472772244810578,
+                1.4145586289295466,
+                1.1553925956652495,
+                0.08620524758295878,
+                -0.7383717347589402
+              ],
+              "expected": [
+                -0.10472772244810578,
+                1.4145586289295466,
+                1.1553925956652495,
+                0.08620524758295878,
+                -0.7383717347589402
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                161.84026371938728,
+                530.7827880337795,
+                38.859228422601184,
+                126.16713972510061,
+                70.75871465298304
+              ],
+              "expected": [
+                161.84026371938728,
+                530.7827880337795,
+                38.859228422601184,
+                126.16713972510061,
+                70.75871465298304
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001860000193119049,
+          "score": 1.0,
+          "seed": 22
+        },
+        {
+          "case_id": "seed-23",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.53733854483221
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.53733854483221
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  9.385002936478605,
+                  9.872099553200322
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  9.385002936478605,
+                  9.872099553200322
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.8669973295444363,
+                -1.2671294061786016
+              ],
+              "expected": [
+                0.8669973295444363,
+                -1.2671294061786016
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                88.07828011771204,
+                294.9931756130791
+              ],
+              "expected": [
+                88.07828011771204,
+                294.9931756130791
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001996000064536929,
+          "score": 1.0,
+          "seed": 23
+        },
+        {
+          "case_id": "seed-24",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.080341329890075
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.080341329890075
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  4.461225397855736,
+                  19.277163815278698,
+                  21.036255519881777
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  4.461225397855736,
+                  19.277163815278698,
+                  21.036255519881777
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.6261252861824703,
+                -0.8499179670908603,
+                -0.2577559612305478
+              ],
+              "expected": [
+                0.6261252861824703,
+                -0.8499179670908603,
+                -0.2577559612305478
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                19.902532050473063,
+                571.5991929157318,
+                1427.4434753160756
+              ],
+              "expected": [
+                19.902532050473063,
+                571.5991929157318,
+                1427.4434753160756
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00018759997328743339,
+          "score": 1.0,
+          "seed": 24
+        },
+        {
+          "case_id": "seed-25",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 55.052774938685616
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 55.052774938685616
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  5.912649227042948,
+                  8.57114519228922,
+                  22.33696563389748,
+                  26.153644100826956
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  5.912649227042948,
+                  8.57114519228922,
+                  22.33696563389748,
+                  26.153644100826956
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.9958257102765964,
+                -0.5416870394870472,
+                1.0512290960612558,
+                0.4700444137792136
+              ],
+              "expected": [
+                -0.9958257102765964,
+                -0.5416870394870472,
+                1.0512290960612558,
+                0.4700444137792136
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                34.95942088205157,
+                266.38993143376564,
+                941.3319441952694,
+                2141.2119109840687
+              ],
+              "expected": [
+                34.95942088205157,
+                266.38993143376564,
+                941.3319441952694,
+                2141.2119109840687
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001914000022225082,
+          "score": 1.0,
+          "seed": 25
+        },
+        {
+          "case_id": "seed-26",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 6.598667057942066
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 6.598667057942066
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  5.012263242540166,
+                  10.790254011796055,
+                  7.915505124454223,
+                  18.753495473444342,
+                  11.021130223499432
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  5.012263242540166,
+                  10.790254011796055,
+                  7.915505124454223,
+                  18.753495473444342,
+                  11.021130223499432
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.9259049206483699,
+                0.649080187532085,
+                -0.5772592953391131,
+                -0.39412945880954126,
+                0.681996894398889
+              ],
+              "expected": [
+                0.9259049206483699,
+                0.649080187532085,
+                -0.5772592953391131,
+                -0.39412945880954126,
+                0.681996894398889
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                25.12278281251925,
+                312.42140244658185,
+                251.56003642720987,
+                351.6935924724974,
+                500.6016902441588
+              ],
+              "expected": [
+                25.12278281251925,
+                312.42140244658185,
+                251.56003642720987,
+                351.6935924724974,
+                500.6016902441588
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019669998437166214,
+          "score": 1.0,
+          "seed": 26
+        },
+        {
+          "case_id": "seed-27",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.916721719682755
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.916721719682755
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  3.1850948574807836,
+                  8.152552457851717
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  3.1850948574807836,
+                  8.152552457851717
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                1.449621599695731,
+                1.421096086269597
+              ],
+              "expected": [
+                1.449621599695731,
+                1.421096086269597
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                10.144829251150535,
+                197.65034198168578
+              ],
+              "expected": [
+                10.144829251150535,
+                197.65034198168578
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020740000763908029,
+          "score": 1.0,
+          "seed": 27
+        },
+        {
+          "case_id": "seed-28",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.610745579989725
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 4.610745579989725
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  20.157373596045492,
+                  28.064682751133446,
+                  13.79206274305954,
+                  29.09656148661028
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  20.157373596045492,
+                  28.064682751133446,
+                  13.79206274305954,
+                  29.09656148661028
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -2.9008495954832307,
+                -2.864722721824677,
+                1.7889134392873318,
+                3.1074795787012714
+              ],
+              "expected": [
+                -2.9008495954832307,
+                -2.864722721824677,
+                1.7889134392873318,
+                3.1074795787012714
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                406.3197102905519,
+                2136.056386209522,
+                190.22099470849105,
+                1250.7959824064837
+              ],
+              "expected": [
+                406.3197102905519,
+                2136.056386209522,
+                190.22099470849105,
+                1250.7959824064837
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020650000078603625,
+          "score": 1.0,
+          "seed": 28
+        },
+        {
+          "case_id": "seed-29",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 9.49174246819615
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 9.49174246819615
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  9.562467276860321,
+                  24.615446631891352,
+                  19.947827627198993,
+                  29.94486445836174,
+                  26.613920436689003
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  9.562467276860321,
+                  24.615446631891352,
+                  19.947827627198993,
+                  29.94486445836174,
+                  26.613920436689003
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.1658008636820154,
+                -1.821477004720498,
+                0.41191553619372756,
+                0.38425549945600335,
+                -0.5215316693517922
+              ],
+              "expected": [
+                -1.1658008636820154,
+                -1.821477004720498,
+                0.41191553619372756,
+                0.38425549945600335,
+                -0.5215316693517922
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                91.44078042102443,
+                927.0407588322906,
+                1758.2559013486957,
+                3897.4920725138804,
+                708.3007610104127
+              ],
+              "expected": [
+                91.44078042102443,
+                927.0407588322906,
+                1758.2559013486957,
+                3897.4920725138804,
+                708.3007610104127
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0005797999911010265,
+          "score": 1.0,
+          "seed": 29
+        },
+        {
+          "case_id": "seed-30",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 6.558773405854879
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 6.558773405854879
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  9.015238581398483,
+                  4.5469403910134885
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  9.015238581398483,
+                  4.5469403910134885
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.8045981545944874,
+                1.447432766893836
+              ],
+              "expected": [
+                0.8045981545944874,
+                1.447432766893836
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                81.27452667953573,
+                48.0840485264988
+              ],
+              "expected": [
+                81.27452667953573,
+                48.0840485264988
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0003161000204272568,
+          "score": 1.0,
+          "seed": 30
+        },
+        {
+          "case_id": "seed-31",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 32.59547097649738
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 32.59547097649738
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  25.408899806777644,
+                  9.635630016820109,
+                  16.35331315738581,
+                  25.529227585365383
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  25.408899806777644,
+                  9.635630016820109,
+                  16.35331315738581,
+                  25.529227585365383
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.4493498789367012,
+                -1.2776297707459445,
+                -0.6950393602660498,
+                -0.43298072664400433
+              ],
+              "expected": [
+                0.4493498789367012,
+                -1.2776297707459445,
+                -0.6950393602660498,
+                -0.43298072664400433
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                645.6121893908651,
+                165.4380504296917,
+                267.4308512235278,
+                651.7414611053808
+              ],
+              "expected": [
+                645.6121893908651,
+                165.4380504296917,
+                267.4308512235278,
+                651.7414611053808
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00034309999318793416,
+          "score": 1.0,
+          "seed": 31
+        },
+        {
+          "case_id": "seed-32",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 11.132781064050278
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 11.132781064050278
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  15.01674046738187,
+                  11.264435216434178,
+                  17.196142472767256,
+                  18.73950951787573,
+                  26.94218767707046
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  15.01674046738187,
+                  11.264435216434178,
+                  17.196142472767256,
+                  18.73950951787573,
+                  26.94218767707046
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.39213514904028995,
+                1.7492699275140229,
+                1.3561576797536297,
+                -0.8178211476569262,
+                -0.5152193961221598
+              ],
+              "expected": [
+                0.39213514904028995,
+                1.7492699275140229,
+                1.3561576797536297,
+                -0.8178211476569262,
+                -0.5152193961221598
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                225.50249426470432,
+                199.12002481417682,
+                295.70731594371006,
+                684.3199157098126,
+                2917.7435608716423
+              ],
+              "expected": [
+                225.50249426470432,
+                199.12002481417682,
+                295.70731594371006,
+                684.3199157098126,
+                2917.7435608716423
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002340999781154096,
+          "score": 1.0,
+          "seed": 32
+        },
+        {
+          "case_id": "seed-33",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.7526927112750172
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.7526927112750172
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  17.29367527517042,
+                  9.737557083110172,
+                  4.430359620883769,
+                  6.176965400615514,
+                  12.514956328781365
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  17.29367527517042,
+                  9.737557083110172,
+                  4.430359620883769,
+                  6.176965400615514,
+                  12.514956328781365
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.193410403517476,
+                0.7441851148617971,
+                -0.4131671716102434,
+                -0.8397966824776419,
+                -0.38058291290217505
+              ],
+              "expected": [
+                0.193410403517476,
+                0.7441851148617971,
+                -0.4131671716102434,
+                -0.8397966824776419,
+                -0.38058291290217505
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                299.07120452304065,
+                336.56923083937806,
+                19.62808637035737,
+                38.154901560401186,
+                156.62413191130474
+              ],
+              "expected": [
+                299.07120452304065,
+                336.56923083937806,
+                19.62808637035737,
+                38.154901560401186,
+                156.62413191130474
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002712999703362584,
+          "score": 1.0,
+          "seed": 33
+        },
+        {
+          "case_id": "seed-34",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 12.236285491436263
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 12.236285491436263
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  18.987448665447666,
+                  19.351169651524458
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  18.987448665447666,
+                  19.351169651524458
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.4568880561234364,
+                -1.142273610491004
+              ],
+              "expected": [
+                0.4568880561234364,
+                -1.142273610491004
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                360.5232068230104,
+                2090.0934946679754
+              ],
+              "expected": [
+                360.5232068230104,
+                2090.0934946679754
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.000299000006634742,
+          "score": 1.0,
+          "seed": 34
+        },
+        {
+          "case_id": "seed-35",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.95076881116546
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.95076881116546
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  4.8226306260035425,
+                  8.710802217630901
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  4.8226306260035425,
+                  8.710802217630901
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.5183206543879584,
+                -2.2932342731160382
+              ],
+              "expected": [
+                -0.5183206543879584,
+                -2.2932342731160382
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                23.257766154867316,
+                312.29950384139335
+              ],
+              "expected": [
+                23.257766154867316,
+                312.29950384139335
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00024480000138282776,
+          "score": 1.0,
+          "seed": 35
+        },
+        {
+          "case_id": "seed-36",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 6.623020374694022
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 6.623020374694022
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  24.40859965291468,
+                  8.837460040540186,
+                  6.266495851410056
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  24.40859965291468,
+                  8.837460040540186,
+                  6.266495851410056
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.05061053341358834,
+                0.566647475037039,
+                0.3270216886166069
+              ],
+              "expected": [
+                -0.05061053341358834,
+                0.566647475037039,
+                0.3270216886166069
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                595.7797370162665,
+                455.3968711739781,
+                39.26897025573943
+              ],
+              "expected": [
+                595.7797370162665,
+                455.3968711739781,
+                39.26897025573943
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00024610001128166914,
+          "score": 1.0,
+          "seed": 36
+        },
+        {
+          "case_id": "seed-37",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.3728478242207984
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.3728478242207984
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  19.380669151767496,
+                  3.116300189413011
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  19.380669151767496,
+                  3.116300189413011
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.3821811277232853,
+                1.588125394659904
+              ],
+              "expected": [
+                -0.3821811277232853,
+                1.588125394659904
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                375.61033677027217,
+                51.51428773135853
+              ],
+              "expected": [
+                375.61033677027217,
+                51.51428773135853
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002009000163525343,
+          "score": 1.0,
+          "seed": 37
+        },
+        {
+          "case_id": "seed-38",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 20.44361686573143
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 20.44361686573143
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  18.51279442948787,
+                  11.890043513015952
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  18.51279442948787,
+                  11.890043513015952
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.5037149870341786,
+                -0.379916731382802
+              ],
+              "expected": [
+                0.5037149870341786,
+                -0.379916731382802
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                342.72355758847715,
+                267.47644318790145
+              ],
+              "expected": [
+                342.72355758847715,
+                267.47644318790145
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019390002125874162,
+          "score": 1.0,
+          "seed": 38
+        },
+        {
+          "case_id": "seed-39",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.746109601419562
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.746109601419562
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  20.689163988128936,
+                  23.310084266266216,
+                  20.5063398568409,
+                  8.600027415998998,
+                  9.093939248831685
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  20.689163988128936,
+                  23.310084266266216,
+                  20.5063398568409,
+                  8.600027415998998,
+                  9.093939248831685
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                1.002298865983775,
+                1.7791976445780446,
+                -1.3954252515571253,
+                0.6451779201674741,
+                1.6399291374067801
+              ],
+              "expected": [
+                1.002298865983775,
+                1.7791976445780446,
+                -1.3954252515571253,
+                0.6451779201674741,
+                1.6399291374067801
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                428.04150652769135,
+                2707.2379827962955,
+                420.50997432426175,
+                266.7685458036079,
+                82.6997310614414
+              ],
+              "expected": [
+                428.04150652769135,
+                2707.2379827962955,
+                420.50997432426175,
+                266.7685458036079,
+                82.6997310614414
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0002022999688051641,
+          "score": 1.0,
+          "seed": 39
+        },
+        {
+          "case_id": "seed-40",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.052925224051478
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.052925224051478
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  22.014202347062803,
+                  25.989295835639926,
+                  6.896824559926221,
+                  6.784612467339074
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  22.014202347062803,
+                  25.989295835639926,
+                  6.896824559926221,
+                  6.784612467339074
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.4828021909496709,
+                -0.8262587946206439,
+                0.7630649361547415,
+                1.1856190600935312
+              ],
+              "expected": [
+                0.4828021909496709,
+                -0.8262587946206439,
+                0.7630649361547415,
+                1.1856190600935312
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                484.62510497742545,
+                1761.8255084568793,
+                47.56618901040151,
+                139.57231517949876
+              ],
+              "expected": [
+                484.62510497742545,
+                1761.8255084568793,
+                47.56618901040151,
+                139.57231517949876
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00022709998302161694,
+          "score": 1.0,
+          "seed": 40
+        },
+        {
+          "case_id": "seed-41",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.2707966307928587
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 2.2707966307928587
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  6.233367238949073,
+                  10.153515327971679,
+                  11.686803214055514,
+                  13.468420744895713
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  6.233367238949073,
+                  10.153515327971679,
+                  11.686803214055514,
+                  13.468420744895713
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                1.4297706315778465,
+                1.9980211150498204,
+                2.2507044384508177,
+                0.3546688497066545
+              ],
+              "expected": [
+                1.4297706315778465,
+                1.9980211150498204,
+                2.2507044384508177,
+                0.3546688497066545
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                38.85486713560359,
+                627.8956036146619,
+                574.9723502932752,
+                181.3983573615372
+              ],
+              "expected": [
+                38.85486713560359,
+                627.8956036146619,
+                574.9723502932752,
+                181.3983573615372
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.000208800018299371,
+          "score": 1.0,
+          "seed": 41
+        },
+        {
+          "case_id": "seed-42",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.253129739486894
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 10.253129739486894
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  15.616373147970474,
+                  16.06261166061192
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  15.616373147970474,
+                  16.06261166061192
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.4315060612124433,
+                2.0265951785983027
+              ],
+              "expected": [
+                -1.4315060612124433,
+                2.0265951785983027
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                243.87111029665326,
+                729.9622521856762
+              ],
+              "expected": [
+                243.87111029665326,
+                729.9622521856762
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019300001440569758,
+          "score": 1.0,
+          "seed": 42
+        },
+        {
+          "case_id": "seed-43",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 25.41475831915932
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 25.41475831915932
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  7.121175316387973,
+                  7.537559853173003,
+                  14.299305775377881,
+                  13.449025630251137
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  7.121175316387973,
+                  7.537559853173003,
+                  14.299305775377881,
+                  13.449025630251137
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.2069609403816397,
+                -0.36181720639723447,
+                0.2565760748483285,
+                -0.2511336184789822
+              ],
+              "expected": [
+                0.2069609403816397,
+                -0.36181720639723447,
+                0.2565760748483285,
+                -0.2511336184789822
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                50.711137886733354,
+                82.42071461622115,
+                204.47014565775524,
+                795.6870497762794
+              ],
+              "expected": [
+                50.711137886733354,
+                82.42071461622115,
+                204.47014565775524,
+                795.6870497762794
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020140002015978098,
+          "score": 1.0,
+          "seed": 43
+        },
+        {
+          "case_id": "seed-44",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 9.252155460487245
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 9.252155460487245
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  5.623850819285182,
+                  5.187617280795292,
+                  7.600193938639732,
+                  3.725155353558765
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  5.623850819285182,
+                  5.187617280795292,
+                  7.600193938639732,
+                  3.725155353558765
+                ],
+                "locked": [
+                  true,
+                  false,
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.7282049673172942,
+                -0.13363990125417735,
+                -1.6606943156454086,
+                -1.351769703087568
+              ],
+              "expected": [
+                -0.7282049673172942,
+                -0.13363990125417735,
+                -1.6606943156454086,
+                -1.351769703087568
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                31.627698037574614,
+                33.43663394815391,
+                118.80368943173592,
+                33.91776464929327
+              ],
+              "expected": [
+                31.627698037574614,
+                33.43663394815391,
+                118.80368943173592,
+                33.91776464929327
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001865000231191516,
+          "score": 1.0,
+          "seed": 44
+        },
+        {
+          "case_id": "seed-45",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.703376579451515
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 5.703376579451515
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  11.259256905169917,
+                  10.628811809869475,
+                  13.688525075816449,
+                  12.020348857185486,
+                  9.212036542993362
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  11.259256905169917,
+                  10.628811809869475,
+                  13.688525075816449,
+                  12.020348857185486,
+                  9.212036542993362
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.0822303316843391,
+                -1.0321221197947101,
+                0.6568961451151418,
+                0.274231227396071,
+                0.0652755343239394
+              ],
+              "expected": [
+                -1.0822303316843391,
+                -1.0321221197947101,
+                0.6568961451151418,
+                0.274231227396071,
+                0.0652755343239394
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                126.77086605661646,
+                459.2782203944288,
+                187.37571875125573,
+                144.48878664844042,
+                84.86161726944509
+              ],
+              "expected": [
+                126.77086605661646,
+                459.2782203944288,
+                187.37571875125573,
+                144.48878664844042,
+                84.86161726944509
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020249997032806277,
+          "score": 1.0,
+          "seed": 45
+        },
+        {
+          "case_id": "seed-46",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 28.49313323178376
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 28.49313323178376
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  12.380369539551209,
+                  17.094722902877162,
+                  19.719404574190687,
+                  12.135829072781341
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  12.380369539551209,
+                  17.094722902877162,
+                  19.719404574190687,
+                  12.135829072781341
+                ],
+                "locked": [
+                  true,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.5950498249538132,
+                -1.2688789207017765,
+                0.10332508606628757,
+                0.6323556789139099
+              ],
+              "expected": [
+                0.5950498249538132,
+                -1.2688789207017765,
+                0.10332508606628757,
+                0.6323556789139099
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                153.2735499358474,
+                1420.5354504136676,
+                388.8549167606126,
+                147.2783472837648
+              ],
+              "expected": [
+                153.2735499358474,
+                1420.5354504136676,
+                388.8549167606126,
+                147.2783472837648
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020869995933026075,
+          "score": 1.0,
+          "seed": 46
+        },
+        {
+          "case_id": "seed-47",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.8171674568920935
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 3.8171674568920935
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  9.392869259284936,
+                  29.22037716956173
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  9.392869259284936,
+                  29.22037716956173
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                1.198542609197197,
+                -2.6010359546639634
+              ],
+              "expected": [
+                1.198542609197197,
+                -2.6010359546639634
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                88.22599292201994,
+                4041.395112623812
+              ],
+              "expected": [
+                88.22599292201994,
+                4041.395112623812
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00020759995095431805,
+          "score": 1.0,
+          "seed": 47
+        },
+        {
+          "case_id": "seed-48",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 7.847588190222382
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 7.847588190222382
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  12.605299061188022,
+                  11.492693084708616
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  12.605299061188022,
+                  11.492693084708616
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -0.26018905775357626,
+                -0.8414444920724311
+              ],
+              "expected": [
+                -0.26018905775357626,
+                -0.8414444920724311
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                158.89356442198766,
+                235.89442124360002
+              ],
+              "expected": [
+                158.89356442198766,
+                235.89442124360002
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.000186299963388592,
+          "score": 1.0,
+          "seed": 48
+        },
+        {
+          "case_id": "seed-49",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 11.136741813349317
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 11.136741813349317
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  17.607139251848693,
+                  21.96045845847382
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  17.607139251848693,
+                  21.96045845847382
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.2913502231367499,
+                -2.5859604040003754
+              ],
+              "expected": [
+                0.2913502231367499,
+                -2.5859604040003754
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                310.011352633991,
+                2686.683736179269
+              ],
+              "expected": [
+                310.011352633991,
+                2686.683736179269
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00019150000298395753,
+          "score": 1.0,
+          "seed": 49
+        },
+        {
+          "case_id": "increasing-step-size",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "increasing"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": 1,
+                "gamma_psd": false,
+                "min_gamma": -9.262096826685898
+              },
+              "expected": {
+                "first_violation_step": 1,
+                "gamma_psd": false,
+                "min_gamma": -9.262096826685898
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  3.162277660168379,
+                  1.8973665961010273
+                ],
+                "locked": [
+                  true,
+                  true
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  3.162277660168379,
+                  1.8973665961010273
+                ],
+                "locked": [
+                  true,
+                  true
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.2374240420820921,
+                -0.05178229653009525
+              ],
+              "expected": [
+                -1.2374240420820921,
+                -0.05178229653009525
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                9.999999999999998,
+                3.599999999999999
+              ],
+              "expected": [
+                9.999999999999998,
+                3.599999999999999
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0001914000022225082,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "zero-gradients-with-eps",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 0.0
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 0.0
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  0.0,
+                  0.0
+                ],
+                "locked": [
+                  false,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  0.0,
+                  0.0
+                ],
+                "locked": [
+                  false,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                0.25,
+                -0.75
+              ],
+              "expected": [
+                0.25,
+                -0.75
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                0.0,
+                0.0
+              ],
+              "expected": [
+                0.0,
+                0.0
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00016900000628083944,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "extreme-spike-beta2-near-1",
+          "diagnostics": {
+            "max_x_error": 0.0,
+            "schedule": "sqrt_decay"
+          },
+          "invariants": {
+            "gamma-psd-classification": {
+              "actual": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 142.13562373094464
+              },
+              "expected": {
+                "first_violation_step": null,
+                "gamma_psd": true,
+                "min_gamma": 142.13562373094464
+              },
+              "message": "Gamma_{t+1} PSD classification and first violation step must match",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "lock-in-consistency": {
+              "actual": {
+                "c_crit": [
+                  99.99999999999449,
+                  99.99999999999449
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "expected": {
+                "c_crit": [
+                  99.99999999999449,
+                  99.99999999999449
+                ],
+                "locked": [
+                  true,
+                  false
+                ]
+              },
+              "message": "Critical threshold sqrt(1 - beta2)*S and locked coordinates must agree",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "trajectory-accuracy": {
+              "actual": [
+                -1.6414312163345124,
+                -3.6496992935461323
+              ],
+              "expected": [
+                -1.6414312163345124,
+                -3.6496992935461323
+              ],
+              "message": "Final iterate x_{T+1} must match closed-form Algorithm 2 trajectory",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "vhat-monotone": {
+              "actual": [
+                9999.9999999989,
+                10000.982539937873
+              ],
+              "expected": [
+                9999.9999999989,
+                10000.982539937873
+              ],
+              "message": "v_hat_T must dominate max(v_1, v_T) and match closed-form AMSGrad",
+              "passed": true,
+              "tolerance": 1e-10
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.00017780001508072019,
+          "score": 1.0,
+          "seed": null
+        }
+      ],
+      "passed": true,
+      "problem_id": "P10",
+      "status": "implemented"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "P10",
+  "summary": {
+    "passed": true,
+    "registered_problems": 1,
+    "required_verified_problems": 20,
+    "total_cases": 53,
+    "verified_problems": 0
+  }
+}
