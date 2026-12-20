@@ -18,6 +18,8 @@
   --mc-gold-200: #f1e2a6;
   --mc-gold-50: #fcf7e3;
 
+  --mc-step-700: #335c96;
+
   --mc-ink: #25302a;
   --mc-muted: #5e6a60;
   --mc-paper: #fdfcf6;
@@ -609,4 +611,113 @@
   margin-top: 0.85rem;
   color: var(--mc-muted);
   font-size: 0.78rem;
+}
+
+/* ---------- Update equation (slide 2) ---------- */
+.slidev-layout.gradient-update {
+  padding-top: 1.75rem;
+}
+
+.gradient-update h1 {
+  margin-bottom: 0.7rem;
+}
+
+.gradient-update h1::after {
+  margin-top: 0.45rem;
+}
+
+.update-goal p {
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+}
+
+.update-stage {
+  position: relative;
+  height: 345px;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--mc-green-200);
+  border-radius: 14px;
+  background: var(--mc-green-50);
+}
+
+.update-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.update-panel {
+  position: absolute;
+  top: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.8rem 1.3rem 0.75rem;
+  border-radius: 12px;
+  background: rgb(243 248 239 / 0.9);
+  box-shadow: 0 0 18px 10px rgb(243 248 239 / 0.9);
+}
+
+.update-eq {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.3rem;
+  font-size: 40px;
+}
+
+.eq-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.eq-term p {
+  margin: 0;
+}
+
+.eq-term > p + p {
+  margin-top: 0.4rem;
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.eq-theta .katex { color: var(--mc-green-900); }
+.eq-eta .katex { color: var(--mc-step-700); }
+.eq-p .katex { color: var(--mc-gold-700); }
+
+.svg-math text {
+  font-size: var(--mc-type-note);
+}
+
+.svg-math .m {
+  font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 20px;
+}
+
+.svg-math .r {
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  font-size: 20px;
+}
+
+.svg-math .sub {
+  font-size: 14px;
+}
+
+.svg-math .label {
+  font-family: var(--mc-sans);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.svg-math.halo text {
+  paint-order: stroke;
+  stroke: var(--mc-green-50);
+  stroke-width: 5px;
+  stroke-linejoin: round;
 }
