@@ -1,0 +1,53 @@
+\section*{Workload Distribution}
+\addcontentsline{toc}{section}{Workload Distribution}
+
+\subsection*{Individual contributions}
+\begingroup
+\small
+\noindent\begin{tabularx}{\linewidth}{@{}
+  l
+  >{\raggedright\arraybackslash}p{.20\linewidth}
+  >{\raggedright\arraybackslash}p{.24\linewidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Member} & \textbf{Optimizer} & \textbf{Landscape} & \textbf{Anchor problems} \\
+\midrule
+\memberLoc & GD, heavy-ball, Nesterov & Quadratic &
+  GD on a quadratic, Optimal heavy-ball, Divergence threshold, Monotone decrease \\
+\memberTruc & SGD & Rosenbrock & SGD stationary covariance \\
+\memberHoang & RMSProp & Small tanh MLP & Edge of stability \\
+\memberMinh & Adam, AdaGrad, AdamW & Logistic regression & Adam bias correction \\
+\memberQuang & AMSGrad & Reddi online problem & Adam non-convergence \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+\smallskip
+\noindent The Adam bias-correction anchor assumes a common gradient mean in its regular cases.
+The SGD covariance anchor reuses the quadratic landscape with additive gradient noise.
+
+\subsection*{Report allocation}
+
+\begingroup
+\hypersetup{hidelinks}
+\small
+\noindent\begin{tabularx}{\linewidth}{@{}
+  l
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Member} & \textbf{Report sections} \\
+\midrule
+\memberLoc & \ref{foundations:optimizers}, \ref{foundations:landscapes},
+  \ref{design:p01}--\ref{design:p04}, \hyperref[design:extensions]{Optional extensions},
+  \ref{result:p01}--\ref{result:p04}, \ref{report:discovery} \\
+\memberTruc & \ref{foundations:optimizers}, \ref{foundations:landscapes},
+  \ref{design:p19}, \ref{result:p19}, \ref{report:discovery} \\
+\memberHoang & \ref{foundations:optimizers}, \ref{foundations:landscapes},
+  \ref{design:p17}, \ref{result:p17}, \ref{report:discovery} \\
+\memberMinh & \ref{foundations:optimizers}, \ref{foundations:landscapes},
+  \ref{design:p06}, \ref{result:p06}, \ref{report:discovery} \\
+\memberQuang & \ref{foundations:optimizers}, \ref{foundations:landscapes},
+  \ref{design:p11}, \hyperref[design:extensions]{Optional extensions},
+  \ref{result:p11}, \ref{report:discovery} \\
+\bottomrule
+\end{tabularx}\par
+\endgroup

@@ -1,23 +1,60 @@
 % Target: 3.75 pages.
 \section{Problem-Set Design and Arena Protocol}
 \subsection{Repository structure and verification}
+The eight required anchors follow Topic~3 of the course brief
+\cite[p.~6]{capstone}.
 \draftprompt{Trace one seed through the landscape, optimizer, environment, instance generator, invariant checks and experiment runner. Include float64 central differences and the one-command checker.}
 \draftprompt{For each anchor below, include the question, link to the optimizer math, independent reference derivation and justified tolerance. Give at least two named invariants, at least 50 seeded regular instances and each adversarial case with its rationale and expected outcome. Link the full worked solution.}
 \subsection{P01 --- Optimal gradient descent}\label{design:p01}
+The minimax fixed step and worst-case parameter contraction on a
+positive-definite quadratic are given in \cite[Proposition~1 and Appendix~A]{lessard2016}.
 \draftprompt{Balance the endpoint multipliers and discuss $\kappa=10^6$ and $\mu=0$.}
 \subsection{P02 --- Optimal heavy-ball}\label{design:p02}
+For the heavy-ball recurrence \cite[\S2, Eq.~(9)]{polyak1964}, the
+quadratic tuning and spectral rate are given in \cite[Proposition~1]{lessard2016}.
 \draftprompt{Derive the parameters from the modal characteristic roots.}
 \subsection{P03 --- GD divergence threshold}\label{design:p03}
+The GD factor $1-\eta\lambda$ yields the instability threshold $2/L$
+for a nonzero component along the top eigenspace
+\cite[\S2]{cohen2021edge}.
 \draftprompt{Analyze the top mode and its initial amplitude around $2/L$.}
 \subsection{P04 --- Monotone decrease}\label{design:p04}
+For the quadratic instances, the upper bound along the negative gradient
+gives sufficient decrease for $0<\eta\le 1/L$
+\cite[\S9.3.1, Eq.~(9.17)]{boyd2004}.
 \draftprompt{Substitute the GD update into the smoothness inequality.}
 \subsection{P19 --- SGD stationary covariance}\label{design:p19}
+With $A=I-\eta H$ and additive gradient noise of covariance $C/B$, the
+stationary equation $\Sigma=A\Sigma A^\top+\eta^2 C/B$ is the discrete-time
+covariance identity of \cite[Theorem~1, Eq.~(6)]{liu2021} in our notation.
+The continuous-time approximation used for comparison follows
+\cite[\S3.2]{mandt2017}.
 \draftprompt{Derive the discrete Lyapunov equation and classify the stability and finite-variance exceptions.}
 \subsection{P17 --- Edge of stability}\label{design:p17}
+Full-batch GD experiments motivate the $2/\eta$ threshold for sharpness
+\cite[\S\S2--3]{cohen2021edge}. Part~(b) uses preconditioned sharpness
+for full-batch RMSProp
+\cite[\S2 and Fig.~5]{cohen2022adaptive}.
 \draftprompt{Connect GD and RMSProp sharpness to the local stability scale. Explain eigenpair checks and saddle probes.}
 \subsection{P06 --- Adam bias correction}\label{design:p06}
+Adam's first-moment update and zero-initialization correction are given
+in \cite[Algorithm~1 and \S3]{kingma2015}. P06 tests the expectation
+identity when the gradient mean is constant.
 \draftprompt{Derive raw and corrected first-moment expectations under constant mean. Include a changing mean.}
 \subsection{P11 --- Adam and AMSGrad on the Reddi sequence}\label{design:p11}
+The original counterexample gives average regret that does not vanish
+for the specified Adam update. P11 also uses the positive-$\epsilon$
+variant and compares against the AMSGrad update
+\cite[Theorems~1 and~6 and Algorithm~2]{reddi2018}.
 \draftprompt{Sum cycle slopes and explain the projected adaptive updates.}
+\paragraph{Optional extensions.}\phantomsection\label{design:extensions}
+P05 uses the standard Nesterov tuning and its quadratic spectral rate
+\cite[Proposition~1]{lessard2016}. P10 specializes the effective-rate
+condition and running maximum to spike-and-tail gradients
+\cite[Eq.~(2) and Algorithm~2]{reddi2018}. P12 evaluates the regret and
+momentum expressions in Appendix~D of the 2018 conference version. The
+2019 revision changes a coefficient in the regret bound \cite{reddi2018}.
+P13 uses the weighted projection in AMSGrad and its nonexpansiveness in
+the same metric \cite[Algorithm~2 and Appendix~G, Lemma~4]{reddi2018}.
 \subsection{Optimizer Arena setup}
 \draftprompt{Describe actual optimizer, landscape and seed coverage against the planned nine-by-five comparison. Specify initialization, data, noise, projection, tuning and gradient budgets. Define stopping rules, metrics, rate fitting and failure criteria. Record the command and result artifact.}

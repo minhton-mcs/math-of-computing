@@ -2,27 +2,30 @@
 
 **When does convergence theory predict what optimizers actually do, and when does it break?** Start with a quadratic where every step is predictable. Change one assumption at a time about gradient noise, curvature, or memory. End by asking which predictions survive across the Arena.
 
-Follow the [brief, pp. 2 and 6](../docs/Capstone_Project_Topics.pdf) and [eight-anchor scope](../docs/PROJECT_SPEC.md). Use the same A → E → D → B → C order as the [presentation](../presentation/README.md). The outline proposes a layout, benchmark and evidence to collect. Populate outcomes from saved runs.
+Follow the [brief, pp. 2 and 6](../docs/Capstone_Project_Topics.pdf) and [eight-anchor scope](../docs/PROJECT_SPEC.md). Use the same order as the [presentation](../presentation/README.md), starting with Lộc, then Trúc, Hoàng, Minh and Quang. The outline proposes a layout, benchmark and evidence to collect. Populate outcomes from saved runs.
 
 ## Page budget and LaTeX layout
 
-Keep the Advanced Algorithms VGU title design with five authors, Roman front matter, Arabic body, numbered equations, automatic contents and bibliography. Target **15 physical pages**, counting the cover, a shared abstract/contents page, 12 pages of body and one page of references. Show only section headings in the contents. Let sections flow across pages.
+Keep the Advanced Algorithms VGU title design with five authors, Roman front matter, Arabic body, numbered equations, automatic contents and bibliography. Target **15 physical pages**, counting the cover, a shared abstract and contents page, a shared AI disclosure and workload distribution page, 11 pages of body and one page of references. Show only section headings in the contents. Let body sections flow across pages.
 
 | Section | Pages | LaTeX source under sections/ |
 | --- | ---: | --- |
+| AI disclosure and workload distribution | 1 shared page | 00-ai-disclosure.tex, 00-workload-distribution.tex |
 | 1 Motivation and syllabus connections | 1 | 01-introduction.tex |
 | 2 Mathematical foundations | 2.75 | 02-foundations.tex |
-| 3 Problem-set design and Arena protocol | 3.75 | 03-design.tex |
+| 3 Problem-set design and Arena protocol | 3.5 | 03-design.tex |
 | 4 Experimental results | 2.5 | 04-results.tex |
 | 5 Discovery log and conclusion | 1.25 | 05-discovery.tex |
-| 6 Individual contributions | 0.5 | 06-contributions.tex |
-| 7 AI disclosure | 0.25 | 07-ai-disclosure.tex |
 
 Use main.tex for order, metadata.tex for the cover, macros.tex for shared notation and references.bib for sources. Each owner can supply problems/Pxx.tex and results/Pxx.tex under sections/ for inclusion with LaTeX input commands. Use labels such as eq:gd, design:p01 and result:p01 to connect the update, reference answer and observation. Keep the complete rule-by-rule solutions in [the problem documents](../docs/problems/).
 
+## AI disclosure and workload distribution
+
+After the abstract and contents, state how the team used AI for coding and preparing the report and presentation. State each member's responsibility for their assigned work and ability to explain it. List each member's optimizer, landscape and anchors in the individual contributions table. In the report allocation table, give each member's name and link to their report sections. The team owns the shared report sections. List student IDs on the cover.
+
 ## 1. Motivation and syllabus connections
 
-Open with two paths from the same point in a narrow valley. Why can one step size make progress while another oscillates or diverges? Explain why learning needs repeated updates, pose the research question and map calculus to gradients, linear algebra to curvature, numerical analysis to conditioning, and probability to noisy gradients. End with the scope and the evidence readers will see.
+Open with two paths from the same point in a narrow valley. Why can one step size make progress while another oscillates or diverges? Explain why learning needs repeated updates, pose the research question, and preview the scope. The syllabus subsection draws on the course ZIP and whiteboard review and connects linear algebra, calculus, numerical methods, probability, and hypothesis testing to the project.
 
 ## 2. Mathematical foundations
 
@@ -77,17 +80,9 @@ Use **one short subsection per anchor** in the order above. Give the prediction,
 
 Compile [one shared log](../docs/DISCOVERY_LOG.md) with nine labeled entries, one per anchor and one for the Arena. Give each a prediction, a consequential surprise or failed attempt, evidence linked to §4, and the assumption that explains it. Finish with a short answer to the opening question and the limits of the tested settings.
 
-## 6. Individual contributions
-
-Use one row per person. Give name, work package, optimizers, landscape, anchors and actual contributions to implementation, verification, Arena runs and writing. Use the [ownership table](../docs/PROJECT_SPEC.md#work-packages) as a starting point.
-
-## 7. AI disclosure
-
-Identify tools actually used, tasks and affected material, how the team checked the output, and who reviewed it. Include planning assistance where used. Keep this team-added section brief.
-
 ## Build the draft
 
-Run from the repository root with LaTeX and BibTeX installed.
+Run from the repository root with LaTeX, BibTeX and T5 Vietnamese font encoding support installed. On Debian and Ubuntu, `texlive-lang-other` provides T5 support.
 
 ```sh
 cd report

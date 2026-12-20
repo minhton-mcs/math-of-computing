@@ -2,17 +2,56 @@
 \section{Mathematical Foundations}
 \subsection{Optimization problem formulation}
 \draftprompt{Define the parameters, feasible set, loss, minimizer and gradient oracle. Distinguish full-batch, stochastic and online objectives and define the metrics used in each.}
-\subsection{Optimizer updates, rationale and limitations}
+\subsection{Optimizer updates, rationale and limitations}\label{foundations:optimizers}
 \draftprompt{Use a shared notation and one update per method. Match the adapter conventions for initialization, bias correction, epsilon and decay.}
-\paragraph{GD, heavy-ball and Nesterov.} \draftprompt{Explain curvature sensitivity, momentum transients and look-ahead. Sketch the modal proof for the GD multiplier.}
-\paragraph{SGD.} \draftprompt{Discuss gradient cost and persistent constant-step variance.}
-\paragraph{RMSProp.} \draftprompt{Show recent squared-gradient scaling and discuss sensitivity to the averaging window.}
-\paragraph{Adam, AdamW and AdaGrad.} \draftprompt{Cover the two moments, decoupled decay and cumulative scaling. Sketch Adam's first-moment expectation.}
-\paragraph{AMSGrad.} \draftprompt{Explain the running maximum and how a past spike affects later steps.}
-\subsection{Landscape objectives and derivatives}
+\paragraph{GD, heavy-ball and Nesterov.}
+GD follows $-\nabla f$ \cite[\S9.3]{boyd2004}.
+Polyak's heavy-ball method adds the previous displacement
+\cite[\S2, Eq.~(9)]{polyak1964}, while Nesterov's method evaluates the gradient
+at an extrapolated point \cite[\S2.2, scheme~(2.2.8)]{nesterov2004}.
+\draftprompt{Explain curvature sensitivity and momentum transients. Sketch the modal proof for the GD multiplier.}
+\paragraph{SGD.}
+The stochastic update replaces the full gradient with an estimate, for example
+a minibatch average \cite[\S3.1, Eqs.~(4)--(5)]{mandt2017}.
+\draftprompt{Discuss gradient cost and persistent constant-step variance.}
+\paragraph{RMSProp.}
+The coordinate scaling uses an exponential average of squared gradients
+\cite[Lecture~6e, slide~29]{hinton2012}. The adapter adds $\epsilon$ outside the
+square root, as in \cite[\S2, Eq.~(1)]{cohen2022adaptive}.
+\draftprompt{Discuss sensitivity to the averaging window.}
+\paragraph{Adam, AdamW and AdaGrad.}
+Adam tracks two exponential moments and corrects their initialization bias
+\cite[Algorithm~1 and \S3]{kingma2015}.
+AdamW applies weight decay separately from the adaptive gradient update
+\cite[Algorithm~2]{loshchilov2019}. Diagonal AdaGrad scales the gradient using
+cumulative coordinatewise squared gradients \cite[\S3, Algorithm~1]{duchi2011}.
+\draftprompt{Sketch Adam's first-moment expectation.}
+\paragraph{AMSGrad.}
+AMSGrad takes a coordinatewise running maximum of the second-moment estimate
+\cite[\S4, Algorithm~2]{reddi2018}.
+\draftprompt{Explain how a past spike affects later steps.}
+\subsection{Landscape objectives and derivatives}\label{foundations:landscapes}
 \draftprompt{Convert the prompts below into a compact table of variables, objective, handwritten derivative and challenge.}
-\paragraph{Quadratic.} \draftprompt{Cover the Hessian spectrum, conditioning, and the gradient context for the stochastic wrapper.}
-\paragraph{Rosenbrock.} \draftprompt{Give both partial derivatives and describe the curved valley.}
-\paragraph{Small MLP.} \draftprompt{Give the half mean squared error, tanh backpropagation and the Hessian-vector product used to measure changing curvature.}
-\paragraph{Logistic regression.} \draftprompt{State the binary cross-entropy, sigmoid residual and the scaling challenge.}
-\paragraph{Reddi online problem.} \draftprompt{Define the constrained linear losses, their slopes and the fixed comparator.}
+\paragraph{Quadratic.}
+The Hessian spectrum controls the conditioning of the positive-definite
+quadratic \cite[\S9.3.2]{boyd2004} and the modal rates of the fixed-step
+methods \cite[\S2, Proposition~1]{lessard2016}.
+\draftprompt{Describe the gradient and the gradient context for the stochastic wrapper.}
+\paragraph{Rosenbrock.}
+The benchmark uses Rosenbrock's two-dimensional curved-valley test function
+\cite{rosenbrock1960}. The landscape also supports the chained extension
+\cite[\S2.2, Eq.~(5)]{kok2009}.
+\draftprompt{Give both partial derivatives and describe the curved valley.}
+\paragraph{Small MLP.}
+The landscape uses backpropagation for the gradient \cite{rumelhart1986}
+and differentiates the gradient in a given direction to obtain
+Hessian--vector products \cite[\S2]{pearlmutter1994}.
+\draftprompt{Give the half mean squared error and the tanh derivatives.}
+\paragraph{Logistic regression.}
+The objective is the mean negative log-likelihood of a binary logistic model
+\cite[\S7.1.1, Eq.~(7.3)]{boyd2004}.
+\draftprompt{State the binary cross-entropy, sigmoid residual and the scaling challenge.}
+\paragraph{Reddi online problem.}
+The periodic linear losses on $[-1,1]$ are based on Reddi, Kale and Kumar's
+counterexample and synthetic comparison \cite[Appendix~A and \S5]{reddi2018}.
+\draftprompt{Define the constrained linear losses, their slopes and the fixed comparator.}

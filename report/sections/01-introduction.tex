@@ -3,4 +3,19 @@
 \subsection{Why optimizer choice matters}
 \draftprompt{Open with two step sizes from the same point in a narrow valley. Introduce learning as repeated updates and pose the research question.}
 \subsection{Connections to the course}
-\draftprompt{Connect calculus to gradients, linear algebra to eigenvalues, numerical analysis to conditioning, and probability to gradient noise. Preview five landscapes, nine optimizers and eight anchors.}
+The project uses four course areas to derive and check convergence predictions. Hypothesis testing provides an optional way to compare finite-run behavior.
+
+\paragraph{Linear algebra.}
+The Hessian eigenvectors give independent directions for gradient descent on a quadratic. The error in a direction with eigenvalue $\lambda_i$ is multiplied by $1-\eta\lambda_i$ at each step. The magnitudes of these multipliers determine stability and the worst-case contraction rate (P01 and P03). The heavy-ball recurrence uses the same directions to analyze the effect of momentum (P02).
+
+\paragraph{Calculus.}
+The chain rule gives the handwritten gradients for the small MLP. Taylor expansion relates a proposed step to the slope and curvature of the objective. A smoothness bound on the Taylor remainder makes this relationship precise and gives a sufficient-decrease condition for gradient descent (P04).
+
+\paragraph{Numerical methods.}
+Central differences check the handwritten derivatives in float64. On the MLP, power iteration with Hessian--vector products estimates sharpness along training without forming a dense Hessian. We compare the resulting stability measurements for GD and the preconditioned RMSProp update (P17).
+
+\paragraph{Probability.}
+Thinking of gradients as random variables gives two separate predictions. Under a common gradient mean, Adam's first-moment bias correction recovers that mean in expectation (P06). With stable dynamics and finite noise covariance, constant-step SGD on a quadratic can have a stationary spread described by a discrete Lyapunov equation (P19).
+
+\paragraph{Hypothesis testing.}
+For an optional empirical rate comparison, pair optimizers on the same generated instances and seeds at a common gradient-evaluation budget. Predefine the rate metric, report the paired effect and its confidence interval, and test a zero mean difference when the assumptions and sample size support the test. This assesses sampling variation in measured rates over the chosen budget. The convergence results follow from their mathematical assumptions.
