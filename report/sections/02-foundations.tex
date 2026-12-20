@@ -1,0 +1,18 @@
+% Target: 2.75 pages.
+\section{Mathematical Foundations}
+\subsection{Optimization problem formulation}
+\draftprompt{Define the parameters, feasible set, loss, minimizer and gradient oracle. Distinguish full-batch, stochastic and online objectives and define the metrics used in each.}
+\subsection{Optimizer updates, rationale and limitations}
+\draftprompt{Use a shared notation and one update per method. Match the adapter conventions for initialization, bias correction, epsilon and decay.}
+\paragraph{GD, heavy-ball and Nesterov.} \draftprompt{Explain curvature sensitivity, momentum transients and look-ahead. Sketch the modal proof for the GD multiplier.}
+\paragraph{SGD.} \draftprompt{Discuss gradient cost and persistent constant-step variance.}
+\paragraph{RMSProp.} \draftprompt{Show recent squared-gradient scaling and discuss sensitivity to the averaging window.}
+\paragraph{Adam, AdamW and AdaGrad.} \draftprompt{Cover the two moments, decoupled decay and cumulative scaling. Sketch Adam's first-moment expectation.}
+\paragraph{AMSGrad.} \draftprompt{Explain the running maximum and how a past spike affects later steps.}
+\subsection{Landscape objectives and derivatives}
+\draftprompt{Convert the prompts below into a compact table of variables, objective, handwritten derivative and challenge.}
+\paragraph{Quadratic.} \draftprompt{Cover the Hessian spectrum, conditioning, and the gradient context for the stochastic wrapper.}
+\paragraph{Rosenbrock.} \draftprompt{Give both partial derivatives and describe the curved valley.}
+\paragraph{Small MLP.} \draftprompt{Give the half mean squared error, tanh backpropagation and the Hessian-vector product used to measure changing curvature.}
+\paragraph{Logistic regression.} \draftprompt{State the binary cross-entropy, sigmoid residual and the scaling challenge.}
+\paragraph{Reddi online problem.} \draftprompt{Define the constrained linear losses, their slopes and the fixed comparator.}

@@ -1,0 +1,23 @@
+% Target: 3.75 pages.
+\section{Problem-Set Design and Arena Protocol}
+\subsection{Repository structure and verification}
+\draftprompt{Trace one seed through the landscape, optimizer, environment, instance generator, invariant checks and experiment runner. Include float64 central differences and the one-command checker.}
+\draftprompt{For each anchor below, include the question, link to the optimizer math, independent reference derivation and justified tolerance. Give at least two named invariants, at least 50 seeded regular instances and each adversarial case with its rationale and expected outcome. Link the full worked solution.}
+\subsection{P01 --- Optimal gradient descent}\label{design:p01}
+\draftprompt{Balance the endpoint multipliers and discuss $\kappa=10^6$ and $\mu=0$.}
+\subsection{P02 --- Optimal heavy-ball}\label{design:p02}
+\draftprompt{Derive the parameters from the modal characteristic roots.}
+\subsection{P03 --- GD divergence threshold}\label{design:p03}
+\draftprompt{Analyze the top mode and its initial amplitude around $2/L$.}
+\subsection{P04 --- Monotone decrease}\label{design:p04}
+\draftprompt{Substitute the GD update into the smoothness inequality.}
+\subsection{P19 --- SGD stationary covariance}\label{design:p19}
+\draftprompt{Derive the discrete Lyapunov equation and classify the stability and finite-variance exceptions.}
+\subsection{P17 --- Edge of stability}\label{design:p17}
+\draftprompt{Connect GD and RMSProp sharpness to the local stability scale. Explain eigenpair checks and saddle probes.}
+\subsection{P06 --- Adam bias correction}\label{design:p06}
+\draftprompt{Derive raw and corrected first-moment expectations under constant mean. Include a changing mean.}
+\subsection{P11 --- Adam and AMSGrad on the Reddi sequence}\label{design:p11}
+\draftprompt{Sum cycle slopes and explain the projected adaptive updates.}
+\subsection{Optimizer Arena setup}
+\draftprompt{Describe actual optimizer, landscape and seed coverage against the planned nine-by-five comparison. Specify initialization, data, noise, projection, tuning and gradient budgets. Define stopping rules, metrics, rate fitting and failure criteria. Record the command and result artifact.}
