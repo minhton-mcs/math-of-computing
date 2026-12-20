@@ -1,0 +1,1318 @@
+{
+  "generated_at_utc": "2026-12-20T07:54:55.255538+00:00",
+  "problems": [
+    {
+      "cases": [
+        {
+          "case_id": "seed-0",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.17784969547876991,
+              "expected": 0.17784969547876991,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.06377380012739343,
+              "expected": 0.06377380012739343,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 6.666000263066962e-05,
+          "score": 1.0,
+          "seed": 0
+        },
+        {
+          "case_id": "seed-1",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.37390326416730413,
+              "expected": 0.37390326416730413,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.26686344540693613,
+              "expected": 0.26686344540693613,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 2.0551997295115143e-05,
+          "score": 1.0,
+          "seed": 1
+        },
+        {
+          "case_id": "seed-2",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.6470289071291326,
+              "expected": -1.6470289071291326,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.5918508570785632,
+              "expected": -1.5918508570785632,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.5525998605880886e-05,
+          "score": 1.0,
+          "seed": 2
+        },
+        {
+          "case_id": "seed-3",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.622421483892154,
+              "expected": -1.622421483892154,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.6209748565910733,
+              "expected": -1.6209748565910733,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2421005521900952e-05,
+          "score": 1.0,
+          "seed": 3
+        },
+        {
+          "case_id": "seed-4",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.954863040844638,
+              "expected": 1.954863040844638,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.7902536524898963,
+              "expected": 0.7902536524898963,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2436998076736927e-05,
+          "score": 1.0,
+          "seed": 4
+        },
+        {
+          "case_id": "seed-5",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.0791185659800697,
+              "expected": -1.0791185659800697,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.8100032755670858,
+              "expected": -0.8100032755670858,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2176002201158553e-05,
+          "score": 1.0,
+          "seed": 5
+        },
+        {
+          "case_id": "seed-6",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.8012277556112186,
+              "expected": 0.8012277556112186,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.7786876787991045,
+              "expected": 0.7786876787991045,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0455994924996048e-05,
+          "score": 1.0,
+          "seed": 6
+        },
+        {
+          "case_id": "seed-7",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.5738028114658678,
+              "expected": 1.5738028114658678,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.4994981007464685,
+              "expected": 1.4994981007464685,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0099000064656138e-05,
+          "score": 1.0,
+          "seed": 7
+        },
+        {
+          "case_id": "seed-8",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.7055505931224817,
+              "expected": -0.7055505931224817,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.70422384448191,
+              "expected": -0.70422384448191,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0581003152765334e-05,
+          "score": 1.0,
+          "seed": 8
+        },
+        {
+          "case_id": "seed-9",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.2459814850979676,
+              "expected": 1.2459814850979676,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.9443020980770575,
+              "expected": 0.9443020980770575,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0346004273742437e-05,
+          "score": 1.0,
+          "seed": 9
+        },
+        {
+          "case_id": "seed-10",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.6740452820216085,
+              "expected": -1.6740452820216085,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.9752493549455008,
+              "expected": -0.9752493549455008,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.014500594465062e-05,
+          "score": 1.0,
+          "seed": 10
+        },
+        {
+          "case_id": "seed-11",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.2428468794843792,
+              "expected": 1.2428468794843792,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.242746411672126,
+              "expected": 1.242746411672126,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.1340998753439635e-05,
+          "score": 1.0,
+          "seed": 11
+        },
+        {
+          "case_id": "seed-12",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.4597087306255464,
+              "expected": 0.4597087306255464,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.45952704857385324,
+              "expected": 0.45952704857385324,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.86999657470733e-06,
+          "score": 1.0,
+          "seed": 12
+        },
+        {
+          "case_id": "seed-13",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.64094445769025,
+              "expected": 1.64094445769025,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.362642173693811,
+              "expected": 1.362642173693811,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.115000486606732e-05,
+          "score": 1.0,
+          "seed": 13
+        },
+        {
+          "case_id": "seed-14",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.4352046806059042,
+              "expected": 1.4352046806059042,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.2638702373683142,
+              "expected": 1.2638702373683142,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0525000107008964e-05,
+          "score": 1.0,
+          "seed": 14
+        },
+        {
+          "case_id": "seed-15",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.7543728398064277,
+              "expected": 0.7543728398064277,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.7296073347586813,
+              "expected": 0.7296073347586813,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.486000635661185e-06,
+          "score": 1.0,
+          "seed": 15
+        },
+        {
+          "case_id": "seed-16",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.2787402683768966,
+              "expected": 0.2787402683768966,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.27619760780920816,
+              "expected": 0.27619760780920816,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.753995982464403e-06,
+          "score": 1.0,
+          "seed": 16
+        },
+        {
+          "case_id": "seed-17",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.159714639994815,
+              "expected": -1.159714639994815,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.0322758737884477,
+              "expected": -1.0322758737884477,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.887997293844819e-06,
+          "score": 1.0,
+          "seed": 17
+        },
+        {
+          "case_id": "seed-18",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.6335643232684064,
+              "expected": -0.6335643232684064,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.6326905466039453,
+              "expected": -0.6326905466039453,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.751005563884974e-06,
+          "score": 1.0,
+          "seed": 18
+        },
+        {
+          "case_id": "seed-19",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.620352977006736,
+              "expected": -0.620352977006736,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.6193459292949941,
+              "expected": -0.6193459292949941,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0164003469981253e-05,
+          "score": 1.0,
+          "seed": 19
+        },
+        {
+          "case_id": "seed-20",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.33126741589523956,
+              "expected": -0.33126741589523956,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.33115980105473536,
+              "expected": -0.33115980105473536,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.97299503069371e-06,
+          "score": 1.0,
+          "seed": 20
+        },
+        {
+          "case_id": "seed-21",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.4486222617760078,
+              "expected": -1.4486222617760078,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.3778764876034297,
+              "expected": -1.3778764876034297,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.379000402987003e-06,
+          "score": 1.0,
+          "seed": 21
+        },
+        {
+          "case_id": "seed-22",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.2682609091964299,
+              "expected": 0.2682609091964299,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.2680547168433381,
+              "expected": 0.2680547168433381,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.646995749790221e-06,
+          "score": 1.0,
+          "seed": 22
+        },
+        {
+          "case_id": "seed-23",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.3444240262035088,
+              "expected": -0.3444240262035088,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.3377102677714346,
+              "expected": -0.3377102677714346,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.782001143321395e-06,
+          "score": 1.0,
+          "seed": 23
+        },
+        {
+          "case_id": "seed-24",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.1920018567216648,
+              "expected": 1.1920018567216648,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.1914355549856228,
+              "expected": 1.1914355549856228,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2564996723085642e-05,
+          "score": 1.0,
+          "seed": 24
+        },
+        {
+          "case_id": "seed-25",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.5115370824793521,
+              "expected": 0.5115370824793521,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.511501870102802,
+              "expected": 0.511501870102802,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2176999007351696e-05,
+          "score": 1.0,
+          "seed": 25
+        },
+        {
+          "case_id": "seed-26",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.22845474056541962,
+              "expected": 0.22845474056541962,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.22792198086896437,
+              "expected": 0.22792198086896437,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.137000072048977e-05,
+          "score": 1.0,
+          "seed": 26
+        },
+        {
+          "case_id": "seed-27",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.3302744878370919,
+              "expected": -0.3302744878370919,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.32490229715649044,
+              "expected": -0.32490229715649044,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0199000826105475e-05,
+          "score": 1.0,
+          "seed": 27
+        },
+        {
+          "case_id": "seed-28",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.5548462004593746,
+              "expected": -1.5548462004593746,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.4575503433510097,
+              "expected": -1.4575503433510097,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0636002116370946e-05,
+          "score": 1.0,
+          "seed": 28
+        },
+        {
+          "case_id": "seed-29",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.086544656296452,
+              "expected": 1.086544656296452,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.0865251255725963,
+              "expected": 1.0865251255725963,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.5275996702257544e-05,
+          "score": 1.0,
+          "seed": 29
+        },
+        {
+          "case_id": "seed-30",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.275318731451255,
+              "expected": 0.275318731451255,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.2752800809152649,
+              "expected": 0.2752800809152649,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.1224001355003566e-05,
+          "score": 1.0,
+          "seed": 30
+        },
+        {
+          "case_id": "seed-31",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.378188546790692,
+              "expected": -1.378188546790692,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.262150919727737,
+              "expected": -1.262150919727737,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.950999810826033e-06,
+          "score": 1.0,
+          "seed": 31
+        },
+        {
+          "case_id": "seed-32",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.816557552526793,
+              "expected": 0.816557552526793,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.8165089504321105,
+              "expected": 0.8165089504321105,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0128998837899417e-05,
+          "score": 1.0,
+          "seed": 32
+        },
+        {
+          "case_id": "seed-33",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.8253971724255573,
+              "expected": -1.8253971724255573,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.823424253696861,
+              "expected": -1.823424253696861,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0002993803936988e-05,
+          "score": 1.0,
+          "seed": 33
+        },
+        {
+          "case_id": "seed-34",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.561210536448387,
+              "expected": -0.561210536448387,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.5612046655003389,
+              "expected": -0.5612046655003389,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.891002264339477e-06,
+          "score": 1.0,
+          "seed": 34
+        },
+        {
+          "case_id": "seed-35",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.8765130166146442,
+              "expected": 1.8765130166146442,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.875849946509603,
+              "expected": 1.875849946509603,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.3292003131937236e-05,
+          "score": 1.0,
+          "seed": 35
+        },
+        {
+          "case_id": "seed-36",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.798281566782768,
+              "expected": -1.798281566782768,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.7981574229685477,
+              "expected": -1.7981574229685477,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.89600084722042e-06,
+          "score": 1.0,
+          "seed": 36
+        },
+        {
+          "case_id": "seed-37",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.2310871488408427,
+              "expected": 0.2310871488408427,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.2286125685744948,
+              "expected": 0.2286125685744948,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2743999832309783e-05,
+          "score": 1.0,
+          "seed": 37
+        },
+        {
+          "case_id": "seed-38",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.4687242161810914,
+              "expected": -1.4687242161810914,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.466730976411292,
+              "expected": -1.466730976411292,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0569994628895074e-05,
+          "score": 1.0,
+          "seed": 38
+        },
+        {
+          "case_id": "seed-39",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.358160983715048,
+              "expected": -0.358160983715048,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.35761553422574466,
+              "expected": -0.35761553422574466,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0111005394719541e-05,
+          "score": 1.0,
+          "seed": 39
+        },
+        {
+          "case_id": "seed-40",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.889649932745707,
+              "expected": -1.889649932745707,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.8673463806526995,
+              "expected": -1.8673463806526995,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0188996384385973e-05,
+          "score": 1.0,
+          "seed": 40
+        },
+        {
+          "case_id": "seed-41",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.33934441889758393,
+              "expected": 0.33934441889758393,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.3126010442053578,
+              "expected": 0.3126010442053578,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0022995411418378e-05,
+          "score": 1.0,
+          "seed": 41
+        },
+        {
+          "case_id": "seed-42",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.7313360478316266,
+              "expected": 1.7313360478316266,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.7037747230106086,
+              "expected": 1.7037747230106086,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.0121002560481429e-05,
+          "score": 1.0,
+          "seed": 42
+        },
+        {
+          "case_id": "seed-43",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.138056215061012,
+              "expected": -0.138056215061012,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.13733854907988122,
+              "expected": -0.13733854907988122,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.846997272688895e-06,
+          "score": 1.0,
+          "seed": 43
+        },
+        {
+          "case_id": "seed-44",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.870964382860149,
+              "expected": 0.870964382860149,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.8709344430851607,
+              "expected": 0.8709344430851607,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.991999831981957e-06,
+          "score": 1.0,
+          "seed": 44
+        },
+        {
+          "case_id": "seed-45",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.5509354556236594,
+              "expected": 1.5509354556236594,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.5472657471301645,
+              "expected": 1.5472657471301645,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.796000085771084e-06,
+          "score": 1.0,
+          "seed": 45
+        },
+        {
+          "case_id": "seed-46",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -0.6178825362454117,
+              "expected": -0.6178825362454117,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -0.5926578337683598,
+              "expected": -0.5926578337683598,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.014599547488615e-05,
+          "score": 1.0,
+          "seed": 46
+        },
+        {
+          "case_id": "seed-47",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.9838430226360185,
+              "expected": 0.9838430226360185,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.9743468879140996,
+              "expected": 0.9743468879140996,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 9.426999895367771e-06,
+          "score": 1.0,
+          "seed": 47
+        },
+        {
+          "case_id": "seed-48",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -1.0762210356026192,
+              "expected": -1.0762210356026192,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -1.075791024019689,
+              "expected": -1.075791024019689,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.032699947245419e-05,
+          "score": 1.0,
+          "seed": 48
+        },
+        {
+          "case_id": "seed-49",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 0.8447054027319553,
+              "expected": 0.8447054027319553,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.8444433150949834,
+              "expected": 0.8444433150949834,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.185900327982381e-05,
+          "score": 1.0,
+          "seed": 49
+        },
+        {
+          "case_id": "two-step-changing-mean",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.3333333333333333,
+              "expected": 1.3333333333333333,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 1.0,
+              "expected": 1.0,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.4782002836000174e-05,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "zero-momentum",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": -2.0,
+              "expected": -2.0,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": -2.0,
+              "expected": -2.0,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 3.6593999539036304e-05,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "vanishing-bias",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 1.0,
+              "expected": 1.0,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 0.9999999999999991,
+              "expected": 0.9999999999999991,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.735299883875996e-05,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "near-one-first-step",
+          "diagnostics": {},
+          "invariants": {
+            "bias-corrected-mean": {
+              "actual": 3.0,
+              "expected": 3.0,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            },
+            "uncorrected-expectation": {
+              "actual": 3.000000000086267e-06,
+              "expected": 3.000000000086267e-06,
+              "message": "",
+              "passed": true,
+              "tolerance": 1e-12
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 1.2131000403314829e-05,
+          "score": 1.0,
+          "seed": null
+        }
+      ],
+      "passed": true,
+      "problem_id": "P06",
+      "status": "implemented"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "P06",
+  "summary": {
+    "missing_verified_anchors": [],
+    "passed": true,
+    "registered_problems": 1,
+    "required_verified_problems": 0,
+    "total_cases": 54,
+    "verified_problems": 0
+  }
+}

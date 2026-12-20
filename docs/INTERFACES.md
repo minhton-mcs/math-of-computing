@@ -64,6 +64,14 @@ wrong = problem.incorrect_submissions(task)
 
 `CheckResult` contains `passed`, score in `[0,1]`, per-invariant `InvariantResult` values, case ID, checker runtime, and optional diagnostics. Expected answers must come from formulas or numerical references independent of the candidate implementation.
 
+## WP B adapters
+
+The registered adapters use the vector contract in `core.py`. AdamW reuses Adam’s validation and moment updates and applies decay to the previous parameters.
+
+- AdaGrad, Adam, and AdamW validate inputs in `initialize` and `step`. Their state starts at step zero and each call consumes the next one-based `StepContext`. The gradient callback receives `context.data`. The `_update` methods receive validated copies and return the next iterate and raw buffers. AdaGrad uses `sum_squares`. Adam and AdamW store raw `m` and `v` and use temporary `m_corrected` and `v_corrected` for the parameter update. All three require positive finite `learning_rate` and `eps`. Adam and AdamW accept fixed betas in `[0, 1)`, AdamW accepts nonnegative finite `weight_decay`, and the only per-step action is `learning_rate`.
+- Logistic regression takes a feature matrix and one binary label per row. It stores copies of the data and packs one weight per feature followed by the intercept. It starts at zero, uses a stable sigmoid for the gradient and computes mean binary cross-entropy directly from signed logits. The registered fixture has four rows and two features.
+- [P06](problems/P06.md) generates `StationaryGradientTask(beta1, t, gradient_mean)`. The positive integer `t` counts completed updates starting at 1. The changing-mean exception supplies two means for two steps. Submit the finite scalars `expected_m` and `expected_m_corrected`. Each is graded separately with absolute tolerance `1e-12`. Both must pass.
+
 ## Registries and results
 
 Optimizer, landscape, problem, and experiment registries reject objects that do not satisfy their runtime interface and reject duplicate names/IDs. The problem registry also rejects `draft` metadata. Templates, draft files, and proposal-only rows have no registration call.
@@ -79,3 +87,9 @@ Member-owned targeted tests must prove the adapter contract and registration. Pr
 `math-check` writes JSON with schema version, scope, summary and per-case results. The default `all` scope runs the registered anchors P01–P04, P06, P11, P17 and P19. Summary counts apply only to that scope. It reports `required_verified_problems=8` and lists absent or unverified IDs in `missing_verified_anchors`. It exits nonzero if that list is nonempty or any case fails. Use `--problem PXX` to check one registered problem without applying the project-wide verification quota.
 
 `math-experiment` accepts `--all` or `--problem PXX`. An experiment result records seed, configuration, iteration/gradient budget, losses, convergence metrics, runtime, and method-specific diagnostics. Long experiment runs remain separate from checker execution.
+
+### P06 companion benchmark
+
+The experiment fixes three distinct feature rows and samples a positive-label count from 2–4, 8–10 and 6–8 respectively for the three groups of 12 observations. The same dataset and zero initialization are used for all methods. Each group can match its own empirical class probability, so the average binary entropy of the three proportions is the minimum unregularized loss.
+
+Each run records 150 training gradients plus two diagnostic evaluations per optimizer. `losses` includes step zero and every tenth update. `loss_gap_factor` is the geometric per-step factor $((L_{150}-L_*)/(L_0-L_*))^{1/150}$ over this finite run. The Adam variants also report `step_2_tracking_error`, the Euclidean distance between the corrected second-step first moment and the gradient used at that step. The analytic checker runs independently of this benchmark.

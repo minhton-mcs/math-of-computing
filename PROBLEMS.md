@@ -1,6 +1,6 @@
 # Problem registry
 
-These eight anchors form the required set. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests. All eight are drafts. P11 has a tested prototype awaiting WP B’s Adam adapter.
+These eight anchors form the required set. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests. WP B supplies the registered Adam adapter and P06 checker.
 
 | ID | Owner | Type | Dependency | Optimizer(s) | Landscape | Question / expected result | Reference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ These eight anchors form the required set. Each owner maintains the problem in [
 | P02 | A | Anchor | Independent | Heavy-ball | Quadratic | [Optimal heavy-ball](docs/problems/P02.md). $\alpha=4/(\sqrt{L}+\sqrt{\mu})^2$, $\beta=q^2$ and rate $q=(\sqrt{\kappa}-1)/(\sqrt{\kappa}+1)$. | Lecturer PDF; [Polyak 1964](https://doi.org/10.1016/0041-5553(64)90137-5) |
 | P03 | A | Anchor | Independent | GD | Quadratic | [Divergence threshold](docs/problems/P03.md). Confirm divergence for $\eta>2/L$ with a nonzero top eigencomponent. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
 | P04 | A | Anchor | Independent | GD | Quadratic | [Monotone decrease](docs/problems/P04.md). For an $L$-smooth function and $0<\eta\le 1/L$, GD satisfies $f(x_{k+1})\le f(x_k)-\frac{\eta}{2}\lVert\nabla f(x_k)\rVert^2$. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
-| P06 | B | Anchor | Independent | Adam | Stationary gradient sequence | [Adam bias correction](docs/problems/P06.md). Under stationarity and $m_0=0$, $\mathbb{E}[m_t]=(1-\beta_1^t)\mathbb{E}[g]$, so $m_t/(1-\beta_1^t)$ is unbiased. | Lecturer PDF; [Kingma & Ba](https://arxiv.org/abs/1412.6980) |
+| P06 | B | Anchor | Independent | Adam | Stationary gradient sequence | [Adam bias correction](docs/problems/P06.md). Implemented with 50 regular cases and four adversarial cases, pending review. Under stationarity and $m_0=0$, $\mathbb{E}[m_t]=(1-\beta_1^t)\mathbb{E}[g]$, so $m_t/(1-\beta_1^t)$ is unbiased. | Lecturer PDF; [Kingma & Ba](https://arxiv.org/abs/1412.6980) |
 | P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | [Adam non-convergence](docs/problems/P11.md). Adam drifts toward $+1$ while AMSGrad approaches the optimum $-1$ on the Reddi sequence. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
 | P17 | D | Anchor | WP A: GD | GD | Small MLP | [Edge of stability](docs/problems/P17.md). Use power iteration with Hessian-vector products to test whether sharpness rises to about $2/\eta$ under full-batch GD. | Lecturer PDF; [Cohen et al.](https://arxiv.org/abs/2103.00065) |
 | P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | [SGD stationary covariance](docs/problems/P19.md). Solve $\Sigma=(I-\eta H)\Sigma(I-\eta H)+\eta^2 C/B$ with `scipy.linalg.solve_discrete_lyapunov`. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
