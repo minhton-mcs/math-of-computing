@@ -1,8 +1,5 @@
-"""P11 prototype (draft): Adam failure and AMSGrad remedy on the Reddi sequence.
+"""P11 checker for Adam failure and the AMSGrad remedy on the Reddi sequence."""
 
-Kept unregistered with ``status="draft"`` until WP B registers ``adam``
-(Week-2 integration per ``docs/PROJECT_SPEC.md`` and ``PROBLEMS.md``).
-"""
 
 from __future__ import annotations
 
@@ -19,6 +16,7 @@ from math_of_computing.core import (
     InvariantResult,
     ProblemMetadata,
 )
+from math_of_computing.problems.registry import register_problem
 
 _CONVENTIONS = frozenset(
     {
@@ -188,7 +186,7 @@ class P11Reddi:
         problem_id="P11",
         owner="C",
         kind="anchor",
-        status="draft",
+        status="implemented",
         title="Adam non-convergence and the AMSGrad remedy",
         dependency="WP B: Adam",
         optimizers=("adam", "amsgrad"),
@@ -554,4 +552,4 @@ class P11Reddi:
         )
 
 
-# Intentionally unregistered while status == "draft" (awaits WP B's `adam` adapter).
+register_problem(P11Reddi())

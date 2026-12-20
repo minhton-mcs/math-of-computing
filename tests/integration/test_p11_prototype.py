@@ -1,4 +1,4 @@
-"""Prototype tests for P11 (unregistered draft awaiting WP B's `adam`)."""
+"""P11 checker and optimizer integration tests."""
 
 from __future__ import annotations
 
@@ -7,16 +7,17 @@ import math
 import numpy as np
 
 from math_of_computing.environment import OptimizationEnvironment
+from math_of_computing.experiments import get_experiment
 from math_of_computing.landscapes.reddi_online import ReddiOnlineLandscape
 from math_of_computing.optimizers.amsgrad import AMSGrad
 from math_of_computing.problems import iter_problems
 from math_of_computing.problems.p11_reddi import P11Reddi
 
 
-def test_p11_remains_unregistered_draft_until_wp_b_adam_lands() -> None:
+def test_p11_is_registered_as_implemented() -> None:
     registered_ids = {problem.metadata.problem_id for problem in iter_problems()}
-    assert "P11" not in registered_ids
-    assert P11Reddi.metadata.status == "draft"
+    assert "P11" in registered_ids
+    assert P11Reddi.metadata.status == "implemented"
 
 
 def test_p11_prototype_passes_all_50_regular_and_adversarial_cases() -> None:
@@ -89,23 +90,38 @@ def test_p11_amsgrad_side_matches_registered_adapter_and_environment() -> None:
 
 
 def test_p11_bias_corrected_adam_also_drifts_to_plus_one() -> None:
-    """Week-1 risk check: confirm Kingma & Ba bias-corrected Adam (WP B) also fails."""
-    problem = P11Reddi()
-    task_t1 = {
-        **problem.generate(0),
-        "algorithm_convention": "bias-corrected-adam-vs-reddi-amsgrad",
-    }
-    ref_t1 = problem.reference_solution(task_t1)
-    assert problem.check(ref_t1, task_t1).passed
-    assert ref_t1["adam_final_x"] == 1.0
-    assert ref_t1["amsgrad_final_x"] < -0.95
+    experiment = get_experiment("P11")
+    for seed in (0, 15, 42):
+        result = experiment.run(seed)
+        metrics = result.metrics
+        horizon = result.configuration["horizon"]
 
-    cases = {case.case_id: case for case in problem.adversarial_cases()}
-    task_sec5 = {
-        **cases["section5-realistic-momentum"].task,
-        "algorithm_convention": "bias-corrected-adam-vs-reddi-amsgrad",
-    }
-    ref_sec5 = problem.reference_solution(task_sec5)
-    assert problem.check(ref_sec5, task_sec5).passed
-    assert ref_sec5["adam_final_x"] > 0.9
-    assert ref_sec5["amsgrad_final_x"] < -0.5
+        assert result.seed == seed
+        assert result.configuration["gradient_evaluations_per_optimizer"] == horizon
+        assert metrics["checker"]["passed"]
+        assert metrics["adam_final_x"] == 1.0
+        assert metrics["adam_min_x"] > 0.0
+        assert metrics["amsgrad_final_x"] < -0.95
+        assert metrics["amsgrad_regret"] < metrics["adam_regret"]
+
+        for name, trace in metrics["traces"].items():
+            assert len(trace["iterates"]) == horizon + 1
+            assert len(trace["online_losses"]) == horizon
+            assert len(trace["cumulative_regret"]) == horizon
+            assert trace["iterates"][-1] == metrics[f"{name}_final_x"]
+            assert trace["cumulative_regret"][-1] == metrics[f"{name}_regret"]
+
+
+def test_p11_bias_corrected_adam_with_nonzero_first_moment_memory(monkeypatch):
+    # All regular seeds use beta1=0, which makes the first-moment correction trivial.
+    task = next(
+        case.task for case in P11Reddi().adversarial_cases()
+        if case.case_id == "section5-realistic-momentum"
+    )
+    monkeypatch.setattr(P11Reddi, "generate", lambda self, seed: task)
+    result = get_experiment("P11").run(seed=0)
+    assert result.configuration["algorithm_convention"] == "bias-corrected-adam-vs-reddi-amsgrad"
+    assert result.configuration["beta1"] == 0.9
+    assert result.metrics["checker"]["passed"], result.metrics["checker"]
+    assert result.metrics["adam_final_x"] > 0.9
+    assert result.metrics["amsgrad_regret"] < result.metrics["adam_regret"]

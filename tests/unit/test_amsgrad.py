@@ -107,7 +107,7 @@ def test_bias_corrected_variant_is_explicit_and_exact() -> None:
     res_orig = orig.step(x0, orig.initialize(x0), lambda _p, _d: g1, StepContext(step=1))
     res_corr = corr.step(x0, corr.initialize(x0), lambda _p, _d: g1, StepContext(step=1))
 
-    # At step 1, debiased m_hat = g1 and v_hat_corr = g1^2, whereas original uses
+    # At step 1, debiased m_corrected = g1 and v_corrected = g1^2, whereas original uses
     # (1 - beta1) / sqrt(1 - beta2) = 0.1 / sqrt(0.001) != 1.
     expected_corr = x0 - lr * g1 / (np.abs(g1) + eps)
     np.testing.assert_allclose(res_corr.params, expected_corr, rtol=1e-14, atol=1e-15)

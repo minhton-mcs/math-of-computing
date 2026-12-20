@@ -80,6 +80,13 @@ The difference matched the two-step formula for all seeds. Bias correction norma
 
 The first generator let the bias fall below the checker tolerance on 10 of 50 regular tasks. We moved this limiting behavior into a named adversarial case and require a measurable bias on every regular instance.
 
+### Finding — Bias-corrected Adam also drifts to the wrong boundary on P11
+
+- **Question and hypothesis:** P11 predicts that bias correction still allows Adam to drift to the wrong boundary on the periodic Reddi sequence.
+- **Contributing work:** WP B Adam and WP C AMSGrad. [Seed 0 experiment](../results/p11-experiment-seed-0.json), with the full configuration and 993 updates per method.
+- **Combined evidence:** Adam finished at (+1) with average regret 4.5052. AMSGrad finished at approximately (-0.9956) with average regret 0.0919. All four P11 invariants passed for the measured summary.
+- **Interpretation:** On this finite run, AMSGrad's running maximum keeps the denominator from shrinking between positive gradient spikes. The observed Adam behavior also occurs with bias correction under this configuration.
+
 ## Final compilation gate
 
 - Findings synthesize evidence from the project rather than listing activities chronologically.

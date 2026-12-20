@@ -94,3 +94,7 @@ Member-owned targeted tests must prove the adapter contract and registration. Pr
 The experiment fixes three distinct feature rows and samples a positive-label count from 2–4, 8–10 and 6–8 respectively for the three groups of 12 observations. The same dataset and zero initialization are used for all methods. Each group can match its own empirical class probability, so the average binary entropy of the three proportions is the minimum unregularized loss.
 
 Each run records 150 training gradients plus two diagnostic evaluations per optimizer. `losses` includes step zero and every tenth update. `loss_gap_factor` is the geometric per-step factor $((L_{150}-L_*)/(L_0-L_*))^{1/150}$ over this finite run. The Adam variants also report `step_2_tracking_error`, the Euclidean distance between the corrected second-step first moment and the gradient used at that step. The analytic checker runs independently of this benchmark.
+
+### P11 Adam and AMSGrad comparison
+
+P11's experiment runs the shared Adam and original Reddi AMSGrad adapters under `bias-corrected-adam-vs-reddi-amsgrad` with `eps=1e-8`. Each method's `metrics.traces` entry contains `T+1` iterates, including the initial value, and `T` online losses and cumulative regret values. Loss at round `t` uses the iterate before that round's update. `metrics.checker` records the outcome of comparing the measured summary against the independent P11 reference.

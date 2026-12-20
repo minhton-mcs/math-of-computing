@@ -27,6 +27,16 @@ For pip, activate a virtual environment, run `python -m pip install -e ".[dev]"`
 
 The full suite includes compliance gates for the optimizer and landscape inventory and all eight anchors. During development, use `uv run pytest -m "not compliance"` to check runnable work. The checker reports incomplete anchors in `summary.missing_verified_anchors`. Use `--problem PXX` with either CLI to run one registered entry.
 
+To check P11 and log an Adam versus AMSGrad experiment, run
+
+```bash
+uv run pytest tests/integration/test_p11_prototype.py
+uv run math-check --problem P11 --output results/p11.json
+uv run math-experiment --problem P11 --seed 0 --output results/p11-experiment-seed-0.json
+```
+
+The checker covers 50 regular cases and five adversarial cases. The experiment JSON records the two optimizer trajectories, online losses, regret, configuration, budgets, runtime, and the independent check of the resulting metrics. Use a different output path for each seed.
+
 ## Project guide
 
 - Course requirements, revised scope, work packages, and deliverables. [Project specification](docs/PROJECT_SPEC.md) · [Lecturer brief](docs/Capstone_Project_Topics.pdf)

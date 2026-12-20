@@ -32,8 +32,16 @@ class P01OptimalGD:
         mu,L=spectrum(task)
         ans=self.reference_solution(task)
         if mu == 0:
-            inv=[("zero-eigenvalue", bool(np.linalg.norm(task["H"] @ np.array([1.,0.]))==0), "null-space is fixed"),
-                 ("no-uniform-contraction", bool(np.isclose(max(abs(1.-np.linalg.eigvalsh(task["H"])/L)),1.)), "spectral radius equals one")]
+            _, eigenvectors = np.linalg.eigh(task["H"])
+            null_mode = eigenvectors[:, 0]
+            gradient = task["H"] @ null_mode
+            next_mode = null_mode - gradient
+            inv = [
+                ("minimax-eigenmodes", numeric_close(gradient, np.zeros_like(null_mode)),
+                 "the zero eigenvalue prevents uniform contraction for any step"),
+                ("one-step-contraction", numeric_close(next_mode, null_mode),
+                 "a unit GD step leaves the unit null mode fixed"),
+            ]
         else:
             eta,rho=gd_params(mu,L)
             eig=np.linalg.eigvalsh(task["H"])

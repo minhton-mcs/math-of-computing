@@ -1,0 +1,3872 @@
+{
+  "generated_at_utc": "2026-12-20T01:39:29.179493+00:00",
+  "problems": [
+    {
+      "cases": [
+        {
+          "case_id": "seed-0",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.39208531449445183,
+                "adam_regret": 4473.643388208253
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.39208531449445183,
+                "adam_regret": 4473.643388208253,
+                "theo_lower_bound": 4457.017733061225
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9955810071278491,
+                "amsgrad_regret": 91.2229392090403
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9955810071278491,
+                "amsgrad_regret": 91.2229392090403
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.505179645728352,
+                "amsgrad_avg_regret": 0.09186600121756325
+              },
+              "expected": {
+                "adam_avg_regret": 4.505179645728352,
+                "amsgrad_avg_regret": 0.09186600121756325
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.021984845003316877,
+          "score": 1.0,
+          "seed": 0
+        },
+        {
+          "case_id": "seed-1",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.1198145214696259,
+                "adam_regret": 3420.5006783613167
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.1198145214696259,
+                "adam_regret": 3420.5006783613167,
+                "theo_lower_bound": 3397.4751411152006
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.992322903148964,
+                "amsgrad_regret": 65.11655521834336
+              },
+              "expected": {
+                "amsgrad_final_x": -0.992322903148964,
+                "amsgrad_regret": 65.11655521834336
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.7629270389013385,
+                "amsgrad_avg_regret": 0.07163537427760547
+              },
+              "expected": {
+                "adam_avg_regret": 3.7629270389013385,
+                "amsgrad_avg_regret": 0.07163537427760547
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014626666998083238,
+          "score": 1.0,
+          "seed": 1
+        },
+        {
+          "case_id": "seed-2",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3806035426343507,
+                "adam_regret": 2304.907592895881
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3806035426343507,
+                "adam_regret": 2304.907592895881,
+                "theo_lower_bound": 2287.775280022304
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.992769382211612,
+                "amsgrad_regret": 67.25839753591868
+              },
+              "expected": {
+                "amsgrad_final_x": -0.992769382211612,
+                "amsgrad_regret": 67.25839753591868
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.2530866010712423,
+                "amsgrad_avg_regret": 0.06574623415045813
+              },
+              "expected": {
+                "adam_avg_regret": 2.2530866010712423,
+                "amsgrad_avg_regret": 0.06574623415045813
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015894962001766544,
+          "score": 1.0,
+          "seed": 2
+        },
+        {
+          "case_id": "seed-3",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.40527579736156016,
+                "adam_regret": 1142.0380260770148
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.40527579736156016,
+                "adam_regret": 1142.0380260770148,
+                "theo_lower_bound": 1126.2558327301058
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9898113047397137,
+                "amsgrad_regret": 59.67352246381131
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9898113047397137,
+                "amsgrad_regret": 59.67352246381131
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.1971048491373322,
+                "amsgrad_avg_regret": 0.0625508621213955
+              },
+              "expected": {
+                "adam_avg_regret": 1.1971048491373322,
+                "amsgrad_avg_regret": 0.0625508621213955
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.01389896899854648,
+          "score": 1.0,
+          "seed": 3
+        },
+        {
+          "case_id": "seed-4",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2954689788742554,
+                "adam_regret": 7497.177945629621
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2954689788742554,
+                "adam_regret": 7497.177945629621,
+                "theo_lower_bound": 7476.1539007192305
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.996431587848001,
+                "amsgrad_regret": 98.4959654865429
+              },
+              "expected": {
+                "amsgrad_final_x": -0.996431587848001,
+                "amsgrad_regret": 98.4959654865429
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 6.342790140126583,
+                "amsgrad_avg_regret": 0.08332992003937639
+              },
+              "expected": {
+                "adam_avg_regret": 6.342790140126583,
+                "amsgrad_avg_regret": 0.08332992003937639
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.019611660001828568,
+          "score": 1.0,
+          "seed": 4
+        },
+        {
+          "case_id": "seed-5",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.1768236841054024,
+                "adam_regret": 5745.106238295026
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.1768236841054024,
+                "adam_regret": 5745.106238295026,
+                "theo_lower_bound": 5722.048261713645
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9950183995859304,
+                "amsgrad_regret": 81.14316437384969
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9950183995859304,
+                "amsgrad_regret": 81.14316437384969
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.518834042550457,
+                "amsgrad_avg_regret": 0.07794732408631094
+              },
+              "expected": {
+                "adam_avg_regret": 5.518834042550457,
+                "amsgrad_avg_regret": 0.07794732408631094
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.019657872002426302,
+          "score": 1.0,
+          "seed": 5
+        },
+        {
+          "case_id": "seed-6",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3626916520746646,
+                "adam_regret": 4635.366514918092
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3626916520746646,
+                "adam_regret": 4635.366514918092,
+                "theo_lower_bound": 4616.348538965516
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9952788792172462,
+                "amsgrad_regret": 83.62279938313168
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9952788792172462,
+                "amsgrad_regret": 83.62279938313168
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.9117017003528205,
+                "amsgrad_avg_regret": 0.07056776319251619
+              },
+              "expected": {
+                "adam_avg_regret": 3.9117017003528205,
+                "amsgrad_avg_regret": 0.07056776319251619
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.016821853998408187,
+          "score": 1.0,
+          "seed": 6
+        },
+        {
+          "case_id": "seed-7",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.14111447961216983,
+                "adam_regret": 4768.534903197891
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.14111447961216983,
+                "adam_regret": 4768.534903197891,
+                "theo_lower_bound": 4744.115186800474
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.993922538678309,
+                "amsgrad_regret": 72.96465952841163
+              },
+              "expected": {
+                "amsgrad_final_x": -0.993922538678309,
+                "amsgrad_regret": 72.96465952841163
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.439976632400271,
+                "amsgrad_avg_regret": 0.06793729937468494
+              },
+              "expected": {
+                "adam_avg_regret": 4.439976632400271,
+                "amsgrad_avg_regret": 0.06793729937468494
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.01757709400044405,
+          "score": 1.0,
+          "seed": 7
+        },
+        {
+          "case_id": "seed-8",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.10508926266482976,
+                "adam_regret": 2523.603289626614
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.10508926266482976,
+                "adam_regret": 2523.603289626614,
+                "theo_lower_bound": 2499.7038103113296
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9902351007174373,
+                "amsgrad_regret": 58.358801531612926
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9902351007174373,
+                "amsgrad_regret": 58.358801531612926
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.65363121937604,
+                "amsgrad_avg_regret": 0.06136572190495576
+              },
+              "expected": {
+                "adam_avg_regret": 2.65363121937604,
+                "amsgrad_avg_regret": 0.06136572190495576
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014417664999200497,
+          "score": 1.0,
+          "seed": 8
+        },
+        {
+          "case_id": "seed-9",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.38527311636497785,
+                "adam_regret": 5509.966146842659
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.38527311636497785,
+                "adam_regret": 5509.966146842659,
+                "theo_lower_bound": 5493.655043824534
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9962833339542638,
+                "amsgrad_regret": 104.0822061692702
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9962833339542638,
+                "amsgrad_regret": 104.0822061692702
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.905644316015712,
+                "amsgrad_avg_regret": 0.11155649107102915
+              },
+              "expected": {
+                "adam_avg_regret": 5.905644316015712,
+                "amsgrad_avg_regret": 0.11155649107102915
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.016298185000778176,
+          "score": 1.0,
+          "seed": 9
+        },
+        {
+          "case_id": "seed-10",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4169272759683412,
+                "adam_regret": 7316.142080248355
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4169272759683412,
+                "adam_regret": 7316.142080248355,
+                "theo_lower_bound": 7299.051693862191
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.997023024710861,
+                "amsgrad_regret": 118.70629438965716
+              },
+              "expected": {
+                "amsgrad_final_x": -0.997023024710861,
+                "amsgrad_regret": 118.70629438965716
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 6.417668491445926,
+                "amsgrad_avg_regret": 0.10412832841197997
+              },
+              "expected": {
+                "adam_avg_regret": 6.417668491445926,
+                "amsgrad_avg_regret": 0.10412832841197997
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.016889348997210618,
+          "score": 1.0,
+          "seed": 10
+        },
+        {
+          "case_id": "seed-11",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.30028885502395397,
+                "adam_regret": 1568.5902199541733
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.30028885502395397,
+                "adam_regret": 1568.5902199541733,
+                "theo_lower_bound": 1548.820650294568
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9897579055867068,
+                "amsgrad_regret": 55.89382058387332
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9897579055867068,
+                "amsgrad_regret": 55.89382058387332
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.456444029669613,
+                "amsgrad_avg_regret": 0.051897697849464554
+              },
+              "expected": {
+                "adam_avg_regret": 1.456444029669613,
+                "amsgrad_avg_regret": 0.051897697849464554
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015518888998485636,
+          "score": 1.0,
+          "seed": 11
+        },
+        {
+          "case_id": "seed-12",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.12129882285623017,
+                "adam_regret": 2016.5700370922114
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.12129882285623017,
+                "adam_regret": 2016.5700370922114,
+                "theo_lower_bound": 1993.541115261321
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.988971851753428,
+                "amsgrad_regret": 54.86317102107853
+              },
+              "expected": {
+                "amsgrad_final_x": -0.988971851753428,
+                "amsgrad_regret": 54.86317102107853
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.1966993868106877,
+                "amsgrad_avg_regret": 0.05976380285520537
+              },
+              "expected": {
+                "adam_avg_regret": 2.1966993868106877,
+                "amsgrad_avg_regret": 0.05976380285520537
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.01795647399922018,
+          "score": 1.0,
+          "seed": 12
+        },
+        {
+          "case_id": "seed-13",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.15787899402717642,
+                "adam_regret": 5415.073029933487
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.15787899402717642,
+                "adam_regret": 5415.073029933487,
+                "theo_lower_bound": 5392.871465853657
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9948521051373701,
+                "amsgrad_regret": 80.60768560532915
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9948521051373701,
+                "amsgrad_regret": 80.60768560532915
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.879558121534731,
+                "amsgrad_avg_regret": 0.08752191705247465
+              },
+              "expected": {
+                "adam_avg_regret": 5.879558121534731,
+                "amsgrad_avg_regret": 0.08752191705247465
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015048330002173316,
+          "score": 1.0,
+          "seed": 13
+        },
+        {
+          "case_id": "seed-14",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3556213332662973,
+                "adam_regret": 5239.986024881802
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3556213332662973,
+                "adam_regret": 5239.986024881802,
+                "theo_lower_bound": 5222.971519921234
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9959531140768281,
+                "amsgrad_regret": 96.67094841389826
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9959531140768281,
+                "amsgrad_regret": 96.67094841389826
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.6709805464088765,
+                "amsgrad_avg_regret": 0.10462223854317994
+              },
+              "expected": {
+                "adam_avg_regret": 5.6709805464088765,
+                "amsgrad_avg_regret": 0.10462223854317994
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.012589705002028495,
+          "score": 1.0,
+          "seed": 14
+        },
+        {
+          "case_id": "seed-15",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.17367315546557716,
+                "adam_regret": 4710.444500918818
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.17367315546557716,
+                "adam_regret": 4710.444500918818,
+                "theo_lower_bound": 4688.079321972768
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9942587299918791,
+                "amsgrad_regret": 75.11432734021446
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9942587299918791,
+                "amsgrad_regret": 75.11432734021446
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.846136317817715,
+                "amsgrad_avg_regret": 0.07727811454754574
+              },
+              "expected": {
+                "adam_avg_regret": 4.846136317817715,
+                "amsgrad_avg_regret": 0.07727811454754574
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.03249511200192501,
+          "score": 1.0,
+          "seed": 15
+        },
+        {
+          "case_id": "seed-16",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.32770234180392577,
+                "adam_regret": 4620.70383701541
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.32770234180392577,
+                "adam_regret": 4620.70383701541,
+                "theo_lower_bound": 4601.0976686353715
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9950648595680364,
+                "amsgrad_regret": 81.01840440699289
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9950648595680364,
+                "amsgrad_regret": 81.01840440699289
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.08550295049992,
+                "amsgrad_avg_regret": 0.07163430982050653
+              },
+              "expected": {
+                "adam_avg_regret": 4.08550295049992,
+                "amsgrad_avg_regret": 0.07163430982050653
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.026977432000421686,
+          "score": 1.0,
+          "seed": 16
+        },
+        {
+          "case_id": "seed-17",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.43561076353235706,
+                "adam_regret": 5970.913721077381
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.43561076353235706,
+                "adam_regret": 5970.913721077381,
+                "theo_lower_bound": 5955.12580954533
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9966958545610493,
+                "amsgrad_regret": 114.24492946677674
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9966958545610493,
+                "amsgrad_regret": 114.24492946677674
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.752325357492659,
+                "amsgrad_avg_regret": 0.11006255247280997
+              },
+              "expected": {
+                "adam_avg_regret": 5.752325357492659,
+                "amsgrad_avg_regret": 0.11006255247280997
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0183271660025639,
+          "score": 1.0,
+          "seed": 17
+        },
+        {
+          "case_id": "seed-18",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.21303412828471358,
+                "adam_regret": 3578.786572801463
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.21303412828471358,
+                "adam_regret": 3578.786572801463,
+                "theo_lower_bound": 3555.563988369612
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9929949136269274,
+                "amsgrad_regret": 66.57916451513847
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9929949136269274,
+                "amsgrad_regret": 66.57916451513847
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.082503508011596,
+                "amsgrad_avg_regret": 0.05734639493121316
+              },
+              "expected": {
+                "adam_avg_regret": 3.082503508011596,
+                "amsgrad_avg_regret": 0.05734639493121316
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.02124804300183314,
+          "score": 1.0,
+          "seed": 18
+        },
+        {
+          "case_id": "seed-19",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.12965226207331848,
+                "adam_regret": 3257.604461148706
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.12965226207331848,
+                "adam_regret": 3257.604461148706,
+                "theo_lower_bound": 3233.5845932168227
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9919414227246884,
+                "amsgrad_regret": 63.38760308403812
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9919414227246884,
+                "amsgrad_regret": 63.38760308403812
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.2126276737166726,
+                "amsgrad_avg_regret": 0.06251242907696067
+              },
+              "expected": {
+                "adam_avg_regret": 3.2126276737166726,
+                "amsgrad_avg_regret": 0.06251242907696067
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.017842877001385204,
+          "score": 1.0,
+          "seed": 19
+        },
+        {
+          "case_id": "seed-20",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3155413160788233,
+                "adam_regret": 2766.3759959508043
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3155413160788233,
+                "adam_regret": 2766.3759959508043,
+                "theo_lower_bound": 2746.1332576637187
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.992753239307019,
+                "amsgrad_regret": 65.21872761881627
+              },
+              "expected": {
+                "amsgrad_final_x": -0.992753239307019,
+                "amsgrad_regret": 65.21872761881627
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.3644239281630806,
+                "amsgrad_avg_regret": 0.05574250223830451
+              },
+              "expected": {
+                "adam_avg_regret": 2.3644239281630806,
+                "amsgrad_avg_regret": 0.05574250223830451
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.021353547999751754,
+          "score": 1.0,
+          "seed": 20
+        },
+        {
+          "case_id": "seed-21",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2576611881716129,
+                "adam_regret": 5593.652874546372
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2576611881716129,
+                "adam_regret": 5593.652874546372,
+                "theo_lower_bound": 5572.860459753924
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9954113382876265,
+                "amsgrad_regret": 84.8821675717063
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9954113382876265,
+                "amsgrad_regret": 84.8821675717063
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.373345700813037,
+                "amsgrad_avg_regret": 0.08153906587099549
+              },
+              "expected": {
+                "adam_avg_regret": 5.373345700813037,
+                "amsgrad_avg_regret": 0.08153906587099549
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015846037000301294,
+          "score": 1.0,
+          "seed": 21
+        },
+        {
+          "case_id": "seed-22",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.42028184824996684,
+                "adam_regret": 3412.0019311774668
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.42028184824996684,
+                "adam_regret": 3412.0019311774668,
+                "theo_lower_bound": 3394.726568722061
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9946519425334985,
+                "amsgrad_regret": 79.96054108881685
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9946519425334985,
+                "amsgrad_regret": 79.96054108881685
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.879326524200394,
+                "amsgrad_avg_regret": 0.06747724986398047
+              },
+              "expected": {
+                "adam_avg_regret": 2.879326524200394,
+                "amsgrad_avg_regret": 0.06747724986398047
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.022234605999983614,
+          "score": 1.0,
+          "seed": 22
+        },
+        {
+          "case_id": "seed-23",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2434167116487077,
+                "adam_regret": 4744.53949547041
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2434167116487077,
+                "adam_regret": 4744.53949547041,
+                "theo_lower_bound": 4723.999317297414
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9947655295701425,
+                "amsgrad_regret": 78.7772355586585
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9947655295701425,
+                "amsgrad_regret": 78.7772355586585
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.851267377781605,
+                "amsgrad_avg_regret": 0.08054932061212526
+              },
+              "expected": {
+                "adam_avg_regret": 4.851267377781605,
+                "amsgrad_avg_regret": 0.08054932061212526
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014949826003430644,
+          "score": 1.0,
+          "seed": 23
+        },
+        {
+          "case_id": "seed-24",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.33792907374434245,
+                "adam_regret": 3030.4140119478916
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.33792907374434245,
+                "adam_regret": 3030.4140119478916,
+                "theo_lower_bound": 3011.0940037580694
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9934260766081785,
+                "amsgrad_regret": 68.94200396796555
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9934260766081785,
+                "amsgrad_regret": 68.94200396796555
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.6652717783182864,
+                "amsgrad_avg_regret": 0.06063500788739274
+              },
+              "expected": {
+                "adam_avg_regret": 2.6652717783182864,
+                "amsgrad_avg_regret": 0.06063500788739274
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.021899061001022346,
+          "score": 1.0,
+          "seed": 24
+        },
+        {
+          "case_id": "seed-25",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4998751859315985,
+                "adam_regret": 1593.8614741371682
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4998751859315985,
+                "adam_regret": 1593.8614741371682,
+                "theo_lower_bound": 1580.4332500108933
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9927812257067299,
+                "amsgrad_regret": 76.99683101851144
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9927812257067299,
+                "amsgrad_regret": 76.99683101851144
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.6448518824944975,
+                "amsgrad_avg_regret": 0.07946009393035236
+              },
+              "expected": {
+                "adam_avg_regret": 1.6448518824944975,
+                "amsgrad_avg_regret": 0.07946009393035236
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.018069524001475656,
+          "score": 1.0,
+          "seed": 25
+        },
+        {
+          "case_id": "seed-26",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4062401904208336,
+                "adam_regret": 3694.1562815983166
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4062401904208336,
+                "adam_regret": 3694.1562815983166,
+                "theo_lower_bound": 3677.7365952251275
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.994984044358987,
+                "amsgrad_regret": 84.32702625386128
+              },
+              "expected": {
+                "amsgrad_final_x": -0.994984044358987,
+                "amsgrad_regret": 84.32702625386128
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.632405389968846,
+                "amsgrad_avg_regret": 0.08291742994479968
+              },
+              "expected": {
+                "adam_avg_regret": 3.632405389968846,
+                "amsgrad_avg_regret": 0.08291742994479968
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.022363330997904995,
+          "score": 1.0,
+          "seed": 26
+        },
+        {
+          "case_id": "seed-27",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.37447429111102726,
+                "adam_regret": 5827.914291174825
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.37447429111102726,
+                "adam_regret": 5827.914291174825,
+                "theo_lower_bound": 5809.141506736272
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9961027455738901,
+                "amsgrad_regret": 94.80250457416378
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9961027455738901,
+                "amsgrad_regret": 94.80250457416378
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.868767160547055,
+                "amsgrad_avg_regret": 0.07920008736354535
+              },
+              "expected": {
+                "adam_avg_regret": 4.868767160547055,
+                "amsgrad_avg_regret": 0.07920008736354535
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.020956778000254417,
+          "score": 1.0,
+          "seed": 27
+        },
+        {
+          "case_id": "seed-28",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.1460428183692546,
+                "adam_regret": 6681.031962303834
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.1460428183692546,
+                "adam_regret": 6681.031962303834,
+                "theo_lower_bound": 6655.876165508675
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.995281596524635,
+                "amsgrad_regret": 83.43036314806841
+              },
+              "expected": {
+                "amsgrad_final_x": -0.995281596524635,
+                "amsgrad_regret": 83.43036314806841
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.799506911722078,
+                "amsgrad_avg_regret": 0.07242219023269827
+              },
+              "expected": {
+                "adam_avg_regret": 5.799506911722078,
+                "amsgrad_avg_regret": 0.07242219023269827
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015253735000442248,
+          "score": 1.0,
+          "seed": 28
+        },
+        {
+          "case_id": "seed-29",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.29747108057142,
+                "adam_regret": 955.7037776601658
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.29747108057142,
+                "adam_regret": 955.7037776601658,
+                "theo_lower_bound": 936.9730856385568
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9869637233874249,
+                "amsgrad_regret": 51.40394704942548
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9869637233874249,
+                "amsgrad_regret": 51.40394704942548
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 0.9862784083180245,
+                "amsgrad_avg_regret": 0.05304844896741536
+              },
+              "expected": {
+                "adam_avg_regret": 0.9862784083180245,
+                "amsgrad_avg_regret": 0.05304844896741536
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.012345326998911332,
+          "score": 1.0,
+          "seed": 29
+        },
+        {
+          "case_id": "seed-30",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.32835720053367545,
+                "adam_regret": 2141.6286950234403
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.32835720053367545,
+                "adam_regret": 2141.6286950234403,
+                "theo_lower_bound": 2123.0886854527007
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9917928264250018,
+                "amsgrad_regret": 61.82331927467044
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9917928264250018,
+                "amsgrad_regret": 61.82331927467044
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.0996359755131766,
+                "amsgrad_avg_regret": 0.06061109732810827
+              },
+              "expected": {
+                "adam_avg_regret": 2.0996359755131766,
+                "amsgrad_avg_regret": 0.06061109732810827
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.013101078999170568,
+          "score": 1.0,
+          "seed": 30
+        },
+        {
+          "case_id": "seed-31",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4729286950553466,
+                "adam_regret": 6532.758449560436
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4729286950553466,
+                "adam_regret": 6532.758449560436,
+                "theo_lower_bound": 6517.782056938893
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.997104968036482,
+                "amsgrad_regret": 129.436217387552
+              },
+              "expected": {
+                "amsgrad_final_x": -0.997104968036482,
+                "amsgrad_regret": 129.436217387552
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 6.099681092026551,
+                "amsgrad_avg_regret": 0.12085547841974977
+              },
+              "expected": {
+                "adam_avg_regret": 6.099681092026551,
+                "amsgrad_avg_regret": 0.12085547841974977
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014715508001245325,
+          "score": 1.0,
+          "seed": 31
+        },
+        {
+          "case_id": "seed-32",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.27110820181116635,
+                "adam_regret": 1690.5875622317856
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.27110820181116635,
+                "adam_regret": 1690.5875622317856,
+                "theo_lower_bound": 1670.4548637870723
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9897659257687206,
+                "amsgrad_regret": 55.52405666273489
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9897659257687206,
+                "amsgrad_regret": 55.52405666273489
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.6477461620192841,
+                "amsgrad_avg_regret": 0.05411701429116461
+              },
+              "expected": {
+                "adam_avg_regret": 1.6477461620192841,
+                "amsgrad_avg_regret": 0.05411701429116461
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.022464236000814708,
+          "score": 1.0,
+          "seed": 32
+        },
+        {
+          "case_id": "seed-33",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.27260352323017745,
+                "adam_regret": 3845.8324870311467
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.27260352323017745,
+                "adam_regret": 3845.8324870311467,
+                "theo_lower_bound": 3824.469581620627
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.993862474071492,
+                "amsgrad_regret": 70.896749564233
+              },
+              "expected": {
+                "amsgrad_final_x": -0.993862474071492,
+                "amsgrad_regret": 70.896749564233
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.347112695414401,
+                "amsgrad_avg_regret": 0.061703002231708444
+              },
+              "expected": {
+                "adam_avg_regret": 3.347112695414401,
+                "amsgrad_avg_regret": 0.061703002231708444
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.01927200600039214,
+          "score": 1.0,
+          "seed": 33
+        },
+        {
+          "case_id": "seed-34",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.15112923429178293,
+                "adam_regret": 666.6285509217215
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.15112923429178293,
+                "adam_regret": 666.6285509217215,
+                "theo_lower_bound": 644.5501070740577
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.981803430544494,
+                "amsgrad_regret": 46.14809042247157
+              },
+              "expected": {
+                "amsgrad_final_x": -0.981803430544494,
+                "amsgrad_regret": 46.14809042247157
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 0.7145000545784796,
+                "amsgrad_avg_regret": 0.04946204761250972
+              },
+              "expected": {
+                "adam_avg_regret": 0.7145000545784796,
+                "amsgrad_avg_regret": 0.04946204761250972
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014593735999369528,
+          "score": 1.0,
+          "seed": 34
+        },
+        {
+          "case_id": "seed-35",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3166017775586588,
+                "adam_regret": 3205.070498513912
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3166017775586588,
+                "adam_regret": 3205.070498513912,
+                "theo_lower_bound": 3184.7382716033744
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.993420816690748,
+                "amsgrad_regret": 68.46276970102076
+              },
+              "expected": {
+                "amsgrad_final_x": -0.993420816690748,
+                "amsgrad_regret": 68.46276970102076
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.7115655655786055,
+                "amsgrad_avg_regret": 0.0579211249585624
+              },
+              "expected": {
+                "adam_avg_regret": 2.7115655655786055,
+                "amsgrad_avg_regret": 0.0579211249585624
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.018523841001297114,
+          "score": 1.0,
+          "seed": 35
+        },
+        {
+          "case_id": "seed-36",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3407052957057325,
+                "adam_regret": 1824.7567009061147
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3407052957057325,
+                "adam_regret": 1824.7567009061147,
+                "theo_lower_bound": 1806.480100860057
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9911344519653827,
+                "amsgrad_regret": 59.908659859783825
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9911344519653827,
+                "amsgrad_regret": 59.908659859783825
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.768175097777243,
+                "amsgrad_avg_regret": 0.05805102699591456
+              },
+              "expected": {
+                "adam_avg_regret": 1.768175097777243,
+                "amsgrad_avg_regret": 0.05805102699591456
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.018116347997420235,
+          "score": 1.0,
+          "seed": 36
+        },
+        {
+          "case_id": "seed-37",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.23533251167901048,
+                "adam_regret": 4804.7303303021135
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.23533251167901048,
+                "adam_regret": 4804.7303303021135,
+                "theo_lower_bound": 4783.969989508427
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9947616984431316,
+                "amsgrad_regret": 78.79038331710217
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9947616984431316,
+                "amsgrad_regret": 78.79038331710217
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.912812198672918,
+                "amsgrad_avg_regret": 0.08056276412791633
+              },
+              "expected": {
+                "adam_avg_regret": 4.912812198672918,
+                "amsgrad_avg_regret": 0.08056276412791633
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015797152002051007,
+          "score": 1.0,
+          "seed": 37
+        },
+        {
+          "case_id": "seed-38",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.400105656373969,
+                "adam_regret": 3658.7025703324434
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.400105656373969,
+                "adam_regret": 3658.7025703324434,
+                "theo_lower_bound": 3642.113895600668
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9948961267073623,
+                "amsgrad_regret": 83.10223441293238
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9948961267073623,
+                "amsgrad_regret": 83.10223441293238
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.597544316944389,
+                "amsgrad_avg_regret": 0.08171311151714097
+              },
+              "expected": {
+                "adam_avg_regret": 3.597544316944389,
+                "amsgrad_avg_regret": 0.08171311151714097
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014289093000115827,
+          "score": 1.0,
+          "seed": 38
+        },
+        {
+          "case_id": "seed-39",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.28426583751740453,
+                "adam_regret": 4179.482492043912
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.28426583751740453,
+                "adam_regret": 4179.482492043912,
+                "theo_lower_bound": 4158.617341229456
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9943359801025298,
+                "amsgrad_regret": 74.22751600793072
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9943359801025298,
+                "amsgrad_regret": 74.22751600793072
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.6953868187833,
+                "amsgrad_avg_regret": 0.06562998762858596
+              },
+              "expected": {
+                "adam_avg_regret": 3.6953868187833,
+                "amsgrad_avg_regret": 0.06562998762858596
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.01476915400053258,
+          "score": 1.0,
+          "seed": 39
+        },
+        {
+          "case_id": "seed-40",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2226340172792478,
+                "adam_regret": 5229.208368592041
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.2226340172792478,
+                "adam_regret": 5229.208368592041,
+                "theo_lower_bound": 5207.531482679131
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9949414703040153,
+                "amsgrad_regret": 80.09065057198131
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9949414703040153,
+                "amsgrad_regret": 80.09065057198131
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.067062372666706,
+                "amsgrad_avg_regret": 0.07760721954649352
+              },
+              "expected": {
+                "adam_avg_regret": 5.067062372666706,
+                "amsgrad_avg_regret": 0.07760721954649352
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.02321187399866176,
+          "score": 1.0,
+          "seed": 40
+        },
+        {
+          "case_id": "seed-41",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.19282716374576025,
+                "adam_regret": 7137.200277947841
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.19282716374576025,
+                "adam_regret": 7137.200277947841,
+                "theo_lower_bound": 7113.821065580266
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.995823139914858,
+                "amsgrad_regret": 89.50340515537073
+              },
+              "expected": {
+                "amsgrad_final_x": -0.995823139914858,
+                "amsgrad_regret": 89.50340515537073
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 6.412578866080719,
+                "amsgrad_avg_regret": 0.08041635683321718
+              },
+              "expected": {
+                "adam_avg_regret": 6.412578866080719,
+                "amsgrad_avg_regret": 0.08041635683321718
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.019662073002109537,
+          "score": 1.0,
+          "seed": 41
+        },
+        {
+          "case_id": "seed-42",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3244486240991791,
+                "adam_regret": 5483.217543266192
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3244486240991791,
+                "adam_regret": 5483.217543266192,
+                "theo_lower_bound": 5464.404643784517
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9957727260212507,
+                "amsgrad_regret": 90.71614728091572
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9957727260212507,
+                "amsgrad_regret": 90.71614728091572
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.328685659150818,
+                "amsgrad_avg_regret": 0.08815952116707067
+              },
+              "expected": {
+                "adam_avg_regret": 5.328685659150818,
+                "amsgrad_avg_regret": 0.08815952116707067
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.024673339001310524,
+          "score": 1.0,
+          "seed": 42
+        },
+        {
+          "case_id": "seed-43",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4824898705444015,
+                "adam_regret": 4934.131802344172
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4824898705444015,
+                "adam_regret": 4934.131802344172,
+                "theo_lower_bound": 4919.416448844668
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9964391407756928,
+                "amsgrad_regret": 112.13840317824952
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9964391407756928,
+                "amsgrad_regret": 112.13840317824952
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.594163689333493,
+                "amsgrad_avg_regret": 0.1044119210225787
+              },
+              "expected": {
+                "adam_avg_regret": 4.594163689333493,
+                "amsgrad_avg_regret": 0.1044119210225787
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014670788998046191,
+          "score": 1.0,
+          "seed": 43
+        },
+        {
+          "case_id": "seed-44",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3967547700908908,
+                "adam_regret": 1560.8938022385487
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3967547700908908,
+                "adam_regret": 1560.8938022385487,
+                "theo_lower_bound": 1543.6677569055958
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9911525680791667,
+                "amsgrad_regret": 62.06670057838346
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9911525680791667,
+                "amsgrad_regret": 62.06670057838346
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.417705542450998,
+                "amsgrad_avg_regret": 0.05637302504848634
+              },
+              "expected": {
+                "adam_avg_regret": 1.417705542450998,
+                "amsgrad_avg_regret": 0.05637302504848634
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.015524761998676695,
+          "score": 1.0,
+          "seed": 44
+        },
+        {
+          "case_id": "seed-45",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.28860354193191906,
+                "adam_regret": 4367.753205402192
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.28860354193191906,
+                "adam_regret": 4367.753205402192,
+                "theo_lower_bound": 4347.67219424445
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9946401390289914,
+                "amsgrad_regret": 77.2252325250106
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9946401390289914,
+                "amsgrad_regret": 77.2252325250106
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 4.124412847405281,
+                "amsgrad_avg_regret": 0.07292278803117148
+              },
+              "expected": {
+                "adam_avg_regret": 4.124412847405281,
+                "amsgrad_avg_regret": 0.07292278803117148
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.018140954001864884,
+          "score": 1.0,
+          "seed": 45
+        },
+        {
+          "case_id": "seed-46",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4691092827153027,
+                "adam_regret": 6511.854335116889
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.4691092827153027,
+                "adam_regret": 6511.854335116889,
+                "theo_lower_bound": 6496.811328051094
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9970815233160089,
+                "amsgrad_regret": 128.3571360033061
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9970815233160089,
+                "amsgrad_regret": 128.3571360033061
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 6.114417216072196,
+                "amsgrad_avg_regret": 0.1205231323974705
+              },
+              "expected": {
+                "adam_avg_regret": 6.114417216072196,
+                "amsgrad_avg_regret": 0.1205231323974705
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014502981000987347,
+          "score": 1.0,
+          "seed": 46
+        },
+        {
+          "case_id": "seed-47",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.19853247315215694,
+                "adam_regret": 5288.202999592393
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.19853247315215694,
+                "adam_regret": 5288.202999592393,
+                "theo_lower_bound": 5265.885514923169
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9948348474540284,
+                "amsgrad_regret": 79.15095148589626
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9948348474540284,
+                "amsgrad_regret": 79.15095148589626
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 5.139167152179197,
+                "amsgrad_avg_regret": 0.07692026383469024
+              },
+              "expected": {
+                "adam_avg_regret": 5.139167152179197,
+                "amsgrad_avg_regret": 0.07692026383469024
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014278560000093421,
+          "score": 1.0,
+          "seed": 47
+        },
+        {
+          "case_id": "seed-48",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.26169060398826405,
+                "adam_regret": 3325.370857545591
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.26169060398826405,
+                "adam_regret": 3325.370857545591,
+                "theo_lower_bound": 3304.123954019778
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9931520683071269,
+                "amsgrad_regret": 67.04890245544152
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9931520683071269,
+                "amsgrad_regret": 67.04890245544152
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 3.0121112840086877,
+                "amsgrad_avg_regret": 0.060732701499494134
+              },
+              "expected": {
+                "adam_avg_regret": 3.0121112840086877,
+                "amsgrad_avg_regret": 0.060732701499494134
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.014134314998955233,
+          "score": 1.0,
+          "seed": 48
+        },
+        {
+          "case_id": "seed-49",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.26271309593210723,
+                "adam_regret": 2612.832460763485
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.26271309593210723,
+                "adam_regret": 2612.832460763485,
+                "theo_lower_bound": 2593.5381401350173
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9922075253835301,
+                "amsgrad_regret": 63.16441828811412
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9922075253835301,
+                "amsgrad_regret": 63.16441828811412
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 2.864947873644172,
+                "amsgrad_avg_regret": 0.0692592305790725
+              },
+              "expected": {
+                "adam_avg_regret": 2.864947873644172,
+                "amsgrad_avg_regret": 0.0692592305790725
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.011159383000631351,
+          "score": 1.0,
+          "seed": 49
+        },
+        {
+          "case_id": "theorem6-eps-inside-fails-to-save-adam",
+          "diagnostics": {
+            "convention": "reddi-theorem6-eps-inside",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3210481535807582,
+                "adam_regret": 1217.600166491181
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.3210481535807582,
+                "adam_regret": 1217.600166491181,
+                "theo_lower_bound": 1200.0
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9886834560949397,
+                "amsgrad_regret": 53.820288698469085
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9886834560949397,
+                "amsgrad_regret": 53.820288698469085
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 1.35288907387909,
+                "amsgrad_avg_regret": 0.05980032077607676
+              },
+              "expected": {
+                "adam_avg_regret": 1.35288907387909,
+                "amsgrad_avg_regret": 0.05980032077607676
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.012277583999093622,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "reversed-optimum-c-below-2",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": false
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": -0.6009252125773314,
+                "adam_regret": 11.1134101938693
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": -0.6009252125773314,
+                "adam_regret": 11.1134101938693,
+                "theo_lower_bound": null
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": 1.0,
+                "amsgrad_regret": 19.743384079700675
+              },
+              "expected": {
+                "amsgrad_final_x": 1.0,
+                "amsgrad_regret": 19.743384079700675
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": false,
+                "optimum_unique": true,
+                "x_star": 1.0
+              },
+              "expected": {
+                "counterexample_active": false,
+                "optimum_unique": true,
+                "x_star": 1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 0.037044700646231,
+                "amsgrad_avg_regret": 0.06581128026566892
+              },
+              "expected": {
+                "adam_avg_regret": 0.037044700646231,
+                "amsgrad_avg_regret": 0.06581128026566892
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0038159449977683835,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "degenerate-zero-net-slope",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": false
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": -0.05901699437494745,
+                "adam_regret": 7.918850640128534
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": -0.05901699437494745,
+                "adam_regret": 7.918850640128534,
+                "theo_lower_bound": null
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": 0.1695019579243163,
+                "amsgrad_regret": 9.458579697831343
+              },
+              "expected": {
+                "amsgrad_final_x": 0.1695019579243163,
+                "amsgrad_regret": 9.458579697831343
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": false,
+                "optimum_unique": false,
+                "x_star": null
+              },
+              "expected": {
+                "counterexample_active": false,
+                "optimum_unique": false,
+                "x_star": null
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 0.026396168800428447,
+                "amsgrad_avg_regret": 0.03152859899277114
+              },
+              "expected": {
+                "adam_avg_regret": 0.026396168800428447,
+                "amsgrad_avg_regret": 0.03152859899277114
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.0038410660017689224,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "ill-conditioned-large-c",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.30000000000000016,
+                "adam_regret": 58818.26605477117
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": 0.30000000000000016,
+                "adam_regret": 58818.26605477117,
+                "theo_lower_bound": 58800.0
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.9995332035979131,
+                "amsgrad_regret": 605.0994850049865
+              },
+              "expected": {
+                "amsgrad_final_x": -0.9995332035979131,
+                "amsgrad_regret": 605.0994850049865
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 65.35362894974574,
+                "amsgrad_avg_regret": 0.6723327611166516
+              },
+              "expected": {
+                "adam_avg_regret": 65.35362894974574,
+                "amsgrad_avg_regret": 0.6723327611166516
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.011661084998195292,
+          "score": 1.0,
+          "seed": null
+        },
+        {
+          "case_id": "section5-realistic-momentum",
+          "diagnostics": {
+            "convention": "reddi-original",
+            "counterexample_active": true
+          },
+          "invariants": {
+            "adam-drift": {
+              "actual": {
+                "adam_final_x": 1.0,
+                "adam_min_x": -1.0,
+                "adam_regret": 12618.868396775608
+              },
+              "expected": {
+                "adam_final_x": 1.0,
+                "adam_min_x": -1.0,
+                "adam_regret": 12618.868396775608,
+                "theo_lower_bound": null
+              },
+              "message": "Adam must drift to +1 and satisfy Theorem 1/6 linear regret bound on active cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "amsgrad-remedy": {
+              "actual": {
+                "amsgrad_final_x": -0.670004830975093,
+                "amsgrad_regret": 10520.958529502836
+              },
+              "expected": {
+                "amsgrad_final_x": -0.670004830975093,
+                "amsgrad_regret": 10520.958529502836
+              },
+              "message": "AMSGrad must converge toward x_star = -1 on active counterexample cases",
+              "passed": true,
+              "tolerance": 1e-08
+            },
+            "optimum-classification": {
+              "actual": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "expected": {
+                "counterexample_active": true,
+                "optimum_unique": true,
+                "x_star": -1.0
+              },
+              "message": "Hindsight optimum classification must agree with sign of net cycle slope",
+              "passed": true,
+              "tolerance": 1e-10
+            },
+            "regret-separation": {
+              "actual": {
+                "adam_avg_regret": 0.6246964552859212,
+                "amsgrad_avg_regret": 0.5208395311635067
+              },
+              "expected": {
+                "adam_avg_regret": 0.6246964552859212,
+                "amsgrad_avg_regret": 0.5208395311635067
+              },
+              "message": "AMSGrad must achieve strictly lower regret than Adam on active counterexamples",
+              "passed": true,
+              "tolerance": 1e-08
+            }
+          },
+          "passed": true,
+          "runtime_seconds": 0.27738007999869296,
+          "score": 1.0,
+          "seed": null
+        }
+      ],
+      "passed": true,
+      "problem_id": "P11",
+      "status": "implemented"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "P11",
+  "summary": {
+    "missing_verified_anchors": [],
+    "passed": true,
+    "registered_problems": 1,
+    "required_verified_problems": 0,
+    "total_cases": 55,
+    "verified_problems": 0
+  }
+}
