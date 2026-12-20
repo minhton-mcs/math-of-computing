@@ -24,6 +24,7 @@ Algorithm conventions:
 - Heavy-ball stores velocity and applies `v_t=beta*v_(t-1)-eta*g(x_t)`, `x_(t+1)=x_t+v_t`.
 - Nesterov uses the same velocity convention and evaluates the gradient at `x_t+beta*v_(t-1)`.
 - AdaGrad/RMSProp/Adam-family epsilon is added outside the square root.
+- RMSProp stores `square_avg` and applies `v_t=rho*v_(t-1)+(1-rho)*g_t^2`, `x_(t+1)=x_t-eta*g_t/(sqrt(v_t)+epsilon)` with `v_0=0` and no bias correction (defaults `eta=1e-3`, `rho=0.9`, `epsilon=1e-8`).
 - Adam and AdamW bias-correct first and second moments. AdamW applies decoupled shrinkage `(1-eta*weight_decay)*x` outside the gradient moments.
 - P11 names and implements the original Reddi AMSGrad algorithm/configuration exactly. Any later bias-corrected variant receives a distinct configuration name and cannot silently replace the anchor method.
 - SGD is a separate stateless adapter whose gradient is stochastic only through the frozen context.
