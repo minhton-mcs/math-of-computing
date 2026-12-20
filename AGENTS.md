@@ -1,13 +1,13 @@
-# Optimizer Arena agent guide
+# Math of Computing agent guide
 
-The lecturer PDF is authoritative. The approved five-person team and SGD addition are recorded in `docs/PROJECT_SPEC.md`; project decisions never override course requirements.
+Use the lecturer PDF for course requirements and `docs/PROJECT_SPEC.md` for the team-reported scope update, approved five-person team and SGD addition. The required set is the eight anchors. Cross-domain hooks are optional.
 
 ## Read before changing
 
 - **Requirements:** Read `docs/PROJECT_SPEC.md` before planning scope, ownership, grading, deliverables, optimizers, landscapes, or anchors.
 - **Interfaces:** Read `docs/INTERFACES.md` before changing shared Python types, optimizers, landscapes, environments, runners, or result formats.
 - **Problems:** Read `PROBLEMS.md` and `docs/PROBLEM_TEMPLATE.md` before proposing, implementing, reviewing, or renaming a problem.
-- **Verification:** Read `src/optimizer_arena/verification/README.md` before implementing a landscape gradient or registering a problem checker.
+- **Verification:** Read `src/math_of_computing/verification/README.md` before implementing a landscape gradient or registering a problem checker.
 - **Synthesis:** Read `docs/DISCOVERY_LOG.md` when contributing experimental evidence or compiling the shared project findings. Preserve provenance and record real results only.
 
 ## Work rules

@@ -14,7 +14,7 @@ The final 1–2 page report section should explain a coherent progression: what 
 - **Combined evidence:** the most relevant measurements or checker results across the contributing work.
 - **Interpretation:** what the evidence supports, what remains uncertain, and which theorem, derivation, or assumption explains it.
 - **Project impact:** how the finding changed a problem, checker, experiment, interface, or conclusion.
-- **Cross-domain connection:** where applicable, state the precise connection and its limits.
+- **Optional connection** — If a finding uses another field, explain the relationship and its limits.
 
 ### Finding — Edge-of-stability trajectories are reproducible only bit-for-bit
 
@@ -42,7 +42,4 @@ The final 1–2 page report section should explain a coherent progression: what 
 - Every empirical claim points to reproducible results and configurations.
 - Dead ends are meaningful reasoning lessons, not routine coding errors.
 - Observations and interpretations are clearly separated.
-- At least one finding develops a defensible cross-domain connection.
 - Contributors and source problems remain traceable without creating separate personal logs.
-
-Candidate connections include momentum as a damped oscillator and stationary SGD as an Ornstein–Uhlenbeck/Langevin approximation with a Lyapunov fluctuation relation. Include one only when the project's evidence and mathematics justify it.

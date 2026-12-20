@@ -7,11 +7,11 @@ import time
 import numpy as np
 import pytest
 
-from optimizer_arena.core import StepContext
-from optimizer_arena.landscapes.mlp import MlpLandscape
-from optimizer_arena.optimizers.rmsprop import RMSProp
-from optimizer_arena.problems import get_problem
-from optimizer_arena.problems import p17_edge_of_stability as p17
+from math_of_computing.core import StepContext
+from math_of_computing.landscapes.mlp import MlpLandscape
+from math_of_computing.optimizers.rmsprop import RMSProp
+from math_of_computing.problems import get_problem
+from math_of_computing.problems import p17_edge_of_stability as p17
 
 PROBLEM = get_problem("P17")
 

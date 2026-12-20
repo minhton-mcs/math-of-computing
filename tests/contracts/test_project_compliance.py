@@ -2,9 +2,9 @@
 
 import pytest
 
-from optimizer_arena.landscapes import iter_landscapes
-from optimizer_arena.optimizers import iter_optimizers
-from optimizer_arena.problems import iter_problems
+from math_of_computing.landscapes import iter_landscapes
+from math_of_computing.optimizers import iter_optimizers
+from math_of_computing.problems import iter_problems
 
 EXPECTED_OPTIMIZERS = {
     "gd",
@@ -38,14 +38,18 @@ def test_all_five_landscapes_are_registered() -> None:
 
 
 @pytest.mark.compliance
-def test_twenty_verified_problems_include_every_anchor() -> None:
-    problems = iter_problems()
-    verified = {p.metadata.problem_id for p in problems if p.metadata.status == "verified"}
-    anchors = {p.metadata.problem_id for p in problems if p.metadata.kind == "anchor"}
-    assert len(verified) >= 20
-    assert ANCHOR_IDS <= anchors
+def test_every_required_anchor_is_verified() -> None:
+    verified = {
+        p.metadata.problem_id for p in iter_problems()
+        if p.metadata.kind == "anchor" and p.metadata.status == "verified"
+    }
+    assert ANCHOR_IDS <= verified
 
 
 @pytest.mark.compliance
-def test_regular_instance_total_is_at_least_one_thousand() -> None:
-    assert sum(p.metadata.regular_instances for p in iter_problems()) >= 1_000
+def test_every_required_anchor_has_at_least_fifty_regular_instances() -> None:
+    covered = {
+        p.metadata.problem_id for p in iter_problems()
+        if p.metadata.kind == "anchor" and p.metadata.regular_instances >= 50
+    }
+    assert ANCHOR_IDS <= covered

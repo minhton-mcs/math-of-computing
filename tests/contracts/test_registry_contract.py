@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from optimizer_arena.experiments import register_experiment
-from optimizer_arena.landscapes import register_landscape
-from optimizer_arena.optimizers import register_optimizer
-from optimizer_arena.problems import register_problem
-from optimizer_arena.problems._problem_template import ProblemTemplate
+from math_of_computing.experiments import register_experiment
+from math_of_computing.landscapes import register_landscape
+from math_of_computing.optimizers import register_optimizer
+from math_of_computing.problems import register_problem
+from math_of_computing.problems._problem_template import ProblemTemplate
 
 
 class NamedOnly:

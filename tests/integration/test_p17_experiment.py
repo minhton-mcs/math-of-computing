@@ -6,19 +6,24 @@ import json
 import numpy as np
 import pytest
 
-from optimizer_arena.core import StepResult
-from optimizer_arena.experiments import get_experiment
-from optimizer_arena.experiments import p17_edge_of_stability as experiment_module
-from optimizer_arena.experiments.runner import _jsonable
-from optimizer_arena.optimizers.registry import get_optimizer
-from optimizer_arena.problems import get_problem
-from optimizer_arena.problems import p17_edge_of_stability as p17
+from math_of_computing.core import StepResult
+from math_of_computing.experiments import get_experiment
+from math_of_computing.experiments import p17_edge_of_stability as experiment_module
+from math_of_computing.experiments.runner import _jsonable
+from math_of_computing.optimizers.registry import get_optimizer
+from math_of_computing.problems import get_problem
+from math_of_computing.problems import p17_edge_of_stability as p17
 
 Experiment = experiment_module.P17EdgeOfStabilityExperiment
 
 
 class StandInGD:
-    """``theta - eta * grad`` for testing the GD arm before WP A registers ``gd``."""
+    """``theta - eta * grad`` following the shared optimizer contract.
+
+    Isolates the experiment from WP A's adapter, which (as of the merge of
+    2026-12-20) passes the whole ``StepContext`` to ``gradient_fn`` instead of
+    ``context.data`` and is therefore rejected by the MLP landscape.
+    """
 
     name = "gd"
 
@@ -26,18 +31,23 @@ class StandInGD:
         return {}
 
     def step(self, params, state, gradient_fn, context, action=None):
-        eta = (action or {})["learning_rate"]
+        eta = (action or {})[experiment_module.STEP_SIZE_ACTION["gd"]]
         return StepResult(params=params - eta * gradient_fn(params.copy(), context.data), state={})
+
+
+class RejectingGD(StandInGD):
+    def step(self, params, state, gradient_fn, context, action=None):
+        raise ValueError("unsupported GD action")
+
+
+def lookup_with_stand_in(name):
+    return StandInGD() if name == "gd" else get_optimizer(name)
 
 
 def lookup_without_gd(name):
     if name == "gd":
         raise KeyError("unknown optimizer: gd")
     return get_optimizer(name)
-
-
-def lookup_with_stand_in(name):
-    return StandInGD() if name == "gd" else get_optimizer(name)
 
 
 @pytest.fixture(scope="module")
@@ -108,9 +118,24 @@ def test_divergence_is_reported_with_a_json_safe_partial_record() -> None:
         checkpoint_every=25, optimizer_lookup=lookup_with_stand_in,
     ).run(0)
     record = result.metrics["gd"]["runs"][0]
-    assert record["status"] == "diverged" and record["diverged_at_step"] is not None
+    assert record["status"] == "diverged" and record["diverged_at_step"] > 1
     assert "tail_median_ratio" not in record
     json.dumps(_jsonable(asdict(result)), allow_nan=False)
+
+
+def test_a_rejected_first_step_is_incompatible_not_divergence() -> None:
+    # Regression: an interface mismatch once made every GD run look "diverged at step 1".
+    result = Experiment(
+        gd_learning_rates=(1.0,), rmsprop_learning_rates=(0.01,), steps=100, checkpoint_every=25,
+        optimizer_lookup=lambda name: RejectingGD() if name == "gd" else get_optimizer(name),
+    ).run(0)
+    assert result.metrics["gd"] == {
+        "status": "incompatible",
+        "reason": "gd rejected the first step: ValueError: unsupported GD action",
+    }
+    assert result.metrics["rmsprop"]["status"] == "completed"
+    json.dumps(_jsonable(asdict(result)), allow_nan=False)
+
 
 
 def test_runs_are_deterministic() -> None:

@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "optimizer-arena"
+name = "math-of-computing"
 version = "0.1.0"
 description = "NumPy/SciPy optimizer capstone with machine-checkable mathematics problems"
 readme = "README.md"
@@ -20,18 +20,18 @@ dev = [
 ]
 
 [project.scripts]
-arena-check = "optimizer_arena.verification.runner:main"
-arena-experiment = "optimizer_arena.experiments.runner:main"
+math-check = "math_of_computing.verification.runner:main"
+math-experiment = "math_of_computing.experiments.runner:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"optimizer_arena.optimizers" = ["README.md"]
-"optimizer_arena.landscapes" = ["README.md"]
-"optimizer_arena.problems" = ["README.md"]
-"optimizer_arena.experiments" = ["README.md"]
-"optimizer_arena.verification" = ["README.md"]
+"math_of_computing.optimizers" = ["README.md"]
+"math_of_computing.landscapes" = ["README.md"]
+"math_of_computing.problems" = ["README.md"]
+"math_of_computing.experiments" = ["README.md"]
+"math_of_computing.verification" = ["README.md"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"

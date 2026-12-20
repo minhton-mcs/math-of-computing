@@ -9,8 +9,8 @@ from typing import Any
 
 import numpy as np
 
-from optimizer_arena.core import CheckResult
-from optimizer_arena.problems import iter_problems
+from math_of_computing.core import CheckResult
+from math_of_computing.problems import iter_problems
 
 
 def _canonical(value: Any) -> Any:

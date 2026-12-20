@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from optimizer_arena.core import HvpLandscape, Landscape
-from optimizer_arena.landscapes import get_landscape
-from optimizer_arena.landscapes.rosenbrock import RosenbrockLandscape
-from optimizer_arena.verification import check_gradient
+from math_of_computing.core import HvpLandscape, Landscape
+from math_of_computing.landscapes import get_landscape
+from math_of_computing.landscapes.rosenbrock import RosenbrockLandscape
+from math_of_computing.verification import check_gradient
 
 
 def test_registered_with_hvp_capability() -> None:

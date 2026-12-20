@@ -5,8 +5,8 @@ import time
 import numpy as np
 import pytest
 
-from optimizer_arena.landscapes.mlp import MlpLandscape
-from optimizer_arena.problems import _sharpness as S
+from math_of_computing.landscapes.mlp import MlpLandscape
+from math_of_computing.problems import _sharpness as S
 
 
 def _matvec(matrix):

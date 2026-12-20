@@ -1,6 +1,6 @@
 # Shared interfaces
 
-The interfaces live in `optimizer_arena.core`. Adapters validate inputs at the seam and keep implementation details local.
+The interfaces live in `math_of_computing.core`. Adapters validate inputs at the seam and keep implementation details local.
 
 ## Common numerical contract
 
@@ -77,6 +77,6 @@ Registry reads (`get_*` and `iter_*`) automatically import domain modules recurs
 
 Member-owned targeted tests must prove the adapter contract and registration. Project integration tests separately prove that fresh-process checker and experiment CLIs discover runtime modules without manual imports.
 
-`arena-check` writes JSON with schema version, selected scope, summary, and per-case problem ID, seed/case label, pass/fail, score, invariants, measured runtime, and diagnostics. A full run exits nonzero when fewer than 20 verified problems exist or any case fails; a selected problem run is judged only on that problem.
+`math-check` writes JSON with schema version, scope, summary and per-case results. The default `all` scope runs the registered anchors P01–P04, P06, P11, P17 and P19. Summary counts apply only to that scope. It reports `required_verified_problems=8` and lists absent or unverified IDs in `missing_verified_anchors`. It exits nonzero if that list is nonempty or any case fails. Use `--problem PXX` to check one registered problem without applying the project-wide verification quota.
 
-`arena-experiment` accepts `--all` or `--problem PXX`. An experiment result records seed, configuration, iteration/gradient budget, losses, convergence metrics, runtime, and method-specific diagnostics. Long experiment runs remain separate from checker execution.
+`math-experiment` accepts `--all` or `--problem PXX`. An experiment result records seed, configuration, iteration/gradient budget, losses, convergence metrics, runtime, and method-specific diagnostics. Long experiment runs remain separate from checker execution.

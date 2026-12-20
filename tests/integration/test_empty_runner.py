@@ -7,16 +7,21 @@ import shutil
 import subprocess
 import sys
 
-from optimizer_arena.verification.runner import main
+from math_of_computing.verification import runner
 
 
-def test_empty_all_runner_writes_failing_results(tmp_path) -> None:
+def test_empty_all_runner_writes_failing_results(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(runner, "iter_problems", lambda: ())
     output = tmp_path / "checker-results.json"
-    exit_code = main(["--output", str(output)])
+    exit_code = runner.main(["--output", str(output)])
     results = json.loads(output.read_text(encoding="utf-8"))
     assert exit_code == 1
     assert results["summary"]["passed"] is False
     assert results["summary"]["registered_problems"] == 0
+    assert results["summary"]["required_verified_problems"] == 8
+    assert results["summary"]["missing_verified_anchors"] == [
+        "P01", "P02", "P03", "P04", "P06", "P11", "P17", "P19"
+    ]
 
 
 def test_checker_cli_discovers_a_problem_file_in_a_fresh_process(tmp_path) -> None:
@@ -25,15 +30,15 @@ def test_checker_cli_discovers_a_problem_file_in_a_fresh_process(tmp_path) -> No
     shutil.copytree(source_root, copied_source)
     module = (
         copied_source
-        / "optimizer_arena"
+        / "math_of_computing"
         / "problems"
         / "p99_fixture.py"
     )
     module.write_text(
-        '''from optimizer_arena.core import (
+        '''from math_of_computing.core import (
     AdversarialCase, CheckResult, InvariantResult, ProblemMetadata,
 )
-from optimizer_arena.problems import register_problem
+from math_of_computing.problems import register_problem
 
 class FixtureProblem:
     metadata = ProblemMetadata(
@@ -69,7 +74,7 @@ register_problem(FixtureProblem())
         [
             sys.executable,
             "-m",
-            "optimizer_arena.verification.runner",
+            "math_of_computing.verification.runner",
             "--problem",
             "P99",
             "--output",
@@ -96,13 +101,13 @@ def test_experiment_cli_discovers_an_experiment_file_in_a_fresh_process(
     shutil.copytree(source_root, copied_source)
     module = (
         copied_source
-        / "optimizer_arena"
+        / "math_of_computing"
         / "experiments"
         / "p99_fixture.py"
     )
     module.write_text(
-        '''from optimizer_arena.experiments import register_experiment
-from optimizer_arena.core import ExperimentResult
+        '''from math_of_computing.experiments import register_experiment
+from math_of_computing.core import ExperimentResult
 
 class FixtureExperiment:
     problem_id = "P99"
@@ -127,7 +132,7 @@ register_experiment(FixtureExperiment())
         [
             sys.executable,
             "-m",
-            "optimizer_arena.experiments.runner",
+            "math_of_computing.experiments.runner",
             "--problem",
             "P99",
             "--seed",

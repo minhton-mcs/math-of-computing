@@ -7,9 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
-from optimizer_arena.core import validated_vector
-from optimizer_arena.landscapes import iter_landscapes
-from optimizer_arena.verification import check_gradient
+from math_of_computing.core import validated_vector
+from math_of_computing.landscapes import iter_landscapes
+from math_of_computing.verification import check_gradient
 
 ROOT = Path(__file__).resolve().parents[2]
 PROHIBITED_IMPORTS = {

@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from optimizer_arena.core import GradientCheckCase, StepResult
-from optimizer_arena.environment import OptimizationEnvironment
+from math_of_computing.core import GradientCheckCase, StepResult
+from math_of_computing.environment import OptimizationEnvironment
 
 
 class _TestOptimizer:

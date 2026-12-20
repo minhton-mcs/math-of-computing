@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from optimizer_arena.core import Optimizer, StepContext
-from optimizer_arena.environment import OptimizationEnvironment
-from optimizer_arena.optimizers import get_optimizer
-from optimizer_arena.optimizers.sgd import SGD
+from math_of_computing.core import Optimizer, StepContext
+from math_of_computing.environment import OptimizationEnvironment
+from math_of_computing.optimizers import get_optimizer
+from math_of_computing.optimizers.sgd import SGD
 
 
 def _quadratic_grad(params, data):

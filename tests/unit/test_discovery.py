@@ -1,6 +1,6 @@
 """Public contract for runtime-module discovery."""
 
-from optimizer_arena.discovery import discover
+from math_of_computing.discovery import discover
 
 
 def test_discover_imports_every_module_once(tmp_path, monkeypatch) -> None:

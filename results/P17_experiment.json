@@ -30,8 +30,8 @@
     },
     "metrics": {
       "gd": {
-        "reason": "optimizer not registered: 'unknown optimizer: gd'",
-        "status": "skipped"
+        "reason": "gd rejected the first step: ValueError: the MLP landscape is full-batch; context must be None",
+        "status": "incompatible"
       },
       "rmsprop": {
         "runs": [
@@ -3850,7 +3850,7 @@
       }
     },
     "problem_id": "P17",
-    "runtime_seconds": 8.10574811900733,
+    "runtime_seconds": 8.069638563989429,
     "seed": 0
   }
 ]

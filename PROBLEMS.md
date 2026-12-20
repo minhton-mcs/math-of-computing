@@ -1,33 +1,18 @@
 # Problem registry
 
-Each work package completes, registers, and tests its own file in `src/optimizer_arena/problems/`, with its statement and solution in `docs/problems/PXX.md`. The repository provides shared discovery, environment, checker, and experiment mechanisms; no work package owns another package's registrations or targeted tests.
-
-Extension slots are independent unless a dependency is explicitly approved here.
+These eight anchors form the required set. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests. P17 is implemented and awaits review; the other seven are drafts. P11 has a tested prototype awaiting WP B’s Adam adapter.
 
 | ID | Owner | Type | Dependency | Optimizer(s) | Landscape | Question / expected result | Reference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | A | Anchor | Independent | GD | Quadratic | Derive `eta*=2/(L+mu)` and parameter contraction `(kappa-1)/(kappa+1)`; measured rate within ±1%. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
-| P02 | A | Anchor | Independent | Heavy-ball | Quadratic | Derive Polyak parameters and asymptotic rate `(sqrt(kappa)-1)/(sqrt(kappa)+1)`. | Lecturer PDF; [Polyak 1964](https://doi.org/10.1016/0041-5553(64)90137-5) |
-| P03 | A | Anchor | Independent | GD | Quadratic | Classify the spectral stability boundary and demonstrate divergence for `eta>2/L` with an excited unstable mode. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
-| P04 | A | Anchor | Independent | GD | Quadratic | Verify `f(x_next) <= f(x) - eta/2 ||grad f(x)||^2` for `eta<=1/L`. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
-| P05 | A | Extension | Independent | Nesterov |  |  |  |
-| P06 | B | Anchor | Independent | Adam |  | Prove and check first-moment bias correction under a stationary gradient mean. | Lecturer PDF; [Kingma & Ba](https://arxiv.org/abs/1412.6980) |
-| P07 | B | Extension | Independent | AdaGrad |  |  |  |
-| P08 | B | Extension | Independent | AdamW |  |  |  |
-| P09 | B | Extension | Independent | AdaGrad, Adam, AdamW |  |  |  |
-| P10 | C | Extension | Independent | AMSGrad |  |  |  |
-| P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | Reproduce Adam drift toward `+1` although the optimum is `-1`, and the paper's AMSGrad remedy. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
-| P12 | C | Extension | Independent | AMSGrad |  |  |  |
-| P13 | C | Extension | Independent | AMSGrad |  |  |  |
-| P14 | D | Extension | Independent | RMSProp |  |  |  |
-| P15 | D | Extension | Independent | RMSProp |  |  |  |
-| P16 | D | Extension | Independent | RMSProp |  |  |  |
-| P17 | D | Anchor (implemented) | WP A: GD | GD, RMSProp | Small MLP | Measure Hessian sharpness by HVP/power iteration and test its approach to about `2/eta`; part (b) tests RMSProp's preconditioned sharpness `lambda_max(P^-1 H)` against the same threshold. All 50 regular seeds `observed` in both parts. [Statement](docs/problems/P17.md) | Lecturer PDF; [Cohen et al. 2021](https://arxiv.org/abs/2103.00065); [Cohen et al. 2022](https://arxiv.org/abs/2207.14484) |
-| P18 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Closed-form `lambda_max(H(x*))`, linear stability threshold `eta<2/lambda_max`; nonlinear period-2 orbit just above it. [Proposal](docs/problems/P18.md) | Wu, Ma & E (NeurIPS 2018) |
-| P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | Solve `Sigma=A Sigma A^T + eta^2 C/B` independently with the discrete Lyapunov equation. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
-| P20 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Robbins–Monro `eta_t=c/(t+t0)`: MSE exponent `min(1, 2c mu)` and regime. [Proposal](docs/problems/P20.md) | [Nemirovski et al. 2009](https://doi.org/10.1137/070704277) |
-| P21 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Exact expected one-step change of Gaussian-noise SGD and critical noise level; where the L-smooth descent bound fails. [Proposal](docs/problems/P21.md) | [Bottou, Curtis & Nocedal 2018](https://arxiv.org/abs/1606.04838) |
+| P01 | A | Anchor | Independent | GD | Quadratic | [GD on a quadratic](docs/problems/P01.md). $\eta^\star=2/(L+\mu)$, parameter contraction $(\kappa-1)/(\kappa+1)$ measured within ±1%. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
+| P02 | A | Anchor | Independent | Heavy-ball | Quadratic | [Optimal heavy-ball](docs/problems/P02.md). $\alpha=4/(\sqrt{L}+\sqrt{\mu})^2$, $\beta=q^2$ and rate $q=(\sqrt{\kappa}-1)/(\sqrt{\kappa}+1)$. | Lecturer PDF; [Polyak 1964](https://doi.org/10.1016/0041-5553(64)90137-5) |
+| P03 | A | Anchor | Independent | GD | Quadratic | [Divergence threshold](docs/problems/P03.md). Confirm divergence for $\eta>2/L$ with a nonzero top eigencomponent. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
+| P04 | A | Anchor | Independent | GD | Quadratic | [Monotone decrease](docs/problems/P04.md). For an $L$-smooth function and $0<\eta\le 1/L$, GD satisfies $f(x_{k+1})\le f(x_k)-\frac{\eta}{2}\lVert\nabla f(x_k)\rVert^2$. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
+| P06 | B | Anchor | Independent | Adam | Stationary gradient sequence | [Adam bias correction](docs/problems/P06.md). Under stationarity and $m_0=0$, $\mathbb{E}[m_t]=(1-\beta_1^t)\mathbb{E}[g]$, so $m_t/(1-\beta_1^t)$ is unbiased. | Lecturer PDF; [Kingma & Ba](https://arxiv.org/abs/1412.6980) |
+| P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | [Adam non-convergence](docs/problems/P11.md). Adam drifts toward $+1$ while AMSGrad approaches the optimum $-1$ on the Reddi sequence. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
+| P17 | D | Anchor | WP A: GD | GD, RMSProp | Small MLP | [Edge of stability](docs/problems/P17.md). Use power iteration with Hessian-vector products to test whether sharpness rises to about $2/\eta$ under full-batch GD; part (b) tests RMSProp's preconditioned sharpness $\lambda_{\max}(P^{-1}H)$ against the same threshold. Implemented: all 50 regular seeds `observed` in both parts. | Lecturer PDF; [Cohen et al. 2021](https://arxiv.org/abs/2103.00065); [Cohen et al. 2022](https://arxiv.org/abs/2207.14484) |
+| P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | [SGD stationary covariance](docs/problems/P19.md). Solve $\Sigma=(I-\eta H)\Sigma(I-\eta H)+\eta^2 C/B$ with `scipy.linalg.solve_discrete_lyapunov`. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
 
-## Coverage gate
+## Verification and coverage
 
-The final registry must exercise all nine optimizers and all five required landscapes meaningfully. The eight anchors cover GD, heavy-ball, Adam, AMSGrad, SGD, Quadratic, Small MLP, and the Reddi online problem. Extension approval must close Nesterov, AdaGrad, RMSProp, AdamW, Logistic regression, and Rosenbrock coverage without duplicating an anchor.
+Run `uv run math-check --output results/checker_results.json`. Each listed ID needs verified anchor metadata, at least 50 regular instances, two named invariants and two adversarial cases. See the [completion gate](AGENTS.md#problem-completion-gate). The nine optimizers and five landscapes retain their own registration, test and benchmark requirements. They need no extra problem IDs.
