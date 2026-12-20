@@ -19,6 +19,8 @@ result = optimizer.step(params, state, gradient_fn, context, action=None)
 
 `initialize` produces zero-based state with the same parameter geometry. The first `step` has `context.step == 1`. `StepResult` contains new parameters, new state, and diagnostics. `action` is an optional mapping of validated per-step hyperparameter overrides used by the environment.
 
+The optimizer receives the `StepContext`. Its gradient callback takes the evaluation point and the frozen payload as in `gradient_fn(params, context.data)`. The default payload is `None`.
+
 Algorithm conventions:
 
 - Heavy-ball stores velocity and applies `v_t=beta*v_(t-1)-eta*g(x_t)`, `x_(t+1)=x_t+v_t`.

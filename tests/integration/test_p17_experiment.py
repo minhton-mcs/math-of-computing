@@ -6,10 +6,10 @@ import json
 import numpy as np
 import pytest
 
-from math_of_computing.core import StepResult
 from math_of_computing.experiments import get_experiment
 from math_of_computing.experiments import p17_edge_of_stability as experiment_module
 from math_of_computing.experiments.runner import _jsonable
+from math_of_computing.optimizers.gd import GradientDescent
 from math_of_computing.optimizers.registry import get_optimizer
 from math_of_computing.problems import get_problem
 from math_of_computing.problems import p17_edge_of_stability as p17
@@ -17,31 +17,9 @@ from math_of_computing.problems import p17_edge_of_stability as p17
 Experiment = experiment_module.P17EdgeOfStabilityExperiment
 
 
-class StandInGD:
-    """``theta - eta * grad`` following the shared optimizer contract.
-
-    Isolates the experiment from WP A's adapter, which (as of the merge of
-    2026-12-20) passes the whole ``StepContext`` to ``gradient_fn`` instead of
-    ``context.data`` and is therefore rejected by the MLP landscape.
-    """
-
-    name = "gd"
-
-    def initialize(self, params):
-        return {}
-
-    def step(self, params, state, gradient_fn, context, action=None):
-        eta = (action or {})[experiment_module.STEP_SIZE_ACTION["gd"]]
-        return StepResult(params=params - eta * gradient_fn(params.copy(), context.data), state={})
-
-
-class RejectingGD(StandInGD):
+class RejectingGD(GradientDescent):
     def step(self, params, state, gradient_fn, context, action=None):
         raise ValueError("unsupported GD action")
-
-
-def lookup_with_stand_in(name):
-    return StandInGD() if name == "gd" else get_optimizer(name)
 
 
 def lookup_without_gd(name):
@@ -55,7 +33,7 @@ def p17_matched():
     """The experiment on exactly the P17 regular configuration for seed 0."""
     run = Experiment(
         gd_learning_rates=(1.0,), rmsprop_learning_rates=(0.01,), steps=1000,
-        checkpoint_every=50, optimizer_lookup=lookup_with_stand_in,
+        checkpoint_every=50,
     ).run(0)
     reference = get_problem("P17").reference_solution(get_problem("P17").generate(0))
     return run, reference
@@ -82,13 +60,13 @@ def test_gd_arm_is_skipped_not_substituted_when_gd_is_unregistered() -> None:
 
 def test_matches_the_p17_reference_on_its_configuration(p17_matched) -> None:
     run, reference = p17_matched
+    assert run.metrics["gd"]["status"] == "completed", run.metrics["gd"]
     gd = run.metrics["gd"]["runs"][0]
     rms = run.metrics["rmsprop"]["runs"][0]
     np.testing.assert_array_equal(gd["checkpoints"], np.arange(0, 1001, 50))
     np.testing.assert_allclose(gd["losses"], reference["losses"], rtol=1e-12)
     np.testing.assert_allclose(gd["ratios"], reference["ratios"], rtol=1e-9)
     assert gd["p17_classification"] == reference["classification"]
-    # RMSProp runs through the registered optimizer and environment.
     np.testing.assert_array_equal(rms["losses"], reference["rmsprop"]["losses"])
     np.testing.assert_allclose(rms["ratios"], reference["rmsprop"]["ratios"], rtol=1e-9)
     assert rms["p17_classification"] == reference["rmsprop"]["classification"]
@@ -115,7 +93,7 @@ def test_records_budget_estimator_agreement_and_summary(p17_matched) -> None:
 def test_divergence_is_reported_with_a_json_safe_partial_record() -> None:
     result = Experiment(
         gd_learning_rates=(3.0,), rmsprop_learning_rates=(), steps=600,
-        checkpoint_every=25, optimizer_lookup=lookup_with_stand_in,
+        checkpoint_every=25,
     ).run(0)
     record = result.metrics["gd"]["runs"][0]
     assert record["status"] == "diverged" and record["diverged_at_step"] > 1

@@ -4,6 +4,8 @@ import numpy as np
 
 from math_of_computing.core import GradientCheckCase, StepResult
 from math_of_computing.environment import OptimizationEnvironment
+from math_of_computing.landscapes.rosenbrock import RosenbrockLandscape
+from math_of_computing.optimizers.registry import get_optimizer
 
 
 class _TestOptimizer:
@@ -60,3 +62,19 @@ def test_environment_is_seeded_and_applies_projection() -> None:
     np.testing.assert_array_equal(transition_a.state.params, transition_b.state.params)
     assert transition_a.state.step == 1
     assert np.all(np.abs(transition_a.state.params) <= 1.0)
+
+
+def test_gd_uses_frozen_rosenbrock_noise() -> None:
+    landscape = RosenbrockLandscape(dim=2)
+    noise = np.array([0.25, -0.5], dtype=np.float64)
+    environment = OptimizationEnvironment(
+        get_optimizer("gd"), landscape, context_factory=lambda _rng, _step: noise
+    )
+    initial_params = environment.reset(0).params
+    eta = 0.001
+    expected_params = initial_params - eta * landscape.grad(initial_params, noise)
+
+    transition = environment.step({"eta": eta})
+
+    np.testing.assert_array_equal(transition.state.params, expected_params)
+    assert transition.loss == landscape.loss(expected_params, noise)

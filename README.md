@@ -27,6 +27,8 @@ For pip, activate a virtual environment, run `python -m pip install -e ".[dev]"`
 
 The full suite includes compliance gates for the optimizer and landscape inventory and all eight anchors. During development, use `uv run pytest -m "not compliance"` to check runnable work. The checker reports incomplete anchors in `summary.missing_verified_anchors`. Use `--problem PXX` with either CLI to run one registered entry.
 
+Run `uv run pytest tests/unit/test_environment.py tests/integration/test_p17_experiment.py` to check the registered GD adapter with frozen Rosenbrock noise and the deterministic P17 MLP.
+
 To check P11 and log an Adam versus AMSGrad experiment, run
 
 ```bash
