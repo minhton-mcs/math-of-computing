@@ -1,6 +1,6 @@
 # Problem registry
 
-These eight anchors form the required set. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests. P17 is implemented and awaits review; the other seven are drafts. P11 has a tested prototype awaiting WP B’s Adam adapter.
+These eight anchors form the required set. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests. P17 and P19 are implemented and registered, awaiting peer review before `verified`. P11 has a tested prototype awaiting WP B’s Adam adapter.
 
 | ID | Owner | Type | Dependency | Optimizer(s) | Landscape | Question / expected result | Reference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
