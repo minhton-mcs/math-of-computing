@@ -56,9 +56,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
 }
 
 .mc-footer__chip.is-tag {
-  background: var(--mc-orange-50);
-  color: var(--mc-orange-700);
-  box-shadow: inset 0 0 0 1px var(--mc-orange-200);
+  background: var(--mc-gold-50);
+  color: var(--mc-gold-700);
+  box-shadow: inset 0 0 0 1px var(--mc-gold-200);
 }
 
 .mc-footer__title {
@@ -67,11 +67,11 @@ const pad = (n: number) => String(n).padStart(2, '0')
 }
 
 .mc-footer__sep {
-  color: var(--mc-orange-500);
+  color: var(--mc-gold-500);
 }
 
 .mc-footer__page strong {
-  color: var(--mc-orange-600);
+  color: var(--mc-gold-600);
   font-weight: 700;
 }
 </style>

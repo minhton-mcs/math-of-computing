@@ -1,26 +1,26 @@
 /*
  * Optimizer Arena deck theme.
- * Muted forest green carries structure; burnt orange is the accent.
- * Keep orange for emphasis only (rules, markers, highlights) so it stays calm.
+ * Forest green carries structure; warm gold is the accent.
+ * The cover is green. Keep gold for emphasis (rules, markers, highlights).
  */
 :root {
-  --mc-green-900: #0f544b;
-  --mc-green-800: #15665b;
-  --mc-green-700: #1f8a7a;
-  --mc-green-500: #4fb0a0;
-  --mc-green-200: #c4e6e0;
-  --mc-green-100: #e1f3f0;
-  --mc-green-50: #f0f9f7;
+  --mc-green-900: #1d4d3a;
+  --mc-green-800: #245f47;
+  --mc-green-700: #2f7a57;
+  --mc-green-500: #6aa874;
+  --mc-green-200: #cfe3cc;
+  --mc-green-100: #e5f0e1;
+  --mc-green-50: #f3f8ef;
 
-  --mc-orange-700: #b0622f;
-  --mc-orange-600: #c4733d;
-  --mc-orange-500: #d9915c;
-  --mc-orange-200: #f1dac6;
-  --mc-orange-50: #fbf4ee;
+  --mc-gold-700: #8a6800;
+  --mc-gold-600: #a57d0c;
+  --mc-gold-500: #e0b43c;
+  --mc-gold-200: #f1e2a6;
+  --mc-gold-50: #fcf7e3;
 
-  --mc-ink: #24312f;
-  --mc-muted: #5d6b69;
-  --mc-paper: #fcfcfa;
+  --mc-ink: #25302a;
+  --mc-muted: #5e6a60;
+  --mc-paper: #fdfcf6;
 
   --mc-sans: 'Inter', 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --mc-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Consolas, monospace;
@@ -47,8 +47,8 @@
 .slidev-layout.image-right,
 .slidev-layout.image-left {
   background:
-    radial-gradient(circle at calc(100% - 11rem) 2.6rem, rgb(217 145 92 / 0.45) 0 0.55rem, transparent 0.6rem),
-    radial-gradient(circle at 100% 0%, rgb(79 176 160 / 0.12) 0 8.5rem, transparent 8.55rem),
+    radial-gradient(circle at calc(100% - 11rem) 2.6rem, rgb(224 180 60 / 0.45) 0 0.55rem, transparent 0.6rem),
+    radial-gradient(circle at 100% 0%, rgb(106 168 116 / 0.12) 0 8.5rem, transparent 8.55rem),
     var(--mc-paper);
 }
 
@@ -74,7 +74,7 @@
   height: 4px;
   margin-top: 0.75rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--mc-orange-500), rgb(217 145 92 / 0));
+  background: linear-gradient(90deg, var(--mc-gold-500), rgb(224 180 60 / 0));
 }
 
 /* Lead paragraph directly under the title */
@@ -99,7 +99,7 @@
 }
 
 .slidev-layout h6 {
-  color: var(--mc-orange-600);
+  color: var(--mc-gold-600);
   opacity: 1 !important;
   font-weight: 650;
 }
@@ -114,14 +114,14 @@
 }
 
 .slidev-layout em {
-  color: var(--mc-orange-700);
+  color: var(--mc-gold-700);
   font-style: normal;
   font-weight: 550;
 }
 
 .slidev-layout a {
-  color: var(--mc-orange-600);
-  border-bottom: 1px solid var(--mc-orange-200);
+  color: var(--mc-gold-600);
+  border-bottom: 1px solid var(--mc-gold-200);
   text-decoration: none;
 }
 
@@ -149,7 +149,7 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--mc-orange-500);
+  background: var(--mc-gold-500);
 }
 
 .slidev-layout ul ul > li::before {
@@ -158,7 +158,7 @@
 }
 
 .slidev-layout ol > li::marker {
-  color: var(--mc-orange-600);
+  color: var(--mc-gold-600);
   font-weight: 700;
 }
 
@@ -199,8 +199,8 @@
 .slidev-layout blockquote {
   margin: 1rem 0;
   padding: 0.75rem 1.1rem;
-  border-left: 3px solid var(--mc-orange-500);
-  background: var(--mc-orange-50);
+  border-left: 3px solid var(--mc-gold-500);
+  background: var(--mc-gold-50);
   color: var(--mc-ink);
   border-radius: 4px 12px 12px 4px;
 }
@@ -241,12 +241,12 @@
   border: 1px solid var(--mc-green-100);
   border-radius: 14px;
   background: white;
-  box-shadow: 0 6px 18px -8px rgb(15 84 75 / 0.18);
+  box-shadow: 0 6px 18px -8px rgb(29 77 58 / 0.18);
 }
 
 .slidev-layout .card.accent {
-  background: var(--mc-orange-50);
-  border-color: var(--mc-orange-200);
+  background: var(--mc-gold-50);
+  border-color: var(--mc-gold-200);
 }
 
 .slidev-layout .tag,
@@ -267,14 +267,14 @@
 }
 
 .slidev-layout .pass {
-  background: #e1ede4;
-  color: #2c6142;
+  background: var(--mc-green-100);
+  color: var(--mc-green-800);
 }
 
 .slidev-layout .fail {
-  background: var(--mc-orange-50);
-  color: var(--mc-orange-700);
-  border: 1px solid var(--mc-orange-200);
+  background: var(--mc-gold-50);
+  color: var(--mc-gold-700);
+  border: 1px solid var(--mc-gold-200);
 }
 
 /* ---------- Cover ---------- */
@@ -286,9 +286,9 @@
   background-image:
     repeating-radial-gradient(ellipse 160% 100% at 92% 108%,
       rgb(255 255 255 / 0.07) 0 1px, transparent 1px 30px),
-    radial-gradient(ellipse 60% 80% at 95% 110%, rgb(200 240 232 / 0.20), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 95% 110%, rgb(224 180 60 / 0.16), transparent 70%),
     radial-gradient(circle at 8% 0%, rgb(255 255 255 / 0.10), transparent 40%),
-    linear-gradient(135deg, #17786b 0%, #1f8a7a 50%, #36a391 100%);
+    linear-gradient(135deg, var(--mc-green-800) 0%, var(--mc-green-700) 55%, #4a9466 100%);
 }
 
 .slidev-layout.cover h1 {
@@ -303,7 +303,7 @@
 .slidev-layout.cover h1::after {
   width: 6rem;
   height: 5px;
-  background: linear-gradient(90deg, #f0b385, rgb(240 179 133 / 0));
+  background: linear-gradient(90deg, var(--mc-gold-500), rgb(224 180 60 / 0));
   margin-top: 1.1rem;
 }
 
@@ -317,7 +317,7 @@
 .slidev-layout.cover .kicker {
   display: block;
   margin-bottom: 1rem;
-  color: #fbe3cf;
+  color: #f6dc8a;
   font-size: 0.85rem;
   font-weight: 650;
   letter-spacing: 0.18em;
@@ -333,8 +333,8 @@
 /* ---------- Section divider ---------- */
 .slidev-layout.section {
   background:
-    radial-gradient(circle at 0% 100%, rgb(79 176 160 / 0.16) 0 14rem, transparent 14.05rem),
-    radial-gradient(circle at 100% 0%, rgb(217 145 92 / 0.16) 0 8rem, transparent 8.05rem),
+    radial-gradient(circle at 0% 100%, rgb(106 168 116 / 0.16) 0 14rem, transparent 14.05rem),
+    radial-gradient(circle at 100% 0%, rgb(224 180 60 / 0.16) 0 8rem, transparent 8.05rem),
     var(--mc-green-50);
 }
 
@@ -379,13 +379,13 @@
 .opening-paths > div {
   display: grid;
   gap: 0.25rem;
-  border-top: 2px solid #f0b385;
+  border-top: 2px solid var(--mc-gold-500);
   padding: 0.5rem 0.8rem;
-  background: rgb(0 37 33 / 0.18);
+  background: rgb(0 0 0 / 0.14);
 }
 
 .slidev-layout.cover .opening-paths strong {
-  color: #fbe3cf;
+  color: #f6dc8a;
   font-size: 0.85rem;
 }
 
@@ -396,7 +396,7 @@
 .slidev-layout:not(.cover) .opening-paths > div {
   background: var(--mc-green-50);
   border: 1px solid var(--mc-green-200);
-  border-top: 3px solid var(--mc-orange-700, #c2703a);
+  border-top: 3px solid var(--mc-gold-500);
 }
 
 .slidev-layout:not(.cover) .opening-paths strong {
@@ -469,7 +469,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--mc-orange-700);
+  color: var(--mc-gold-700);
   text-align: center;
   font-size: 0.8rem;
   font-weight: 650;
