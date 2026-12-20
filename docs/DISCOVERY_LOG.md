@@ -20,6 +20,34 @@ The final 1–2 page report section should explain a coherent progression: what 
 
 ## Findings
 
+### P01 — One step certifies the optimal GD rate even at high condition number
+
+WP A predicted that the optimal fixed GD step balances the two endpoint eigenmodes. For the Arena quadratic with $H = \operatorname{diag}(1,20)$, this gives a parameter contraction of $19/21$. The rate measured from the square root of loss was $0.904761905$ on each of seeds 0–2. [P01 worked solution](problems/P01.md) · [Three-seed Arena report](../results/arena.json)
+
+At $\kappa = 10^6$, the contraction is so close to one that fitting a long trajectory adds work to a calculation that can be checked in one step. In `pdf-kappa-million`, $H = \operatorname{diag}(1,10^6)$ gives $\eta^\star = 2/1000001$ and $\rho^\star = 999999/1000001$. The endpoint multipliers have opposite signs and equal magnitude, so one matrix-vector product recovers the norm ratio to floating-point precision. The local harness passed this case and `pdf-mu-zero`, where a zero eigenvalue leaves a flat direction and rules out uniform parameter contraction. [Package A local checker results](../results/PACKAGE_A_CHECKS_LOCAL.json)
+
+### P02 — Heavy-ball overshoots even when its asymptotic rate is faster
+
+WP A expected Polyak's heavy-ball parameters to give a smaller asymptotic spectral radius than optimal fixed-step GD on $H = \operatorname{diag}(1,100)$. Both methods started from the same seed-0 iterate, and heavy-ball used zero initial velocity. The local harness recorded these losses over 80 updates. [P02 worked solution](problems/P02.md) · [Package A local experiment results](../results/PACKAGE_A_EXPERIMENTS_LOCAL.json)
+
+| Updates | GD loss | Heavy-ball loss |
+| ---: | ---: | ---: |
+| 0 | 0.880489 | 0.880489 |
+| 10 | 0.590201 | 5.803214 |
+| 80 | 0.0358868 | $2.12926\times 10^{-10}$ |
+
+Heavy-ball's loss rose above its starting value before falling well below the GD loss. The endpoint recurrences have repeated roots of magnitude $\rho=9/11$, so their solutions can include a factor of $k$ multiplying $\rho^k$. The spectral radius describes the asymptotic rate and permits transient growth. A damped inertial oscillator can similarly overshoot even as its long-run amplitude decays.
+
+### P03 — An unstable GD mode drives divergence only when it is excited
+
+WP A expected $\eta > 2/L$ to make the GD update unstable on a positive definite quadratic. In `unexcited-unstable`, $H = \operatorname{diag}(1,10)$ and $\eta = 0.22$ give multipliers $0.78$ and $-1.2$. Starting from $x_0=(1,0)$ leaves the expanding component at zero, so this trajectory contracts by $0.78$ per step even though the operator has spectral radius $1.2$. The local checker accepted the reference answer, which reports operator stability and unstable-mode excitation separately. [P03 worked solution](problems/P03.md) · [Package A local checker results](../results/PACKAGE_A_CHECKS_LOCAL.json)
+
+### P04 — Sufficient decrease can hold with a flat direction and fail on an excited steep mode
+
+WP A expected the smoothness-based decrease bound to hold for $0<\eta\le 1/L$ even when strong convexity fails. The local checker passed `psd-flat-direction` with $H = \operatorname{diag}(0,8)$ and $\eta=1/8$. The flat mode contributes zero to the gradient, leaving the loss decrease governed by the other mode. In `step-too-large`, $H = \operatorname{diag}(1,8)$, $\eta=2.1/8$ and $x_0=(0,1)$ give an excited top-mode multiplier of $-1.1$. Squaring that multiplier gives a one-step loss increase from $4$ to $4.84$. [P04 worked solution](problems/P04.md) · [Package A local checker results](../results/PACKAGE_A_CHECKS_LOCAL.json)
+
+The saved Package A checker and experiment files came from a local harness equivalent to the shared core. The checkout reproduced the P01–P04 checker results and the P02 seed-0 loss trace. [Original Package A notes](PACKAGE_A_FINDINGS.md)
+
 ### Finding — SGD's noise floor follows the exact discrete Lyapunov equation, not its small-step limit
 
 - **Question and hypothesis:** does constant-step SGD on a quadratic settle at the covariance the theory predicts? Prediction made beforehand: the exact discrete recursion `Σ = AΣAᵀ + η²C/B` matches the observed covariance within sampling error, and the continuous Ornstein–Uhlenbeck limit `HΣ + ΣH = ηC/B` under-predicts it at moderate `ηλ`.
@@ -86,6 +114,14 @@ The first generator let the bias fall below the checker tolerance on 10 of 50 re
 - **Contributing work:** WP B Adam and WP C AMSGrad. [Seed 0 experiment](../results/p11-experiment-seed-0.json), with the full configuration and 993 updates per method.
 - **Combined evidence:** Adam finished at (+1) with average regret 4.5052. AMSGrad finished at approximately (-0.9956) with average regret 0.0919. All four P11 invariants passed for the measured summary.
 - **Interpretation:** On this finite run, AMSGrad's running maximum keeps the denominator from shrinking between positive gradient spikes. The observed Adam behavior also occurs with bias correction under this configuration.
+
+### Finding — Optimizer Arena comparisons on Rosenbrock and the MLP
+
+The Arena paired the comparisons across seeds 0–2. For the noisy Rosenbrock experiment, per-step GD and SGD use the same update with the same gradient and step size, so their trajectories should coincide. [Three-seed Arena report](../results/arena.json)
+
+The GD and SGD parameters and clean loss traces agreed on Rosenbrock. After 200 updates, their clean losses ranged from $3.7151$ to $3.9285$, while the look-ahead Nesterov runs ranged from $2.1328$ to $2.4667$ at the same step size and with momentum $0.8$. These reductions describe a fixed budget and noise sequence.
+
+The P17 sweep retained a seed-dependent stability outcome. GD at step size $2.0$ diverged at step 306 on seed 1, and completed the 3,000-step budget on seeds 0 and 2. The benchmark retains the partial loss and sharpness record for seed 1 alongside the completed runs.
 
 ## Final compilation gate
 

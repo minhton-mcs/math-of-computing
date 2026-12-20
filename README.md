@@ -20,14 +20,20 @@ Use Python 3.11 or newer.
 uv sync --all-extras
 uv run pytest
 uv run math-check --output results/checker_results.json
-uv run math-experiment --all --seed 0
+uv run math-experiment --arena
 ```
 
 For pip, activate a virtual environment, run `python -m pip install -e ".[dev]"`, and omit `uv run` from the commands.
 
 The full suite includes compliance gates for the optimizer and landscape inventory and all eight anchors. During development, use `uv run pytest -m "not compliance"` to check runnable work. The checker reports incomplete anchors in `summary.missing_verified_anchors`. Use `--problem PXX` with either CLI to run one registered entry.
 
-Run `uv run pytest tests/unit/test_environment.py tests/integration/test_p17_experiment.py` to check the registered GD adapter with frozen Rosenbrock noise and the deterministic P17 MLP.
+## Optimizer Arena
+
+`uv run math-experiment --arena` runs the six registered problem experiments and a noisy Rosenbrock comparison for seeds 0, 1, and 2. It writes per-seed configurations, evaluation budgets, trajectories, outcomes, and summaries to `results/arena.json`. Use `--arena --seed 0` for a single seed and `--output` to choose another report path. [Arena metrics and report format](docs/INTERFACES.md#optimizer-arena) · [Results](results/arena.json)
+
+Run `uv run pytest tests/unit/test_environment.py tests/integration/test_optimizer_arena.py` to check the frozen-context and arena contracts.
+
+## P11 Adam and AMSGrad comparison
 
 To check P11 and log an Adam versus AMSGrad experiment, run
 
@@ -42,7 +48,7 @@ The checker covers 50 regular cases and five adversarial cases. The experiment J
 ## Project guide
 
 - Course requirements, revised scope, work packages, and deliverables. [Project specification](docs/PROJECT_SPEC.md) · [Lecturer brief](docs/Capstone_Project_Topics.pdf)
-- Anchor ownership, dependencies, status, and links to individual problem documents. [Problem registry](PROBLEMS.md) · [Problem template](docs/PROBLEM_TEMPLATE.md)
+- Required anchors and four optional extensions with registered checkers, with ownership, dependencies and worked solutions. [Problem registry](PROBLEMS.md) · [Problem template](docs/PROBLEM_TEMPLATE.md)
 - Implementation and verification. [Shared interfaces](docs/INTERFACES.md) · [Optimizers](src/math_of_computing/optimizers/README.md) · [Landscapes](src/math_of_computing/landscapes/README.md) · [Verification](src/math_of_computing/verification/README.md)
 - Shared evidence and final deliverables. [Discovery log](docs/DISCOVERY_LOG.md) · [Results](results/) · [Report](report/) · [Presentation](presentation/)
 

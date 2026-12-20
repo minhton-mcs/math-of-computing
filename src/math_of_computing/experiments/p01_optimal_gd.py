@@ -14,13 +14,18 @@ class P01Experiment:
         H=np.diag([mu,L]); q=QuadraticLandscape(H)
         opt=GradientDescent(2/(mu+L)); x=q.initialize(seed)
         state=opt.initialize(x); losses=[q.loss(x)]
-        for k in range(60):
+        steps = 60
+        for k in range(steps):
             result=opt.step(x,state,q.grad,StepContext(k+1))
             x,state=result.params,result.state
             losses.append(q.loss(x))
         rho=(L-mu)/(L+mu)
-        return ExperimentResult(self.problem_id,int(seed),{'mu':mu,'L':L,'eta':2/(mu+L),'steps':60},
-                                {'losses':losses,'rate_theory':rho,'final_loss':losses[-1]},perf_counter()-t0)
+        configuration = {
+            "mu": mu, "L": L, "eta": opt.eta, "steps": steps,
+            "gradient_evaluations_per_optimizer": steps,
+        }
+        metrics = {"losses": losses, "rate_theory": rho, "final_loss": losses[-1]}
+        return ExperimentResult(self.problem_id, int(seed), configuration, metrics, perf_counter() - t0)
 
 
 register_experiment(P01Experiment())

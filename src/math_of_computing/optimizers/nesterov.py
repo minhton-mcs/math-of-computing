@@ -26,7 +26,7 @@ class Nesterov:
         if v.shape != x.shape:
             raise ValueError("velocity shape mismatch")
         lookahead = validated_vector(x + beta*v)
-        g = validated_vector(gradient_fn(lookahead.copy(), context), name="gradient")
+        g = validated_vector(gradient_fn(lookahead.copy(), context.data), name="gradient")
         if g.shape != x.shape:
             raise ValueError("gradient shape mismatch")
         new_v = validated_vector(beta*v - eta*g, name="velocity")

@@ -37,13 +37,13 @@ Review R3 and R4 separately for every anchor. Each owner documents the named mat
 
 The eight anchors require eight checkers, eight worked solutions, at least 16 named invariants and 400 regular instances. Count at least two adversarial cases per anchor, for at least 416 cases overall. Run all additional cases supplied by each owner.
 
-Run `uv run math-check --output results/checker_results.json` for R8. Inspect `summary.missing_verified_anchors` and case totals. Every required ID must be a verified anchor and every case must pass. The experiment CLI accepts one seed per invocation. Keep separate files and record the configuration, iteration and gradient budgets, losses, rates, runtime and failure cases.
+Run `uv run math-check --output results/checker_results.json` for R8. Inspect `summary.missing_verified_anchors` and case totals. Every required ID must be a verified anchor and every case must pass.
 
 ```bash
-for seed in 0 1 2; do
-  uv run math-experiment --all --seed "$seed" --output "results/experiments-$seed.json"
-done
+uv run math-experiment --arena
 ```
+
+The arena benchmarks seeds 0–2 and saves configurations, budgets, trajectories, rates, runtime and outcomes in `results/arena.json`. Use `--arena --seed N` for one arena seed or `--all --seed N` for the registered problem experiments at that seed. [Arena report](INTERFACES.md#optimizer-arena)
 
 For R7, explain what the team expected, what happened and which assumptions account for the difference. Link findings to reproducible evidence in the [shared log](DISCOVERY_LOG.md).
 
@@ -72,7 +72,7 @@ reference answer, checker behavior, and worked-solution discussion.
 | --- | --- | --- | --- |
 | `kappa = 10^6` | A | P01 | Check the optimal GD step and contraction on `H = diag(1, 10^6)` without estimating the rate from an impractically long trajectory. |
 | `mu = 0` | A | P01 | Classify the loss of strong convexity: `kappa` and the unique minimax step are not defined as in the strongly convex theorem, and uniform linear parameter contraction disappears. |
-| Near-saddle higher-order landscape | D | P17 | Check the [near-saddle case in P17](problems/P17.md#a1--pdf-near-saddle-higher-order-case). |
+| Near-saddle higher-order landscape | D | P17 | Check `a3-near-saddle-quartic` in the [P17 adversarial variants](problems/P17.md#adversarial-variants-r4). |
 | Heavy-tailed gradient noise | E | P19 | Use Cauchy gradient noise to classify the stationary covariance as undefined rather than forcing the finite-covariance Lyapunov formula. |
 
 Each owner proposes, derives, implements, checks, documents, and defends their problems. The repository scaffold already supplies shared discovery, environment, checker, and experiment mechanisms; every package registers and tests its own work.

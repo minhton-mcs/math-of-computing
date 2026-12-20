@@ -23,7 +23,7 @@ class HeavyBall:
         if set(action or {}) - {"eta", "beta"} or not np.isfinite(eta) or eta <= 0 or not np.isfinite(beta) or not 0 <= beta < 1:
             raise ValueError("invalid heavy-ball parameters")
         v = validated_vector(state["velocity"], name="velocity")
-        g = validated_vector(gradient_fn(x.copy(), context), name="gradient")
+        g = validated_vector(gradient_fn(x.copy(), context.data), name="gradient")
         if x.shape != v.shape or x.shape != g.shape:
             raise ValueError("velocity/gradient shape mismatch")
         new_v = validated_vector(beta * v - eta * g, name="velocity")

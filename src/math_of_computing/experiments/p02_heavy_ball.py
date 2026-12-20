@@ -14,17 +14,28 @@ class P02Experiment:
         start=perf_counter(); mu,L=1.,100.
         q=QuadraticLandscape(np.diag([mu,L])); x0=q.initialize(seed)
         r=(np.sqrt(L)-np.sqrt(mu))/(np.sqrt(L)+np.sqrt(mu))
-        variants=[('gd',GradientDescent(2/(L+mu))),('heavy_ball',HeavyBall(4/(np.sqrt(L)+np.sqrt(mu))**2,r*r))]
+        gd = GradientDescent(2 / (L + mu))
+        heavy_ball = HeavyBall(4 / (np.sqrt(L) + np.sqrt(mu))**2, r*r)
+        variants = {"gd": gd, "heavy_ball": heavy_ball}
+        steps = 80
         curves={}
-        for name,opt in variants:
+        for name,opt in variants.items():
             x=x0.copy(); state=opt.initialize(x); losses=[q.loss(x)]
-            for k in range(80):
+            for k in range(steps):
                 result=opt.step(x,state,q.grad,StepContext(k+1))
                 x,state=result.params,result.state
                 losses.append(q.loss(x))
             curves[name]=losses
-        return ExperimentResult('P02',int(seed),{'mu':mu,'L':L,'iterations':80},
-                                {'losses':curves,'gd_rate':(L-mu)/(L+mu),'hb_rate':r},perf_counter()-start)
+        configuration = {
+            "mu": mu, "L": L, "iterations": steps,
+            "gradient_evaluations_per_optimizer": steps,
+            "hyperparameters": {
+                "gd": {"eta": gd.eta},
+                "heavy_ball": {"eta": heavy_ball.eta, "beta": heavy_ball.beta},
+            },
+        }
+        metrics = {"losses": curves, "gd_rate": (L-mu)/(L+mu), "hb_rate": r}
+        return ExperimentResult(self.problem_id, int(seed), configuration, metrics, perf_counter() - start)
 
 
 register_experiment(P02Experiment())

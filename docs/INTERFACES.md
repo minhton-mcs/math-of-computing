@@ -89,7 +89,24 @@ Member-owned targeted tests must prove the adapter contract and registration. Pr
 
 `math-check` writes JSON with schema version, scope, summary and per-case results. The default `all` scope runs the registered anchors P01–P04, P06, P11, P17 and P19. Summary counts apply only to that scope. It reports `required_verified_problems=8` and lists absent or unverified IDs in `missing_verified_anchors`. It exits nonzero if that list is nonempty or any case fails. Use `--problem PXX` to check one registered problem without applying the project-wide verification quota.
 
-`math-experiment` accepts `--all` or `--problem PXX`. An experiment result records seed, configuration, iteration/gradient budget, losses, convergence metrics, runtime, and method-specific diagnostics. Long experiment runs remain separate from checker execution.
+The registry also includes extensions P05, P10, P12 and P13. Select each by ID with `--problem`. Their statements and solutions are linked in the [problem registry](../PROBLEMS.md#registered-extensions).
+
+`math-experiment --all` or `--problem PXX` writes a list of registered experiment results for one seed, defaulting to 0. Each result records its configuration, budget, runtime, and method-specific metrics. Long experiment runs remain separate from checker execution.
+
+### Optimizer Arena
+
+`math-experiment --arena` writes `results/arena.json` for seeds 0, 1 and 2. `--seed N` selects one seed, and `--output PATH` overrides the report path. The JSON object records `schema_version`, `scope`, `seeds`, total `runtime_seconds`, `runs`, and `summary`. Each run has a scenario, seed, and status. Completed runs include the native result and the measurements extracted for cross-seed comparison. The summary counts outcomes by scenario, optimizer, and learning rate where swept, and reports each metric's count, minimum, median, and maximum over the available values.
+
+| Scenario | Reported measurements |
+| --- | --- |
+| P01 and P02, quadratics | Geometric factor of $\sqrt{f(x)-f^*}$ per update and the theoretical factor. P01 uses its full trajectory, and P02 uses the last 20 updates. Heavy-ball's theoretical factor is asymptotic. |
+| P06, logistic regression | Finite-run loss-gap factor to the common unregularized optimum. |
+| P11, Reddi online | Average regret over the run. Native results include cumulative regret and the independent checker outcome. |
+| P17, MLP | Median tail stability ratio for each learning rate, with GD sharpness and RMSProp preconditioned sharpness. Diverged arms retain their partial records and outcome counts. |
+| P19, stochastic quadratic | Relative errors of the discrete Lyapunov prediction and the continuous approximation against empirical covariance. Native results include the Cauchy running second moments. |
+| Rosenbrock | Geometric factor of the clean objective loss per update over 200 steps. GD, Nesterov and SGD share the initial point and Gaussian noise samples for each seed. The step size is `0.0005`, Nesterov momentum is `0.8`, and the noise standard deviation is `0.1`. |
+
+An execution or serialization failure produces a failed run record with an error. The arena finishes the remaining runs and writes the report before exiting nonzero. A completed experiment can record divergence as an outcome. An unavailable measurement is recorded as JSON `null` and contributes no value to that metric's summary.
 
 ### P06 companion benchmark
 

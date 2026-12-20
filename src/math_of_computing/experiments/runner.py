@@ -1,4 +1,4 @@
-"""Run all registered experiments or the experiment attached to one problem."""
+"""Run the multi-seed Optimizer Arena or registered problem experiments."""
 
 from __future__ import annotations
 
@@ -6,27 +6,11 @@ import argparse
 import json
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Sequence
 
-import numpy as np
-
+from math_of_computing.experiments._results import _jsonable
+from math_of_computing.experiments.arena import DEFAULT_SEEDS, run_arena
 from math_of_computing.experiments.registry import get_experiment, iter_experiments
-
-
-def _jsonable(value: Any) -> Any:
-    if isinstance(value, np.ndarray):
-        return value.tolist()
-    if isinstance(value, np.generic):
-        return value.item()
-    if isinstance(value, dict):
-        return {str(key): _jsonable(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [_jsonable(item) for item in value]
-    if isinstance(value, float) and not np.isfinite(value):
-        raise ValueError("experiment results must not contain non-finite floats")
-    if value is None or isinstance(value, (bool, int, float, str)):
-        return value
-    return repr(value)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -34,26 +18,36 @@ def build_parser() -> argparse.ArgumentParser:
     scope = parser.add_mutually_exclusive_group(required=True)
     scope.add_argument("--all", action="store_true", help="run every experiment")
     scope.add_argument("--problem", help="run the experiment for one problem ID")
-    parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument(
-        "--output", type=Path, default=Path("results/experiment_results.json")
-    )
+    scope.add_argument("--arena", action="store_true", help="run the Optimizer Arena")
+    parser.add_argument("--seed", type=int, help="run one seed (arena defaults to 0, 1, 2)")
+    parser.add_argument("--output", type=Path, help="override the default JSON output path")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    try:
-        experiments = iter_experiments() if args.all else (get_experiment(args.problem),)
-    except KeyError as error:
-        build_parser().error(str(error))
-    results = [_jsonable(asdict(experiment.run(args.seed))) for experiment in experiments]
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.arena:
+        if args.seed is not None and args.seed < 0:
+            parser.error("--seed must be non-negative in arena mode")
+        results = run_arena(DEFAULT_SEEDS if args.seed is None else (args.seed,))
+        output = args.output or Path("results/arena.json")
+        exit_code = int(results["summary"]["failed"] > 0)
+    else:
+        try:
+            experiments = iter_experiments() if args.all else (get_experiment(args.problem),)
+        except KeyError as error:
+            parser.error(str(error))
+        seed = 0 if args.seed is None else args.seed
+        results = [_jsonable(asdict(experiment.run(seed))) for experiment in experiments]
+        output = args.output or Path("results/experiment_results.json")
+        exit_code = 0 if results else 1
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
         json.dumps(results, indent=2, sort_keys=True, allow_nan=False) + "\n",
         encoding="utf-8",
     )
-    return 0 if results else 1
+    return exit_code
 
 
 if __name__ == "__main__":

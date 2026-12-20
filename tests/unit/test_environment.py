@@ -1,6 +1,7 @@
 """Exercise environment state, frozen contexts, projection, and reproducibility."""
 
 import numpy as np
+import pytest
 
 from math_of_computing.core import GradientCheckCase, StepResult
 from math_of_computing.environment import OptimizationEnvironment
@@ -78,3 +79,28 @@ def test_gd_uses_frozen_rosenbrock_noise() -> None:
 
     np.testing.assert_array_equal(transition.state.params, expected_params)
     assert transition.loss == landscape.loss(expected_params, noise)
+
+
+@pytest.mark.parametrize("method", ["heavy-ball", "nesterov"])
+def test_momentum_uses_frozen_rosenbrock_noise(method: str) -> None:
+    landscape = RosenbrockLandscape(dim=2)
+    noise_by_step = (np.array([0.25, -0.5]), np.array([-0.5, 0.25]))
+    calls = []
+
+    def sample_noise(_rng, step):
+        calls.append(step)
+        return noise_by_step[step - 1]
+
+    env = OptimizationEnvironment(get_optimizer(method), landscape, sample_noise)
+    expected = env.reset(0).params
+    momentum = np.zeros_like(expected)
+    eta, beta = 0.0005, 0.8
+    for step, noise in enumerate(noise_by_step, 1):
+        evaluation_point = expected + beta * momentum if method == "nesterov" else expected
+        momentum = beta * momentum - eta * landscape.grad(evaluation_point, noise)
+        expected = expected + momentum
+        transition = env.step({"eta": eta, "beta": beta})
+        assert transition.state.step == step
+        np.testing.assert_array_equal(transition.state.params, expected)
+        assert transition.loss == landscape.loss(expected, noise)
+    assert calls == [1, 2]

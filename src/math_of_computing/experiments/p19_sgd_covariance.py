@@ -63,7 +63,8 @@ class P19Experiment:
         return ExperimentResult(
             self.problem_id, int(seed),
             {"H": H.tolist(), "noise_cov": NOISE_COV.tolist(), "eta": ETA, "batch_size": BATCH,
-             "steps": self.steps, "burn_in": BURN_IN, "cauchy": {"H": 1.0, "eta": 0.5, "scale": 1.0}},
+             "steps": self.steps, "gradient_evaluations_per_noise_model": self.steps,
+             "burn_in": BURN_IN, "cauchy": {"H": 1.0, "eta": 0.5, "scale": 1.0}},
             {"empirical_cov": empirical.tolist(), "lyapunov_cov": discrete.tolist(),
              "continuous_approx_cov": continuous.tolist(),
              "rel_error_lyapunov": rel(discrete), "rel_error_continuous": rel(continuous),
