@@ -1,8 +1,4 @@
-/*
- * Optimizer Arena deck theme.
- * Forest green carries structure; warm gold is the accent.
- * The cover is green. Keep gold for emphasis (rules, markers, highlights).
- */
+/* Forest green carries structure, with warm gold for emphasis. */
 :root {
   --mc-green-900: #1d4d3a;
   --mc-green-800: #245f47;
@@ -13,7 +9,6 @@
   --mc-green-50: #f3f8ef;
 
   --mc-gold-700: #8a6800;
-  --mc-gold-600: #a57d0c;
   --mc-gold-500: #e0b43c;
   --mc-gold-200: #f1e2a6;
   --mc-gold-50: #fcf7e3;
@@ -24,7 +19,7 @@
   --mc-muted: #5e6a60;
   --mc-paper: #fdfcf6;
 
-  --mc-sans: 'Inter', 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --mc-sans: Arial, 'Liberation Sans', sans-serif;
   --mc-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Consolas, monospace;
   --mc-type-title: 44px;
   --mc-type-body: 22px;
@@ -41,8 +36,9 @@
   color: var(--mc-ink);
   background: var(--mc-paper);
   padding: 2.6rem 3.5rem 3.6rem;
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: var(--mc-type-body);
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 /* Soft corner shapes instead of a hard rule */
@@ -58,17 +54,13 @@
 }
 
 .slidev-layout h1,
-.slidev-layout h2,
-.slidev-layout h3 {
-  font-family: var(--mc-sans);
-  color: var(--mc-green-800);
+.slidev-layout.cover h1,
+.slidev-layout.section h1 {
+  color: var(--mc-green-900);
+  font-size: var(--mc-type-title);
+  font-weight: 700;
   letter-spacing: -0.01em;
-}
-
-.slidev-layout h1 {
-  font-size: 2.1rem;
-  font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.15;
   margin-bottom: 1.1rem;
 }
 
@@ -87,26 +79,21 @@
   margin-top: 0;
   margin-bottom: 1.25rem;
   opacity: 1;
-  color: var(--mc-muted);
-  font-size: 1.15rem;
   max-width: 46rem;
 }
 
-.slidev-layout h2 {
-  font-size: 1.45rem;
-  font-weight: 650;
-}
-
+.slidev-layout h2,
 .slidev-layout h3 {
-  font-size: 1.15rem;
-  font-weight: 650;
-  color: var(--mc-green-700);
+  color: var(--mc-green-900);
+  font-size: var(--mc-type-body);
+  font-weight: 700;
 }
 
 .slidev-layout h6 {
-  color: var(--mc-gold-600);
+  font-size: var(--mc-type-note);
+  color: var(--mc-muted);
   opacity: 1 !important;
-  font-weight: 650;
+  font-weight: 400;
 }
 
 .slidev-layout p {
@@ -114,20 +101,18 @@
 }
 
 .slidev-layout strong {
-  color: var(--mc-green-800);
-  font-weight: 650;
+  color: inherit;
+  font-weight: 700;
 }
 
 .slidev-layout em {
-  color: var(--mc-gold-700);
-  font-style: normal;
-  font-weight: 550;
+  color: inherit;
+  font-style: italic;
 }
 
 .slidev-layout a {
-  color: var(--mc-gold-600);
-  border-bottom: 1px solid var(--mc-gold-200);
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* ---------- Lists ---------- */
@@ -163,7 +148,7 @@
 }
 
 .slidev-layout ol > li::marker {
-  color: var(--mc-gold-600);
+  color: var(--mc-ink);
   font-weight: 700;
 }
 
@@ -172,7 +157,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.85em;
+  font-size: var(--mc-type-body);
   border: 1px solid var(--mc-green-100);
   border-radius: 10px;
   overflow: hidden;
@@ -180,8 +165,7 @@
 
 .slidev-layout thead th {
   background: var(--mc-green-100);
-  color: var(--mc-green-800);
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--mc-green-200);
@@ -206,8 +190,9 @@
   padding: 0.75rem 1.1rem;
   border-left: 3px solid var(--mc-gold-500);
   background: var(--mc-gold-50);
-  color: var(--mc-ink);
   border-radius: 4px 12px 12px 4px;
+  color: inherit;
+  font-size: var(--mc-type-body);
 }
 
 .slidev-layout blockquote p {
@@ -216,23 +201,24 @@
 
 .slidev-layout :not(pre) > code {
   font-family: var(--mc-mono);
-  font-size: 0.88em;
+  font-size: inherit;
   padding: 0.1em 0.35em;
   border-radius: 4px;
   background: var(--mc-green-50);
-  color: var(--mc-green-900);
+  color: inherit;
   border: 1px solid var(--mc-green-100);
 }
 
 .slidev-layout pre,
 .slidev-code {
+  font-size: var(--mc-type-body);
   border-radius: 12px !important;
   border: 1px solid var(--mc-green-100);
 }
 
 .slidev-layout .katex {
-  color: var(--mc-ink);
-  font-size: 1.08em;
+  color: inherit;
+  font-size: inherit;
 }
 
 .slidev-layout .katex-display {
@@ -260,26 +246,49 @@
   display: inline-block;
   padding: 0.05rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.75em;
-  font-weight: 650;
-  letter-spacing: 0.03em;
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+  font-weight: 400;
   vertical-align: middle;
 }
 
 .slidev-layout .tag {
   background: var(--mc-green-100);
-  color: var(--mc-green-800);
 }
 
 .slidev-layout .pass {
   background: var(--mc-green-100);
-  color: var(--mc-green-800);
 }
 
 .slidev-layout .fail {
   background: var(--mc-gold-50);
-  color: var(--mc-gold-700);
   border: 1px solid var(--mc-gold-200);
+}
+
+/* ---------- Section divider ---------- */
+.slidev-layout.section {
+  background:
+    radial-gradient(circle at 0% 100%, rgb(106 168 116 / 0.16) 0 14rem, transparent 14.05rem),
+    radial-gradient(circle at 100% 0%, rgb(224 180 60 / 0.16) 0 8rem, transparent 8.05rem),
+    var(--mc-green-50);
+}
+
+.slidev-layout.section h1::after {
+  margin-left: auto;
+  margin-right: auto;
+  width: 4.5rem;
+}
+
+.slidev-layout.section h1 + p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Fact / statement ---------- */
+.slidev-layout.fact h1::after,
+.slidev-layout.statement h1::after {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ---------- Cover and classifier comparison ---------- */
@@ -426,194 +435,7 @@
   border-top: 2px dashed #6f594b;
 }
 
-/* ---------- Closing slide ---------- */
-.slidev-layout.thank-you {
-  display: grid;
-  align-items: center;
-  padding: 3.5rem;
-  text-align: left;
-  background: var(--mc-paper);
-}
-
-.closing-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
-  align-items: center;
-  gap: 2rem;
-}
-
-.slidev-layout.thank-you h1::after {
-  margin-top: 1.5rem;
-}
-
-.slidev-layout.thank-you h1 + p {
-  margin: 0;
-}
-
-.closing-illustration {
-  display: block;
-  width: 100%;
-}
-
-/* ---------- Section divider ---------- */
-.slidev-layout.section {
-  background:
-    radial-gradient(circle at 0% 100%, rgb(106 168 116 / 0.16) 0 14rem, transparent 14.05rem),
-    radial-gradient(circle at 100% 0%, rgb(224 180 60 / 0.16) 0 8rem, transparent 8.05rem),
-    var(--mc-green-50);
-}
-
-.slidev-layout.section h1 {
-  font-size: 3rem;
-  font-weight: 600;
-  color: var(--mc-green-800);
-}
-
-.slidev-layout.section h1::after {
-  margin-left: auto;
-  margin-right: auto;
-  width: 4.5rem;
-}
-
-.slidev-layout.section h1 + p {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ---------- Fact / statement ---------- */
-.slidev-layout.fact h1,
-.slidev-layout.statement h1 {
-  color: var(--mc-green-700);
-}
-
-.slidev-layout.fact h1::after,
-.slidev-layout.statement h1::after {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ---------- Motivation and optimizer overview ---------- */
-.opening-paths {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-  width: min(46rem, 100%);
-  margin-top: 1.6rem;
-}
-
-.opening-paths > div {
-  display: grid;
-  gap: 0.25rem;
-  border-top: 2px solid var(--mc-gold-500);
-  padding: 0.5rem 0.8rem;
-  background: rgb(0 0 0 / 0.14);
-}
-
-.slidev-layout.cover .opening-paths strong {
-  color: #f6dc8a;
-  font-size: 0.85rem;
-}
-
-.slidev-layout:not(.cover) .opening-paths {
-  margin: 1.2rem 0 1.4rem;
-}
-
-.slidev-layout:not(.cover) .opening-paths > div {
-  background: var(--mc-green-50);
-  border: 1px solid var(--mc-green-200);
-  border-top: 3px solid var(--mc-gold-500);
-}
-
-.slidev-layout:not(.cover) .opening-paths strong {
-  color: var(--mc-green-800);
-  font-size: 0.9rem;
-}
-
-.opening-paths span {
-  font-size: 1.1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.optimizer-map {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 5.9rem minmax(0, 1fr) 5.9rem minmax(0, 1fr);
-  grid-template-rows: 11.2rem 2.6rem 8.8rem;
-  grid-template-areas:
-    'gd momentum hb noise sgd'
-    '. . . . scale'
-    'amsgrad memory adam direction rmsprop';
-  align-items: stretch;
-}
-
-.optimizer-map article {
-  padding: 0.72rem 0.8rem;
-  border: 1px solid var(--mc-green-200);
-  border-top: 3px solid var(--mc-green-700);
-  background: var(--mc-green-50);
-  border-radius: 0 0 8px 8px;
-  line-height: 1.3;
-}
-
-.slidev-layout .optimizer-map h3 {
-  margin: 0 0 0.5rem;
-  color: var(--mc-green-900);
-  font-size: 1.08rem;
-  line-height: 1.2;
-}
-
-.slidev-layout .optimizer-map p {
-  margin: 0.28rem 0;
-  font-size: 0.94rem;
-}
-
-.optimizer-map article b {
-  color: var(--mc-green-800);
-}
-
-.optimizer-map small {
-  display: block;
-  margin-top: 0.55rem;
-  color: var(--mc-muted);
-  font-size: 0.78rem;
-}
-
-.map-gd { grid-area: gd; }
-.map-hb { grid-area: hb; }
-.map-sgd { grid-area: sgd; }
-.map-rmsprop { grid-area: rmsprop; }
-.map-adam { grid-area: adam; }
-.map-amsgrad { grid-area: amsgrad; }
-.map-momentum { grid-area: momentum; }
-.map-noise { grid-area: noise; }
-.map-scale { grid-area: scale; }
-.map-direction { grid-area: direction; }
-.map-memory { grid-area: memory; }
-
-.map-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--mc-gold-700);
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: 650;
-  line-height: 1.2;
-}
-
-.map-link b {
-  font-size: 1.8rem;
-  line-height: 1;
-}
-
-.evidence-source {
-  display: block;
-  margin-top: 0.85rem;
-  color: var(--mc-muted);
-  font-size: 0.78rem;
-}
-
-/* ---------- Update equation (slide 2) ---------- */
+/* ---------- Gradient update ---------- */
 .slidev-layout.gradient-update {
   padding-top: 1.75rem;
 }
@@ -720,4 +542,546 @@
   stroke: var(--mc-green-50);
   stroke-width: 5px;
   stroke-linejoin: round;
+}
+
+/* ---------- Workload distribution ---------- */
+.workload table {
+  font-size: var(--mc-type-note);
+}
+
+.workload thead th,
+.workload tbody td {
+  padding: 0.4rem 0.65rem;
+  line-height: 1.3;
+}
+
+.workload td:first-child {
+  width: 2rem;
+  color: var(--mc-gold-700);
+  font-weight: 700;
+  text-align: center;
+}
+
+.workload td:nth-child(2) {
+  color: var(--mc-green-900);
+  font-size: var(--mc-type-body);
+  white-space: nowrap;
+}
+
+/* ---------- Member slides ---------- */
+.member-slide h1 {
+  margin-top: 2.2rem;
+}
+
+.member-focus {
+  margin-top: 2.15rem;
+}
+
+.member-focus dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.member-focus dl > div {
+  padding: 1.15rem 1.35rem;
+  border-top: 3px solid var(--mc-green-700);
+  border-radius: 5px 5px 12px 12px;
+  background: var(--mc-green-50);
+}
+
+.member-focus dt {
+  margin-bottom: 0.42rem;
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+}
+
+.member-focus dd {
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.member-question {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 1.35rem;
+  padding: 0.9rem 1.15rem;
+  border-left: 3px solid var(--mc-gold-500);
+  border-radius: 5px 12px 12px 5px;
+  background: var(--mc-gold-50);
+}
+
+.member-question strong {
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+  font-weight: 400;
+}
+
+/* ---------- Optimizer recap ---------- */
+.slidev-layout.optimizer-recap {
+  padding-top: 1.35rem;
+}
+
+.optimizer-recap h1 {
+  margin-bottom: 0.25rem;
+}
+
+.optimizer-recap h1::after {
+  margin-top: 0.35rem;
+}
+
+.optimizer-map {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.optimizer-map-edges {
+  fill: none;
+  stroke: #507566;
+  stroke-width: 1.55;
+  stroke-linejoin: round;
+}
+
+.optimizer-map-label {
+  fill: var(--mc-muted);
+  font-size: var(--mc-type-note);
+  text-anchor: middle;
+}
+
+.optimizer-map-node rect {
+  fill: #e8f1e8;
+  stroke: #a9c9b2;
+}
+
+.optimizer-map-node.momentum rect {
+  fill: #e6f0f4;
+  stroke: #aac6d2;
+}
+
+.optimizer-map-node.regularization rect {
+  fill: #f9efda;
+  stroke: #dec78f;
+}
+
+.optimizer-map-node.baseline rect {
+  fill: var(--mc-green-100);
+  stroke: var(--mc-green-800);
+}
+
+.optimizer-map-node text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.optimizer-map-name {
+  fill: var(--mc-green-900);
+  font-size: var(--mc-type-body);
+  font-weight: 700;
+}
+
+.optimizer-map-improvement {
+  fill: var(--mc-muted);
+  font-size: var(--mc-type-note);
+}
+
+/* ---------- Closing slide ---------- */
+.slidev-layout.thank-you {
+  display: grid;
+  align-items: center;
+  padding: 3.5rem;
+  text-align: left;
+  background: var(--mc-paper);
+}
+
+.closing-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  align-items: center;
+  gap: 2rem;
+}
+
+.slidev-layout.thank-you h1::after {
+  margin-top: 1.5rem;
+}
+
+.slidev-layout.thank-you h1 + p {
+  margin: 0;
+}
+
+.closing-illustration {
+  display: block;
+  width: 100%;
+}
+
+.evidence-source {
+  display: block;
+  margin-top: 0.85rem;
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+}
+
+/* ---------- SGD derivation, setting, and results ---------- */
+.slidev-layout.sgd-slide {
+  padding-top: 1.75rem;
+  font-size: var(--mc-type-body);
+  line-height: 1.3;
+}
+
+.sgd-slide h1 {
+  color: var(--mc-green-900);
+  font-size: var(--mc-type-title);
+  font-weight: 700;
+  line-height: 1.1;
+  max-width: 45rem;
+  margin-bottom: 0.65rem;
+}
+
+.sgd-slide h1::after {
+  margin-top: 0.45rem;
+}
+
+.sgd-slide h1 + p {
+  max-width: none;
+  margin-bottom: 0.5rem;
+  color: inherit;
+  font-size: inherit;
+}
+
+.sgd-slide p {
+  margin: 0.45rem 0;
+}
+
+.sgd-slide strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.sgd-slide .katex {
+  font-size: inherit;
+}
+
+.sgd-slide .katex-display {
+  margin: 0.5rem 0;
+  padding: 0.2rem 0;
+}
+
+.sgd-slide li {
+  margin: 0.3rem 0;
+}
+
+.sgd-slide table {
+  font-size: var(--mc-type-body);
+}
+
+.sgd-slide th,
+.sgd-slide td {
+  padding: 0.3rem 0.6rem;
+}
+
+.sgd-slide thead th {
+  color: var(--mc-green-900);
+  font-weight: 700;
+}
+
+.sgd-slide blockquote {
+  margin: 0.6rem 0;
+  padding: 0.5rem 0.8rem;
+}
+
+.sgd-slide blockquote p {
+  margin: 0;
+}
+
+.sgd-slide .evidence-source {
+  margin-top: 0.55rem;
+  font-size: var(--mc-type-note);
+}
+
+/* The results slide carries a table, a callout, and evidence lines. */
+.slidev-layout.sgd-slide:has(table) {
+  padding-top: 1.25rem;
+}
+
+.sgd-slide:has(table) h1 {
+  margin-bottom: 0.45rem;
+}
+
+.sgd-slide:has(table) p {
+  margin: 0.3rem 0;
+}
+
+.sgd-slide:has(table) th,
+.sgd-slide:has(table) td {
+  padding: 0.15rem 0.6rem;
+}
+
+.sgd-slide:has(table) blockquote {
+  margin: 0.45rem 0;
+  padding: 0.4rem 0.8rem;
+}
+
+.sgd-slide:has(table) .evidence-source {
+  margin-top: 0.3rem;
+}
+
+.slidev-page:has(.sgd-slide) .mc-footer {
+  font-size: var(--mc-type-note);
+  letter-spacing: normal;
+}
+
+.slidev-page:has(.sgd-slide) .mc-footer :is(span, strong) {
+  color: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* ---------- Adaptive optimizers, P06, logistic regression, results ---------- */
+.slidev-layout.adaptive-slide {
+  padding-top: 1.5rem;
+  line-height: 1.3;
+}
+
+.adaptive-slide h1 {
+  margin-bottom: 0.6rem;
+}
+
+.adaptive-slide h1::after {
+  margin-top: 0.4rem;
+}
+
+.adaptive-slide p {
+  margin: 0.35rem 0;
+}
+
+.adaptive-slide .katex-display {
+  margin: 0.3rem 0;
+  padding: 0;
+}
+
+.adaptive-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.adaptive-optimizers .adaptive-split {
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: center;
+}
+
+.adaptive-flow-label {
+  dominant-baseline: middle;
+}
+
+.adaptive-story .adaptive-split {
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: center;
+}
+
+.adaptive-story .adaptive-split-wide {
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+.adam-recap {
+  margin: -0.2rem 0 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 10px;
+  background: var(--mc-green-50);
+}
+
+.adam-recap p {
+  margin: 0;
+}
+
+.adam-recap strong {
+  color: var(--mc-green-900);
+}
+
+.adam-recap .katex-display {
+  margin: 0;
+  padding: 0.15rem 0;
+  text-align: left;
+}
+
+.adam-recap .katex-display > .katex {
+  text-align: left;
+}
+
+.adam-recap .boxed {
+  border-color: var(--mc-gold-500) !important;
+  background: var(--mc-gold-50);
+}
+
+.chain {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.chain-step {
+  position: relative;
+  padding: 0.4rem 0.85rem 0.45rem;
+  border-left: 3px solid var(--mc-gold-500);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--mc-gold-50);
+  font-size: var(--mc-type-note);
+}
+
+.chain-step.solution {
+  border-left-color: var(--mc-green-700);
+  background: var(--mc-green-50);
+}
+
+.chain-step > span {
+  display: block;
+  color: var(--mc-green-900);
+  font-size: var(--mc-type-body);
+  font-weight: 700;
+}
+
+.chain-step p {
+  margin: 0.15rem 0;
+}
+
+.chain-step .katex-display {
+  font-size: var(--mc-type-body);
+  text-align: left;
+  margin: 0.25rem 0 0;
+}
+
+.chain-step .katex-display > .katex {
+  text-align: left;
+}
+
+.chain-step + .chain-step::before {
+  content: '↓';
+  position: absolute;
+  top: -0.62rem;
+  left: -0.62rem;
+  color: var(--mc-gold-700);
+  font-size: var(--mc-type-note);
+  line-height: 1;
+}
+
+.formula-row {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--mc-green-100);
+}
+
+.formula-row:last-of-type {
+  border-bottom: none;
+}
+
+.formula-row strong {
+  grid-row: span 2;
+  color: var(--mc-green-900);
+}
+
+.formula-row p {
+  grid-column: 2;
+  margin: 0.15rem 0;
+  white-space: nowrap;
+}
+
+.adaptive-note {
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+}
+
+.adaptive-claim,
+.adaptive-panel {
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px 12px 12px 5px;
+}
+
+.adaptive-claim {
+  margin-bottom: 0.6rem;
+  border-left: 3px solid var(--mc-gold-500);
+  background: var(--mc-gold-50);
+}
+
+.adaptive-panel {
+  border-left: 3px solid var(--mc-green-700);
+  background: var(--mc-green-50);
+}
+
+.adaptive-claim strong,
+.adaptive-panel > p:first-child strong {
+  color: var(--mc-green-900);
+}
+
+.adaptive-slide ol,
+.adaptive-slide ul {
+  margin: 0.25rem 0;
+}
+
+.adaptive-slide li {
+  margin: 0.25rem 0;
+}
+
+.adaptive-problem li,
+.adaptive-problem table,
+.adaptive-landscape .adaptive-panel li {
+  font-size: var(--mc-type-note);
+}
+
+.adaptive-slide table {
+  margin-top: 0.4rem;
+}
+
+.adaptive-slide th,
+.adaptive-slide td {
+  padding: 0.2rem 0.55rem;
+}
+
+.adaptive-results table {
+  font-size: var(--mc-type-note);
+}
+
+.adaptive-results blockquote {
+  margin: 0.5rem 0;
+  padding: 0.35rem 0.8rem;
+}
+
+.adaptive-results li {
+  font-size: var(--mc-type-note);
+  margin: 0.15rem 0;
+}
+
+.adaptive-results .evidence-source {
+  margin-top: 0.3rem;
+}
+
+.adaptive-optimizers .formula-row p {
+  margin: 0.05rem 0;
+}
+
+.adaptive-problem .katex-display,
+.adaptive-landscape .katex-display {
+  text-align: left;
+}
+
+.adaptive-problem .katex-display > .katex,
+.adaptive-landscape .katex-display > .katex {
+  text-align: left;
+}
+
+.worked-steps p {
+  margin: 0;
+}
+
+.worked-steps small {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: var(--mc-muted);
+  font-size: var(--mc-type-note);
+}
+
+.adaptive-landscape .adaptive-split {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }

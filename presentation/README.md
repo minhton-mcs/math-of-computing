@@ -1,32 +1,31 @@
-# Optimizer Arena · 15-minute presentation plan
+# Optimizer Arena
 
-The audience is the Mathematics of Computing class and lecturer. Open with two gradient descent trajectories from the same starting point, then ask when theory predicts which behavior we get. Present live from Slidev. Use the slides for equations, anchor questions and evidence, and the notes for derivations and handoffs.
+A 15-minute Slidev presentation for the Mathematics of Computing capstone. The opening uses an illustrative binary classifier to motivate gradient-based updates. The talk asks when convergence theory predicts observed behavior and when its assumptions break.
 
 ## Storyboard
 
-Plan 14 minutes of delivery including handoffs, with one minute of buffer. The project map follows the talk order. Each optimizer block has a math slide, a problem-setting slide and a results slide.
+| Slide | Purpose |
+| --- | --- |
+| 1 · Optimizer Arena | Overlay the initial and learned decision boundaries for the same synthetic binary classifier. |
+| 2 · Every optimizer is the same update | Write every optimizer as $\theta_{t+1}=\theta_t+\eta_t p_t$, over a background of gradient-descent steps on loss contours, with one step annotated. |
+| 3 · Workload distribution | List each member’s optimizers, landscape, and anchor problems in presenting order. |
+| 4 · Nguyễn Đức Lộc | Quadratic landscape with GD, heavy-ball, and Nesterov. |
+| 5–7 · SGD and P19 | Derive the SGD covariance recursion, state the stationary covariance problem, and compare theory with the measured noise floor. |
+| 8 · Phạm Việt Hoàng | RMSProp and the GD baseline on a small tanh neural network. |
+| 9 · AdaGrad · Scale each coordinate | Tôn Thất Nhật Minh: uneven coordinate scales rule out a single learning rate, so AdaGrad keeps a per-coordinate memory of squared gradients. |
+| 10 · Adam · Momentum and scaling | AdaGrad and momentum each fix one problem; Adam merges them, with bias-corrected averages. |
+| 11 · AdamW · Decouple weight decay | Define L2 regularization, show how Adam rescales the penalty, and move the decay outside the moments. |
+| 12 · From GD to AdamW | Summarize the four updates beside their branch of the optimizer map. |
+| 13 · P06 · Adam bias correction | Restate the Adam update, then give the hypothesis, the worked solution, the two invariants, and the four adversarial cases. |
+| 14 · Target · Binary logistic regression | Define the prediction, derive the cross-entropy loss and its gradient, and give the exact minimum. |
+| 15 · Results and discovery log | Compare the checker and the logistic experiment with the P06 prediction. |
+| 16 · Nguyễn Thế Quang | AMSGrad and the Adam baseline on Reddi’s online counterexample. |
+| 17 · The full optimizer mindmap | Read each limitation on an arrow and the corresponding change inside the next optimizer box. |
+| 18 · Thank you for your attention | Invite questions alongside an illustration of steps toward an objective minimum. |
 
-| Time | Slides | Speaker | Focus |
-| --- | ---: | --- | --- |
-| 0:00–0:10 | 1 | A | Title. State the guiding question. |
-| 0:10–0:35 | 2 | A | Motivation. Predict which of two exact GD paths settles, and why tuning by theory matters. |
-| 0:35–1:00 | 3 | A | Syllabus connections. Gradients, curvature, numerical stability and gradient noise. |
-| 1:00–1:25 | 4 | A | Workload distribution. Identify each package's optimizers, landscape and anchors. |
-| 1:25–2:00 | 5 | A | Project overview. Follow the arrows from GD to AMSGrad and preview all eight anchor questions. |
-| 2:00–3:50 | 6–8 | A | GD on quadratics. Modal update → P01, P03 and P04 settings → measured contraction and local checker evidence. |
-| 3:50–5:20 | 9–11 | A | Heavy-ball. Compare current-gradient and look-ahead momentum → P02 modal roots → measured versus asymptotic rates. |
-| 5:20–7:05 | 12–14 | E | SGD. Sampled gradient and covariance recursion → P19 stability and finite-variance setting → predicted versus measured covariance. |
-| 7:05–8:50 | 15–17 | D | GD and RMSProp. Preconditioned update → P17 small MLP and saddle probe → normalized sharpness and checker outcomes. |
-| 8:50–10:35 | 18–20 | B | Adam. Moment updates and related adapters → P06 raw and corrected expectations → checker outcome and changing-gradient diagnostic. |
-| 10:35–12:20 | 21–23 | C | Adam and AMSGrad. Projected updates → P11 Reddi cycle and comparator → final iterates and average regret. |
-| 12:20–13:20 | 24 | C | Shared Arena. Report actual scenario and seed coverage, with one cross-scenario comparison. |
-| 13:20–14:00 | 25 | C | Return to the opening paths and state which assumptions made the predictions work. |
+The [capstone brief](../docs/Capstone_Project_Topics.pdf), [project specification](../docs/PROJECT_SPEC.md), [shared interfaces](../docs/INTERFACES.md), and [problem registry](../PROBLEMS.md) define the team’s eight-anchor scope and presentation topics. Use the [discovery log](../docs/DISCOVERY_LOG.md) and linked results when preparing member evidence.
 
-## Evidence and rehearsal
-
-The [problem registry](../PROBLEMS.md) and [project specification](../docs/PROJECT_SPEC.md) define ownership and scope. The [Arena artifact](../results/arena.json), [saved checker outputs](../results/README.md) and [discovery log](../docs/DISCOVERY_LOG.md) support the results. The slide notes identify the setup or source for each outcome. Use checker counts as evidence of exercised cases. The project completion gate also requires review and verified anchor metadata.
-
-Use the processing order on the overview slide for handoffs. Each speaker explains the optimizer rule, the question it lets the team test, and one assumption that changes the answer. Use the eight anchor backups for individual questioning, followed by the Arena protocol. Keep the complete worked solutions in the linked problem statements.
+For each member section, explain the optimizer update and landscape, state the anchor prediction, describe the checker and its cases, and compare a representative result with the prediction. The syllabus connections belong in the [report introduction](../report/sections/01-introduction.tex).
 
 ## Open the deck
 
@@ -38,6 +37,6 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Slidev. Use presenter view for the timing, evidence references and handoffs. Edit `sections/` for speaker content and `backup/anchors.md` for discussion slides.
+Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the member slides in `sections/05-member-sections.md`, the SGD slides in `sections/03-sgd.md`, and the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
 
 Run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf`. If the browser is missing, run `npx playwright-chromium install chromium` and retry. Run `npm run build` to generate the static deck in `dist/`.

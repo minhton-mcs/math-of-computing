@@ -1,0 +1,336 @@
+---
+class: adaptive-slide adaptive-story
+---
+
+# AdaGrad · Scale each coordinate
+
+<div class="adaptive-split">
+<div class="chain">
+
+<div class="chain-step problem">
+<span>Problem</span>
+
+Gradients differ in scale across coordinates. On $L=\tfrac12(100\,\theta_1^2+\theta_2^2)$, GD multiplies $\theta_1$ by $1-100\eta$ but $\theta_2$ by $1-\eta$.
+
+</div>
+<div class="chain-step problem">
+<span>Consequence</span>
+
+No single $\eta$ fits both. $\eta>0.02$ overshoots $\theta_1$ and diverges; $\eta<0.02$ shrinks $\theta_2$ by at most 2% per step.
+
+</div>
+<div class="chain-step solution">
+<span>Solution · memory</span>
+
+Each coordinate remembers its own squared gradients and divides by them.
+
+$$s_t=s_{t-1}+g_t^2,\qquad \theta_t=\theta_{t-1}-\eta\,\frac{g_t}{\sqrt{s_t}+\epsilon}$$
+
+</div>
+</div>
+
+<AdaptiveFlow stage="adagrad" />
+
+</div>
+
+<!--
+- Problem: one learning rate is shared by every coordinate, but the gradients are not on the same scale. On this quadratic the steep direction is 100 times steeper than the flat one.
+- Consequence: GD multiplies coordinate i by 1 − ηλᵢ. Stability in the steep direction needs η < 2/100 = 0.02. With that η the flat direction keeps at least 98% of its error each step, so it crawls. A larger η moves the flat direction faster but makes the steep one overshoot and blow up.
+- Solution: give each coordinate a memory s of its own squared gradients and divide by its root. On the first step g/√(g²) = ±1, so every coordinate moves by about η regardless of its scale.
+- On the map, this is the "Uneven coordinate scales" arrow from GD to AdaGrad.
+-->
+
+---
+class: adaptive-slide adaptive-story
+---
+
+# Adam · Momentum and scaling
+
+<div class="adaptive-split adaptive-split-wide">
+<div class="chain">
+
+<div class="chain-step problem">
+<span>AdaGrad · no momentum</span>
+
+Scales each coordinate, but forgets direction; the growing $s_t$ shrinks its steps.
+
+</div>
+<div class="chain-step problem">
+<span>Momentum · one step size</span>
+
+$m_t=\beta m_{t-1}+g_t$ carries past directions, but all coordinates share one $\eta$.
+
+</div>
+<div class="chain-step solution">
+<span>Adam · combine both</span>
+
+$$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad \hat m_t=\frac{m_t}{1-\beta_1^{\,t}}$$
+
+$$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\quad \hat v_t=\frac{v_t}{1-\beta_2^{\,t}}$$
+
+$$\theta_t=\theta_{t-1}-\eta\,\hat m_t/(\sqrt{\hat v_t}+\epsilon)$$
+
+</div>
+</div>
+
+<AdaptiveFlow stage="adam" />
+
+</div>
+
+<!--
+- AdaGrad solved scaling, momentum solved direction. Each still has the other's problem: the arrows "No momentum" and "One step size" from the recap map.
+- AdaGrad also keeps adding squares, so its steps only shrink. Adam uses an exponential average v instead, the change RMSProp introduced in Hoàng's section.
+- Adam keeps a momentum average m and a squared-gradient average v, both starting at zero, and divides by the root of v per coordinate.
+- Because m and v start at zero, early averages are too small. Adam divides by 1 − βᵗ. Whether that division really recovers the gradient mean is our anchor problem P06.
+-->
+
+---
+class: adaptive-slide adaptive-story
+---
+
+# AdamW · Decouple weight decay
+
+<div class="adaptive-split">
+<div class="chain">
+
+<div class="chain-step problem">
+<span>L2 regularization</span>
+
+Punish large, complex weights: $L_\lambda(\theta)=L(\theta)+\tfrac{\lambda}{2}\lVert\theta\rVert^2$, so the gradient gains $\lambda\theta$.
+
+</div>
+<div class="chain-step problem">
+<span>Adam couples the penalty</span>
+
+With $g_t=\nabla L+\lambda\theta$, the penalty enters $m_t$ and $v_t$ and is divided by $\sqrt{\hat v_t}$. Coordinates with large gradients are barely penalized.
+
+</div>
+<div class="chain-step solution">
+<span>AdamW · take it outside</span>
+
+Moments use $g_t=\nabla L(\theta_{t-1})$ only; decay is applied directly.
+
+$$\theta_t=\theta_{t-1}-\eta\left(\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}+\lambda\,\theta_{t-1}\right)$$
+
+</div>
+</div>
+
+<AdaptiveFlow stage="adamw" />
+
+</div>
+
+<!--
+- L2 regularization adds λ/2 times the squared norm to the loss. Its gradient λθ pulls every weight toward zero at the same relative rate. That is the intended "weight decay".
+- In Adam the penalty gradient goes through the same per-coordinate scaling as the data gradient. A coordinate with a large v gets its penalty divided by a large number, so the decay is uneven. This is the recap arrow "L2 penalty gets rescaled".
+- AdamW keeps the moments for the data gradient only and subtracts ηλθ separately, so every coordinate decays by the same factor.
+- With λ = 0 AdamW is exactly Adam. We confirm this in the results.
+-->
+
+---
+class: adaptive-slide adaptive-optimizers
+---
+
+# From GD to AdamW
+
+<div class="adaptive-split">
+<div class="adaptive-formulas">
+
+<div class="formula-row">
+<strong>GD</strong>
+
+$\theta_t=\theta_{t-1}-\eta\,g_t,\quad g_t=\nabla L(\theta_{t-1})$
+
+</div>
+<div class="formula-row">
+<strong>AdaGrad</strong>
+
+$s_t=s_{t-1}+g_t^2,\quad \theta_t=\theta_{t-1}-\eta\,\dfrac{g_t}{\sqrt{s_t}+\epsilon}$
+
+</div>
+<div class="formula-row">
+<strong>Adam</strong>
+
+$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad \hat m_t=\dfrac{m_t}{1-\beta_1^{\,t}}$
+
+$v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\quad \hat v_t=\dfrac{v_t}{1-\beta_2^{\,t}}$
+
+$\theta_t=\theta_{t-1}-\eta\,\dfrac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}$
+
+</div>
+<div class="formula-row">
+<strong>AdamW</strong>
+
+$\theta_t=\theta_{t-1}-\eta\left(\dfrac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}+\lambda\,\theta_{t-1}\right)$
+
+</div>
+
+<div class="adaptive-note">
+
+Squares, roots and divisions act per coordinate. Buffers start at zero: $s_0=m_0=v_0=0$.
+
+</div>
+
+</div>
+
+<AdaptiveFlow />
+
+</div>
+
+<!--
+Tôn Thất Nhật Minh · adaptive optimizers.
+
+- Read the flow on the right top to bottom. Each arrow is the limitation, each box is the fix.
+- GD uses one step size for every coordinate. AdaGrad divides by the root of the summed squared gradients, so steep coordinates take smaller steps.
+- That sum only grows, so AdaGrad's steps keep shrinking, and it has no momentum. Adam replaces the sum with exponential averages, keeps a momentum average m, and divides both averages by 1 − βᵗ.
+- With an L2 penalty inside the gradient, Adam rescales the penalty too. AdamW subtracts ηλθ directly, outside the moments.
+- The bias-correction denominators 1 − β₁ᵗ are what P06 tests. Why do we need them? Because m starts at zero.
+-->
+
+---
+class: adaptive-slide adaptive-problem
+---
+
+# P06 · Adam bias correction
+
+<div class="adam-recap">
+
+**Adam** · $m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\quad v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\quad m_0=v_0=0$
+
+$$\boxed{\hat m_t=\frac{m_t}{1-\beta_1^{\,t}}},\qquad \hat v_t=\frac{v_t}{1-\beta_2^{\,t}},\qquad \theta_t=\theta_{t-1}-\eta\,\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}$$
+
+</div>
+
+<div class="adaptive-split">
+<div>
+
+<div class="adaptive-claim">
+<strong>Hypothesis</strong>
+
+With $m_0=0$ and a common mean $\mathbb E[g_k]=\mu$:
+
+$$\mathbb E[m_t]=(1-\beta_1^{\,t})\,\mu,\qquad \mathbb E[\hat m_t]=\mu$$
+
+</div>
+
+**Worked solution**
+
+<div class="worked-steps">
+
+$$m_t=(1-\beta_1)\textstyle\sum_{k=1}^{t}\beta_1^{\,t-k}g_k$$
+
+<small>1 · Unroll the recursion; $m_0$ drops out.</small>
+
+$$\mathbb E[m_t]=(1-\beta_1)\,\mu\textstyle\sum_{j=0}^{t-1}\beta_1^{\,j}=(1-\beta_1^{\,t})\,\mu$$
+
+<small>2 · Linearity, geometric series. 3 · Divide by $1-\beta_1^{\,t}>0$.</small>
+
+</div>
+
+</div>
+<div>
+
+**Invariants** · each within $10^{-12}$
+
+- `uncorrected-expectation` · raw $\mathbb E[m_t]$
+- `bias-corrected-mean` · $\mathbb E[\hat m_t]$
+
+| Adversarial case | Raw | Corrected |
+| --- | ---: | ---: |
+| $\beta_1=0$, no memory | $-2$ | $-2$ |
+| $t=50$, bias $2^{-50}$ | $\approx1$ | $1$ |
+| $\beta_1=1-10^{-6}$, $t=1$ | $3{\cdot}10^{-6}$ | $3$ |
+| Means $(2,1)$, $\beta_1=\tfrac12$ | $1$ | $4/3$ |
+
+</div>
+</div>
+
+<!--
+- Hypothesis: the raw momentum is biased toward zero by exactly β₁ᵗμ, and dividing by 1 − β₁ᵗ removes that bias.
+- Worked solution: three rules. Unroll the recursion; m₀ = 0 drops out. Take expectations by linearity; this step holds even if the means change. Sum the geometric series, then divide by a positive constant.
+- The checker never runs Adam. It evaluates the closed forms, so the reference is independent of the optimizer code.
+- The two invariants are the raw and the corrected expectation. Each field is scored on its own. Wrong shortcuts, reporting the raw value twice or μ twice, score 0.5 and fail.
+- The generator keeps the bias at least 10⁻⁶ so the shortcut "μ twice" can never pass by accident.
+- Adversarial cases. β₁ = 0: no memory, nothing to correct. t = 50, β₁ = 0.5: the bias 2⁻⁵⁰ is below tolerance, both answers round to 1. β₁ = 0.999999, t = 1: the first weight is 10⁻⁶, which catches an ε in the denominator or an off-by-one step. Changing means (2, 1) with β₁ = 0.5: the hypothesis no longer applies. The corrected moment is a weighted average, (β₁μ₁ + μ₂)/(1 + β₁) = 4/3, not the latest mean 1.
+-->
+
+---
+class: adaptive-slide adaptive-landscape
+---
+
+# Target · Binary logistic regression
+
+<div class="adaptive-split">
+<div>
+
+**Prediction** · probability of class 1
+
+$$z_i=w^\top x_i+b,\qquad p_i=\sigma(z_i)=\frac{1}{1+e^{-z_i}}$$
+
+**Loss** · mean negative log of $p_i^{\,y_i}(1-p_i)^{1-y_i}$
+
+$$L=-\frac1n\sum_{i=1}^{n}\big[y_i\log p_i+(1-y_i)\log(1-p_i)\big]$$
+
+**Gradient** · $\sigma'=\sigma(1-\sigma)$ leaves $\partial L_i/\partial z_i=p_i-y_i$
+
+$$\nabla_wL=\frac1n X^\top(p-y),\qquad \frac{\partial L}{\partial b}=\frac1n\sum_{i=1}^{n}(p_i-y_i)$$
+
+</div>
+<div class="adaptive-panel">
+
+**Why this target**
+
+- Convex; unique minimum when every feature row has both labels.
+- Our data: three feature rows, 12 samples each, $k_r$ positives in row $r$.
+- Best fit: $p_r=k_r/12$, so the exact minimum is known.
+
+$$L^\star=\tfrac13\textstyle\sum_{r}H\!\left(k_r/12\right)$$
+
+<div class="adaptive-note">
+
+Gradient checked by float64 central differences.
+
+</div>
+
+</div>
+</div>
+
+<!--
+- Prediction: a linear score z through the sigmoid gives a probability.
+- Loss: each label is a Bernoulli draw with probability p. Taking minus the log of the likelihood and averaging gives the cross-entropy. The code evaluates it as softplus((1 − 2y)z), so it never takes the log of a rounded probability.
+- Gradient: the sigmoid's derivative is σ(1 − σ). It cancels the 1/p and 1/(1 − p) from the log terms, leaving the residual p − y. Chain through z = wᵀx + b for the weights and the intercept.
+- Why this landscape: it is convex and we know the exact minimum. With rows (0,0), (1,0), (0,1), the three logits are independent, so the best model predicts each row's label frequency. The minimum loss is the average binary entropy of those frequencies, so we can report the exact gap to optimum.
+- Every optimizer starts at zero and gets 150 full-batch steps at learning rate 0.1.
+-->
+
+---
+class: adaptive-slide adaptive-results
+---
+
+# Results and discovery log
+
+**P06 checker · 54/54 cases passed** · 100/100 shortcut answers rejected
+
+| Seeds 0–2 | First step | Largest step | First loss rise | Final gap |
+| --- | ---: | ---: | ---: | ---: |
+| **Adam, corrected** | 0.100 | 0.100 | step 17–31 | $4.7$–$9.2\times10^{-9}$ |
+| **Adam, raw** | 0.316 | 0.40–0.45 | step 5–8 | $1.2$–$5.8\times10^{-9}$ |
+| AdaGrad | 0.100 | 0.100 | never | $1.0\times10^{-4}$–$4.8\times10^{-3}$ |
+| AdamW, $\lambda=0.1$ | 0.100 | 0.100 | step 19–42 | $2.5\times10^{-5}$–$2.9\times10^{-4}$ |
+
+> **Bias toward 0** · Raw $m_1=0.1\,g_1$ but $\sqrt{v_1}=0.032\,|g_1|$, so the first raw step is $\sqrt{10}\,\eta$. The loss starts rising 3–4× sooner; the convex landscape lets it recover.
+
+- **Moving gradient** · $\lVert\hat m_2-g_2\rVert=0.023,\,0.023,\,0.006$, exactly $\beta_1(g_1-g_2)/(1+\beta_1)$.
+
+<span class="evidence-source">150 full-batch steps · η = 0.1 · β₁ = 0.9 · β₂ = 0.999 · step = largest coordinate change · gap to exact minimum</span>
+
+<!--
+- The checker passes all 54 cases, and every shortcut answer scores 0.5 and fails.
+- Compare the two Adam rows. They differ only in the division by 1 − βᵗ.
+- Bias toward 0: m and v start at zero. After one step m holds only 1 − β₁ = 10% of the gradient, but v holds only 1 − β₂ = 0.1% of the squared gradient, whose root is 3.2%. The raw step is 10% / 3.2% = √10 ≈ 3.16 times η. That ratio keeps growing while v is still warming up, to about 6.6η at step 12 for a constant gradient. Here the gradient shrinks, so the largest raw step is about 4η.
+- The bias itself fades on its own: m is 90% recovered by step 22, v only by step 2,300. What carries forward is the extra distance those oversized steps moved θ. The raw run starts overshooting at step 5–8 instead of 17–31.
+- On this convex problem it recovers and even ends slightly closer to the minimum. So the correction protects the warm-up, not the final answer here. On a nonconvex landscape an early jump could change which minimum we reach; we did not test that.
+- Moving gradient: P06 assumes a common mean. In training the gradient changes, so the corrected moment is a weighted average of past gradients, off by exactly β₁(g₁ − g₂)/(1 + β₁) at step 2.
+- AdamW with λ = 0 equals Adam exactly. AdaGrad never raises the loss, but its shrinking steps leave the largest gap. AdamW with decay minimizes the penalized loss, not the one we measure.
+- These runs use one learning rate, so they do not rank the optimizers in general.
+- Handoff to Quang: "Adam converged here. Quang shows a problem where it does not."
+-->

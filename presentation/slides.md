@@ -45,35 +45,36 @@ Today we start with gradient descent and introduce widely used momentum and adap
 -->
 
 ---
-src: ./sections/01-motivation.md
+src: ./sections/02-gradient-update.md
 ---
 
 ---
-src: ./sections/02-classical.md
+src: ./sections/03-workload-distribution.md
+---
+
+---
+src: ./sections/05-member-sections.md#1
 ---
 
 ---
 src: ./sections/03-sgd.md
+class: sgd-slide
 ---
 
 ---
-src: ./sections/04-rmsprop.md
+src: ./sections/05-member-sections.md#2
 ---
 
 ---
-src: ./sections/05-adaptive.md
+src: ./sections/05-adaptive-p06.md
 ---
 
 ---
-src: ./sections/06-amsgrad.md
+src: ./sections/05-member-sections.md#3
 ---
 
 ---
-src: ./sections/07-arena.md
----
-
----
-src: ./sections/08-conclusion.md
+src: ./sections/06-optimizer-recap.md
 ---
 
 ---
@@ -88,7 +89,3 @@ class: thank-you
   </div>
   <ClosingIllustration />
 </div>
-
----
-src: ./backup/anchors.md
----
