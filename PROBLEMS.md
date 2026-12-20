@@ -22,7 +22,7 @@ Extension slots are independent unless a dependency is explicitly approved here.
 | P14 | D | Extension | Independent | RMSProp |  |  |  |
 | P15 | D | Extension | Independent | RMSProp |  |  |  |
 | P16 | D | Extension | Independent | RMSProp |  |  |  |
-| P17 | D | Anchor | WP A: GD | GD | Small MLP | Measure Hessian sharpness by HVP/power iteration and test its approach to about `2/eta`. | Lecturer PDF; [Cohen et al.](https://arxiv.org/abs/2103.00065) |
+| P17 | D | Anchor (implemented) | WP A: GD | GD, RMSProp | Small MLP | Measure Hessian sharpness by HVP/power iteration and test its approach to about `2/eta`; part (b) tests RMSProp's preconditioned sharpness `lambda_max(P^-1 H)` against the same threshold. All 50 regular seeds `observed` in both parts. [Statement](docs/problems/P17.md) | Lecturer PDF; [Cohen et al. 2021](https://arxiv.org/abs/2103.00065); [Cohen et al. 2022](https://arxiv.org/abs/2207.14484) |
 | P18 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Closed-form `lambda_max(H(x*))`, linear stability threshold `eta<2/lambda_max`; nonlinear period-2 orbit just above it. [Proposal](docs/problems/P18.md) | Wu, Ma & E (NeurIPS 2018) |
 | P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | Solve `Sigma=A Sigma A^T + eta^2 C/B` independently with the discrete Lyapunov equation. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
 | P20 | E | Extension (proposal) | Independent | SGD | Rosenbrock | Robbins–Monro `eta_t=c/(t+t0)`: MSE exponent `min(1, 2c mu)` and regime. [Proposal](docs/problems/P20.md) | [Nemirovski et al. 2009](https://doi.org/10.1137/070704277) |
