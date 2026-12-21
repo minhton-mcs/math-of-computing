@@ -4,7 +4,7 @@ class: rmsprop-slide rmsprop-update
 
 # AMSGrad · Max second moment
 
-Adam converged on logistic regression, yet its exponential average $v_t$ can forget rare large gradients and let step sizes rebound.
+Adam’s effective step sizes can rebound after a gradient spike.
 
 <div class="rms-split">
 <div class="rms-panel">
@@ -31,13 +31,13 @@ $\hat{v}_t$ retains the largest second moment so far. $\Pi_{\mathcal{F}}$ clips 
 <div class="chain-step problem">
 <span>Hidden assumption in Adam</span>
 
-Kingma &amp; Ba (2015) assumed $\Gamma_{t+1}=\sqrt{V_{t+1}}/\alpha_{t+1}-\sqrt{V_t}/\alpha_t \succeq 0$.
+The proof assumed $\Gamma_{t+1}=\sqrt{V_{t+1}}/\alpha_{t+1}-\sqrt{V_t}/\alpha_t \succeq 0$.
 
 </div>
 <div class="chain-step problem">
 <span>Short-term memory</span>
 
-When $v_t$ decays fast enough after a spike, $\Gamma_{t+1}<0$: step sizes jump up on wrong-direction steps.
+Fast decay in $v_t$ can make $\Gamma_{t+1}<0$ and enlarge the next step.
 
 </div>
 <div class="chain-step solution">
