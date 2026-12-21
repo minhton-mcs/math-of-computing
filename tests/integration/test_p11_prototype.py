@@ -10,14 +10,37 @@ from math_of_computing.environment import OptimizationEnvironment
 from math_of_computing.experiments import get_experiment
 from math_of_computing.landscapes.reddi_online import ReddiOnlineLandscape
 from math_of_computing.optimizers.amsgrad import AMSGrad
-from math_of_computing.problems import iter_problems
+from math_of_computing.problems import get_problem, iter_problems
 from math_of_computing.problems.p11_reddi import P11Reddi
 
 
-def test_p11_is_registered_as_implemented() -> None:
+def test_p11_is_registered_as_verified() -> None:
     registered_ids = {problem.metadata.problem_id for problem in iter_problems()}
     assert "P11" in registered_ids
-    assert P11Reddi.metadata.status == "implemented"
+    problem = get_problem("P11")
+    assert isinstance(problem, P11Reddi)
+    assert problem.metadata.status == "verified"
+
+
+def test_p11_rejects_malformed_and_non_finite_submissions() -> None:
+    problem = get_problem("P11")
+    task = problem.generate(0)
+    ref = problem.reference_solution(task)
+
+    malformed_cases = (
+        None,
+        "not-a-mapping",
+        {},
+        {**ref, "optimum_unique": "yes"},
+        {**ref, "x_star": float("nan")},
+        {**ref, "amsgrad_regret": float("inf")},
+        {**ref, "adam_final_x": "1.0"},
+    )
+    for bad in malformed_cases:
+        result = problem.check(bad, task)
+        assert not result.passed
+        assert result.score == 0.0
+        assert set(problem.metadata.invariant_names) <= set(result.invariants)
 
 
 def test_p11_prototype_passes_all_50_regular_and_adversarial_cases() -> None:

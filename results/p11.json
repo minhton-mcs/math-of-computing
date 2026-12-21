@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T01:39:29.179493+00:00",
+  "generated_at_utc": "2026-12-20T10:59:47.907215+00:00",
   "problems": [
     {
       "cases": [
@@ -69,7 +69,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.021984845003316877,
+          "runtime_seconds": 0.015891999937593937,
           "score": 1.0,
           "seed": 0
         },
@@ -139,7 +139,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014626666998083238,
+          "runtime_seconds": 0.009664799901656806,
           "score": 1.0,
           "seed": 1
         },
@@ -209,7 +209,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015894962001766544,
+          "runtime_seconds": 0.012833000044338405,
           "score": 1.0,
           "seed": 2
         },
@@ -279,7 +279,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01389896899854648,
+          "runtime_seconds": 0.013545299996621907,
           "score": 1.0,
           "seed": 3
         },
@@ -349,7 +349,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.019611660001828568,
+          "runtime_seconds": 0.02025820000562817,
           "score": 1.0,
           "seed": 4
         },
@@ -419,7 +419,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.019657872002426302,
+          "runtime_seconds": 0.0165360999526456,
           "score": 1.0,
           "seed": 5
         },
@@ -489,7 +489,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.016821853998408187,
+          "runtime_seconds": 0.012855199980549514,
           "score": 1.0,
           "seed": 6
         },
@@ -559,7 +559,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01757709400044405,
+          "runtime_seconds": 0.01317170006223023,
           "score": 1.0,
           "seed": 7
         },
@@ -629,7 +629,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014417664999200497,
+          "runtime_seconds": 0.010210299980826676,
           "score": 1.0,
           "seed": 8
         },
@@ -699,7 +699,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.016298185000778176,
+          "runtime_seconds": 0.010034300037659705,
           "score": 1.0,
           "seed": 9
         },
@@ -769,7 +769,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.016889348997210618,
+          "runtime_seconds": 0.017480199923738837,
           "score": 1.0,
           "seed": 10
         },
@@ -839,7 +839,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015518888998485636,
+          "runtime_seconds": 0.01931280002463609,
           "score": 1.0,
           "seed": 11
         },
@@ -909,7 +909,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01795647399922018,
+          "runtime_seconds": 0.011482000001706183,
           "score": 1.0,
           "seed": 12
         },
@@ -979,7 +979,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015048330002173316,
+          "runtime_seconds": 0.012901199981570244,
           "score": 1.0,
           "seed": 13
         },
@@ -1049,7 +1049,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.012589705002028495,
+          "runtime_seconds": 0.009915099944919348,
           "score": 1.0,
           "seed": 14
         },
@@ -1119,7 +1119,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.03249511200192501,
+          "runtime_seconds": 0.014852599939331412,
           "score": 1.0,
           "seed": 15
         },
@@ -1189,7 +1189,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.026977432000421686,
+          "runtime_seconds": 0.021417100098915398,
           "score": 1.0,
           "seed": 16
         },
@@ -1259,7 +1259,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0183271660025639,
+          "runtime_seconds": 0.014849400031380355,
           "score": 1.0,
           "seed": 17
         },
@@ -1329,7 +1329,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.02124804300183314,
+          "runtime_seconds": 0.013304100022651255,
           "score": 1.0,
           "seed": 18
         },
@@ -1399,7 +1399,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.017842877001385204,
+          "runtime_seconds": 0.011122300056740642,
           "score": 1.0,
           "seed": 19
         },
@@ -1469,7 +1469,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.021353547999751754,
+          "runtime_seconds": 0.014673400088213384,
           "score": 1.0,
           "seed": 20
         },
@@ -1539,7 +1539,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015846037000301294,
+          "runtime_seconds": 0.011185499955900013,
           "score": 1.0,
           "seed": 21
         },
@@ -1609,7 +1609,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.022234605999983614,
+          "runtime_seconds": 0.012938499916344881,
           "score": 1.0,
           "seed": 22
         },
@@ -1679,7 +1679,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014949826003430644,
+          "runtime_seconds": 0.01740920008160174,
           "score": 1.0,
           "seed": 23
         },
@@ -1749,7 +1749,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.021899061001022346,
+          "runtime_seconds": 0.013260999927297235,
           "score": 1.0,
           "seed": 24
         },
@@ -1819,7 +1819,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.018069524001475656,
+          "runtime_seconds": 0.010889700031839311,
           "score": 1.0,
           "seed": 25
         },
@@ -1889,7 +1889,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.022363330997904995,
+          "runtime_seconds": 0.010771699948236346,
           "score": 1.0,
           "seed": 26
         },
@@ -1959,7 +1959,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.020956778000254417,
+          "runtime_seconds": 0.015090800006873906,
           "score": 1.0,
           "seed": 27
         },
@@ -2029,7 +2029,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015253735000442248,
+          "runtime_seconds": 0.014293999993242323,
           "score": 1.0,
           "seed": 28
         },
@@ -2099,7 +2099,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.012345326998911332,
+          "runtime_seconds": 0.01704409997910261,
           "score": 1.0,
           "seed": 29
         },
@@ -2169,7 +2169,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.013101078999170568,
+          "runtime_seconds": 0.014722899999469519,
           "score": 1.0,
           "seed": 30
         },
@@ -2239,7 +2239,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014715508001245325,
+          "runtime_seconds": 0.012026799959130585,
           "score": 1.0,
           "seed": 31
         },
@@ -2309,7 +2309,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.022464236000814708,
+          "runtime_seconds": 0.01100389997009188,
           "score": 1.0,
           "seed": 32
         },
@@ -2379,7 +2379,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01927200600039214,
+          "runtime_seconds": 0.015235899947583675,
           "score": 1.0,
           "seed": 33
         },
@@ -2449,7 +2449,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014593735999369528,
+          "runtime_seconds": 0.022361099952831864,
           "score": 1.0,
           "seed": 34
         },
@@ -2519,7 +2519,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.018523841001297114,
+          "runtime_seconds": 0.03208680008538067,
           "score": 1.0,
           "seed": 35
         },
@@ -2589,7 +2589,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.018116347997420235,
+          "runtime_seconds": 0.022254699957557023,
           "score": 1.0,
           "seed": 36
         },
@@ -2659,7 +2659,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015797152002051007,
+          "runtime_seconds": 0.020378399989567697,
           "score": 1.0,
           "seed": 37
         },
@@ -2729,7 +2729,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014289093000115827,
+          "runtime_seconds": 0.013064199942164123,
           "score": 1.0,
           "seed": 38
         },
@@ -2799,7 +2799,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01476915400053258,
+          "runtime_seconds": 0.02071130007971078,
           "score": 1.0,
           "seed": 39
         },
@@ -2869,7 +2869,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.02321187399866176,
+          "runtime_seconds": 0.021835100022144616,
           "score": 1.0,
           "seed": 40
         },
@@ -2939,7 +2939,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.019662073002109537,
+          "runtime_seconds": 0.021044899942353368,
           "score": 1.0,
           "seed": 41
         },
@@ -3009,7 +3009,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.024673339001310524,
+          "runtime_seconds": 0.012540799914859235,
           "score": 1.0,
           "seed": 42
         },
@@ -3079,7 +3079,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014670788998046191,
+          "runtime_seconds": 0.012394799967296422,
           "score": 1.0,
           "seed": 43
         },
@@ -3149,7 +3149,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.015524761998676695,
+          "runtime_seconds": 0.016095799976028502,
           "score": 1.0,
           "seed": 44
         },
@@ -3219,7 +3219,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.018140954001864884,
+          "runtime_seconds": 0.01230920001398772,
           "score": 1.0,
           "seed": 45
         },
@@ -3289,7 +3289,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014502981000987347,
+          "runtime_seconds": 0.018187200068496168,
           "score": 1.0,
           "seed": 46
         },
@@ -3359,7 +3359,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014278560000093421,
+          "runtime_seconds": 0.013899200013838708,
           "score": 1.0,
           "seed": 47
         },
@@ -3429,7 +3429,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014134314998955233,
+          "runtime_seconds": 0.012963699991814792,
           "score": 1.0,
           "seed": 48
         },
@@ -3499,7 +3499,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011159383000631351,
+          "runtime_seconds": 0.01367690006736666,
           "score": 1.0,
           "seed": 49
         },
@@ -3569,7 +3569,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.012277583999093622,
+          "runtime_seconds": 0.021152099943719804,
           "score": 1.0,
           "seed": null
         },
@@ -3639,7 +3639,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0038159449977683835,
+          "runtime_seconds": 0.006147499894723296,
           "score": 1.0,
           "seed": null
         },
@@ -3709,7 +3709,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0038410660017689224,
+          "runtime_seconds": 0.005349499988369644,
           "score": 1.0,
           "seed": null
         },
@@ -3779,7 +3779,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011661084998195292,
+          "runtime_seconds": 0.018387599964626133,
           "score": 1.0,
           "seed": null
         },
@@ -3849,14 +3849,14 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.27738007999869296,
+          "runtime_seconds": 0.27673069993034005,
           "score": 1.0,
           "seed": null
         }
       ],
       "passed": true,
       "problem_id": "P11",
-      "status": "implemented"
+      "status": "verified"
     }
   ],
   "schema_version": 1,
@@ -3867,6 +3867,6 @@
     "registered_problems": 1,
     "required_verified_problems": 0,
     "total_cases": 55,
-    "verified_problems": 0
+    "verified_problems": 1
   }
 }

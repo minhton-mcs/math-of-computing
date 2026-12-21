@@ -108,12 +108,27 @@ The difference matched the two-step formula for all seeds. Bias correction norma
 
 The first generator let the bias fall below the checker tolerance on 10 of 50 regular tasks. We moved this limiting behavior into a named adversarial case and require a measurable bias on every regular instance.
 
-### Finding — Bias-corrected Adam also drifts to the wrong boundary on P11
+### Finding — Bias-corrected Adam also drifts to the wrong boundary on P11, while AMSGrad recovers the optimum
 
-- **Question and hypothesis:** P11 predicts that bias correction still allows Adam to drift to the wrong boundary on the periodic Reddi sequence.
-- **Contributing work:** WP B Adam and WP C AMSGrad. [Seed 0 experiment](../results/p11-experiment-seed-0.json), with the full configuration and 993 updates per method.
-- **Combined evidence:** Adam finished at (+1) with average regret 4.5052. AMSGrad finished at approximately (-0.9956) with average regret 0.0919. All four P11 invariants passed for the measured summary.
-- **Interpretation:** On this finite run, AMSGrad's running maximum keeps the denominator from shrinking between positive gradient spikes. The observed Adam behavior also occurs with bias correction under this configuration.
+- **Question and hypothesis:** Reddi et al. (2018) prove Adam fails on the periodic 1D sequence without bias correction and remark in Footnote 1 that debiasing does not fix the issue. Prediction made beforehand: WP B's bias-corrected `Adam` will still drift to the worst endpoint $x = +1$ with linear regret (both for $\beta_1 = 0$ and for practical momentum $\beta_1 = 0.9, \beta_2 = 0.99$), while WP C's original Reddi `AMSGrad` ($\hat{v}_t = \max(\hat{v}_{t-1}, v_t)$) converges toward $x^\star = -1$ with vanishing average regret.
+- **Contributing work:** P11 (WP C) using WP B's registered `adam`, WP C's registered `amsgrad` (`variant="reddi-original"`), and `reddi-online` via `OptimizationEnvironment` (`experiments/p11_reddi.py`). Reproducible outputs: [seed 0](../results/p11-experiment-seed-0.json), [seed 1](../results/p11-experiment-seed-1.json), [seed 2](../results/p11-experiment-seed-2.json), and [55-case checker run](../results/p11.json).
+- **Attempts and dead ends:**
+  - *Section 5 momentum horizon & early negative dip:* An initial Section 5 test ($\beta_1 = 0.9, \beta_2 = 0.99, C = 1010, b = 10, m = 101$, starting at $x_1 = 0$) used $\alpha = 0.5$ and $T = 5{,}050$ (50 cycles). Because the initial $+1010$ gradient pulls Adam down to $x = -1$ before the 100 steps of $-10$ reverse it, Adam had only climbed to $+0.570$ (unbiased) / $+0.415$ (bias-corrected) by step 5,050, failing a `> 0.9` drift threshold. Extending the horizon to $T = 20{,}200$ ($\alpha = 1.0$, 200 cycles) cleanly exposed full drift to $x = +1.0$ for both Adam variants while staying under $0.2\text{ s}$ runtime.
+  - *Step-1 debiasing cancellation coincidence:* When testing whether original Reddi AMSGrad differs from a bias-corrected variant at step 1 using $\beta_1 = 0.9, \beta_2 = 0.99$, both produced the identical step-1 iterate (`0.45`) despite a $100\times$ difference in $\hat{v}_1$ (`0.04` vs. `4.0`), because $(1 - \beta_1) = 0.1 = \sqrt{1 - \beta_2}$ cancels in the ratio. Separating the two conventions requires $\beta_1 \neq 1 - \sqrt{1 - \beta_2}$ (e.g., $\beta_2 = 0.999$) or multi-step traces.
+  - *Adding $\epsilon > 0$ does not rescue Adam:* In the Theorem 6 adversarial case ($\epsilon = 1.0$ inside $\sqrt{v_t + \epsilon}$, $C = 4$, $\beta_2 = 2 / ((1+C^2)C^2)$), Adam still remains pinned at $x_{3k+1} = +1$ while AMSGrad reaches $-1$.
+- **Combined evidence:**
+  - Multi-seed adapter comparison (`bias-corrected-adam-vs-reddi-amsgrad`, `eps = 1e-8`, $\alpha_t = \alpha / \sqrt{t}$):
+
+    | Run | $C$ | $T$ | Adam final $x$ | Adam min $x$ | Adam avg regret | AMSGrad final $x$ | AMSGrad avg regret |
+    | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+    | [Seed 0](../results/p11-experiment-seed-0.json) | 8.733 | 993 | $+1.0000$ | $+0.3960$ | 4.5052 | $-0.9956$ | 0.0919 |
+    | [Seed 1](../results/p11-experiment-seed-1.json) | 7.606 | 909 | $+1.0000$ | $+0.1273$ | 3.7629 | $-0.9923$ | 0.0716 |
+    | [Seed 2](../results/p11-experiment-seed-2.json) | 5.355 | 1023 | $+1.0000$ | $+0.3911$ | 2.2531 | $-0.9928$ | 0.0657 |
+    | Sec. 5 ($\beta_1=0.9, \beta_2=0.99$) | 1010 | 20200 | $+1.0000$ | $-1.0000$ | 0.6230 | $-0.6700$ | 0.5208 |
+
+  - All 50 regular Theorem 1 seeds and all 5 adversarial cases pass in [results/p11.json](../results/p11.json) (`score = 1.0`), with AMSGrad cutting average regret by $34\times$–$52\times$ on seeds 0–2.
+- **Interpretation:** Because $(1 - \beta_2^t) \to 1$ exponentially fast while the periodic counterexample repeats indefinitely, bias correction affects only early transient steps and cannot restore $\Gamma_{t+1} = \sqrt{V_{t+1}}/\alpha_{t+1} - \sqrt{V_t}/\alpha_t \succeq 0$. AMSGrad's running maximum $\hat{v}_t$ prevents the denominator from collapsing during the $-1$ steps, keeping net cycle drift strictly negative whenever $C > 2$.
+- **Project impact:** P11 explicitly names algorithm conventions (`reddi-original`, `reddi-theorem6-eps-inside`, `bias-corrected-adam-vs-reddi-amsgrad`), keeps `AMSGrad(variant="reddi-original")` as the anchor default, tests both zero and nonzero $\beta_1$ through WP B's registered `Adam`, and checks the $C = 2$ degenerate and $C < 2$ reversed-optimum boundaries so the checker cannot be fooled by hardcoding $x^\star = -1$.
 
 ### Finding — Optimizer Arena comparisons on Rosenbrock and the MLP
 
