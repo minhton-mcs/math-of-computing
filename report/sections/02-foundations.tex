@@ -173,9 +173,91 @@ and differentiates the gradient in a given direction to obtain
 Hessian--vector products \cite[\S2]{pearlmutter1994}.
 \draftprompt{Give the half mean squared error and the tanh derivatives.}
 \subsubsection{Logistic regression}
-The objective is the mean negative log-likelihood of a binary logistic model
-\cite[\S7.1.1, Eq.~(7.3)]{boyd2004}.
-\draftprompt{State the binary cross-entropy, sigmoid residual and the scaling challenge.}
+Logistic regression models the probability that a sample belongs to class
+$1$ given its features, written $p_i=\Pr(y_i=1\mid x_i)$
+\cite[\S7.1.1, Eq.~(7.3)]{boyd2004}. Here $x_i\in\mathbb{R}^d$ is the
+column vector of features for sample $i$, and $y_i\in\{0,1\}$ is its
+observed label.
+
+The feature matrix $X\in\mathbb{R}^{n\times d}$ stores $n$ samples as
+rows and $d$ features as columns. If $X_i$ is the $i$th row of $X$, then
+$x_i=X_i^\top$.
+With weights $w\in\mathbb{R}^d$ and intercept $b\in\mathbb{R}$, we compute
+the vector $z$ of logits, one per sample. Applying the sigmoid to each
+logit $z_i$ gives the class-$1$ probability $p_i$.
+\begin{equation}
+  z=Xw+b\mathbf{1}_n\in\mathbb{R}^n,\qquad
+  p_i=\Pr(y_i=1\mid x_i)=\sigma(z_i)=\frac{1}{1+e^{-z_i}}.
+  \label{eq:logistic-forward}
+\end{equation}
+We set a probability threshold $\tau$ to assign a class. We predict class
+$1$ if $p_i\geq\tau$ and class $0$ otherwise. The default threshold is
+$\tau=0.5$. Figure~\ref{fig:logistic-synthetic} illustrates the resulting
+linear decision boundary for two features.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics{assets/logistic-synthetic.pdf}
+  \caption{Binary classification with a linear decision boundary (dashed line).}
+  \label{fig:logistic-synthetic}
+\end{figure}
+
+\paragraph{Binary cross-entropy.}
+Training aims to maximize the probability assigned to the observed label.
+The logarithm preserves this ordering, and the minus sign turns
+maximizing the log probability into minimizing a loss. Since the log of
+a probability in $(0,1]$ is nonpositive, its negative is nonnegative.
+
+Entropy $H(P)$ measures the average negative log probability of labels
+under their own distribution $P$. It is positive when both labels have
+positive probability. Cross-entropy $H(P,Q)$ averages over the same labels
+using the probabilities assigned by the model $Q$.
+\begin{align*}
+  H(P)&=-\sum_{y\in\{0,1\}} P(y)\log P(y), &
+  H(P,Q)&=-\sum_{y\in\{0,1\}} P(y)\log Q(y).
+\end{align*}
+We use the convention $0\log 0=0$. For sample $i$, the observed label gives
+$P_i(1)=y_i$ and $P_i(0)=1-y_i$, while the model assigns $Q_i(1)=p_i$ and
+$Q_i(0)=1-p_i$. Therefore, only the observed label contributes to the
+cross-entropy, giving the loss $\ell_i=H(P_i,Q_i)=-\log Q_i(y_i)$.
+Averaging this loss over the samples gives the training objective $L$.
+\begin{equation}
+  \ell_i=-y_i\log p_i-(1-y_i)\log(1-p_i),\qquad
+  L(w,b)=\frac{1}{n}\sum_{i=1}^{n}\ell_i.
+  \label{eq:logistic-loss}
+\end{equation}
+The implementation evaluates $\ell_i$ as
+$\operatorname{logaddexp}(0,(1-2y_i)z_i)$ to avoid taking logs of
+probabilities rounded to $0$ or $1$.
+
+\paragraph{Gradient.}
+Differentiate the cross-entropy with respect to $p_i$ and the sigmoid with
+respect to $z_i$.
+\begin{align*}
+  \frac{\partial\ell_i}{\partial p_i}
+    &=-\frac{y_i}{p_i}+\frac{1-y_i}{1-p_i},\\
+  \frac{\partial p_i}{\partial z_i}
+    &=\frac{e^{-z_i}}{(1+e^{-z_i})^2}=p_i(1-p_i).
+\end{align*}
+The chain rule then gives the probability residual.
+\begin{align*}
+  \frac{\partial\ell_i}{\partial z_i}
+    &=\left(-\frac{y_i}{p_i}+\frac{1-y_i}{1-p_i}\right)p_i(1-p_i)\\
+    &=-y_i(1-p_i)+(1-y_i)p_i=p_i-y_i.
+\end{align*}
+Because $z_i=x_i^\top w+b$, we have $\nabla_w z_i=x_i$ and
+$\partial z_i/\partial b=1$. Applying the chain rule to each parameter
+and averaging over the samples gives
+\begin{equation}
+  \nabla_w L=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)x_i
+    =\frac{1}{n}X^\top(p-y),\qquad
+  \frac{\partial L}{\partial b}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i).
+  \label{eq:logistic-gradient}
+\end{equation}
+The Arena packs these derivatives into a vector of length $d+1$, with
+the intercept derivative last. Each weight derivative scales the residual
+by its feature values, so features at different scales can produce
+large differences in gradient magnitude across coordinates.
 \subsubsection{Reddi online problem}
 The periodic linear losses on $[-1,1]$ are based on Reddi, Kale and Kumar's
 counterexample and synthetic comparison \cite[Appendix~A and \S5]{reddi2018}.
