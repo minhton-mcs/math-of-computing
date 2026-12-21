@@ -65,9 +65,9 @@ Nguyễn Thế Quang · WP C · AMSGrad and P11 (Slide 1/3 · ~40 s)
 class: rmsprop-slide rmsprop-setting ams-slide
 ---
 
-# Setting · P11 on Reddi’s sequence
+# Problem: Adam non-convergence
 
-On $\mathcal{F}=[-1,1]$, a 3-step linear loss ($C>2$) has cycle loss $(C-2)x$, so **$x^\star=-1$**:
+On $\mathcal{F}=[-1,1]$, Reddi’s 3-step linear loss ($C>2$) has cycle loss $(C-2)x$, so **$x^\star=-1$**:
 
 $$f_t(x)=\begin{cases} Cx, & t\bmod 3=1, \\ -x, & \text{otherwise}, \end{cases} \qquad \beta_1=0,\quad \beta_2=\frac{1}{1+C^2},\quad \alpha_t=\frac{\alpha}{\sqrt{t}}$$
 
@@ -144,7 +144,7 @@ Seed-0 trajectories (left) and 3-seed average regret (right) comparing WP B’s 
 
 **Conclusion**
 
-AMSGrad cuts average regret **34–52×**; with $\beta_1=0.9,\beta_2=0.99$ Adam still drifts to $+1$ (AMSGrad $-0.67$). **P11 checker: 55/55 passed.**
+AMSGrad cuts average regret **34–52×**; with $\beta_1=0.9,\beta_2=0.99$ Adam still drifts to $+1$ (AMSGrad $-0.67$). **Adam non-convergence checker · 55/55 passed.**
 
 </div>
 

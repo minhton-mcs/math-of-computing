@@ -9,7 +9,7 @@ On $f(x)=\tfrac12 x^\top Hx$, $H=\operatorname{diag}(1,20)$, gradient descent (G
 <div class="rms-results">
 <div>
 <GdZigzagContours />
-<span class="evidence-source">Nguyễn Đức Lộc · P01 · η = 2/21 from (1, 0.2)</span>
+<span class="evidence-source">Problem: GD on a quadratic · η = 2/21 from (1, 0.2)</span>
 </div>
 <div>
 
@@ -41,7 +41,7 @@ Nguyễn Đức Lộc · P01 · Quadratic model
 -->
 
 ---
-class: rmsprop-slide rmsprop-results quad-slide
+class: rmsprop-slide rmsprop-results quad-slide quad-threshold
 ---
 
 # When does a step become too large?
@@ -51,7 +51,7 @@ Along the steepest direction, each step multiplies the error by $1-20\eta$.
 <div class="rms-results">
 <div>
 <StepSizeSignedError />
-<span class="evidence-source">Nguyễn Đức Lộc · P03 and P04 · L = 20</span>
+<span class="evidence-source">Problem: Divergence threshold · Problem: Monotone decrease · L = 20</span>
 </div>
 <div>
 
@@ -64,7 +64,7 @@ Along the steepest direction, each step multiplies the error by $1-20\eta$.
 </div>
 </div>
 
-<p class="quad-takeaway">P04 guarantees f(x<sub>k</sub>) − f(x<sub>k+1</sub>) ≥ (η/2)‖∇f(x<sub>k</sub>)‖² for 0 &lt; η ≤ 1/L = 0.05.</p>
+<p class="quad-takeaway">The monotone decrease bound guarantees f(x<sub>k</sub>) − f(x<sub>k+1</sub>) ≥ (η/2)‖∇f(x<sub>k</sub>)‖² for 0 &lt; η ≤ 1/L = 0.05.</p>
 
 <!--
 Nguyễn Đức Lộc · P03 and P04 · Stability and sufficient decrease
@@ -85,7 +85,7 @@ Heavy-ball adds a fraction of the last step. Nesterov uses a look-ahead gradient
 <div class="rms-results">
 <div>
 <HeavyBallLoss />
-<span class="evidence-source">Nguyễn Đức Lộc · P02 · seed 0 · μ = 1, L = 100</span>
+<span class="evidence-source">Problem: Optimal heavy-ball · seed 0 · μ = 1, L = 100</span>
 </div>
 <div>
 

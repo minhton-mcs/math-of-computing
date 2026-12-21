@@ -1,7 +1,3 @@
----
-speaker: E
----
-
 # SGD uses a sampled gradient
 
 We use a quadratic bowl: its true slope $Hx$ is known, so the noise floor can be computed exactly and checked. Near any minimum, a real loss looks like a bowl.
@@ -33,10 +29,8 @@ Speaker E · about 1:30
 -->
 
 ---
-speaker: E
----
 
-# Setting · P19 asks for the stationary covariance
+# Problem: SGD stationary covariance
 
 **How high is the noise floor?** The fixed point of the recursion: the pull shrinks the cloud exactly as much as the kick grows it. Unique when every $|1-\eta\lambda_i|<1$, so the pull shrinks in every direction.
 
@@ -58,8 +52,6 @@ Speaker E · about 1:30
 -->
 
 ---
-speaker: E
----
 
 # Results · The finite step raises the noise floor
 
@@ -70,11 +62,11 @@ $H=\operatorname{diag}(1,3)$, $C=\begin{bmatrix}1&0.4\\0.4&1\end{bmatrix}$, $\et
 | Slow, $\lambda=1$ | 0.4 | 0.100 | **0.125** | 0.123–0.127 |
 | Fast, $\lambda=3$ | 1.2 | 0.033 | **0.083** | 0.082–0.084 |
 
-> **Answer to P19** · Noise floor here: **0.125** (slow) and **0.083** (fast). In general, a cloud centred at the minimum, with covariance given by the discrete Lyapunov equation. It grows with $\eta$, shrinks with $B$, and blows up as any $\eta\lambda_i\to 0$ or $2$.
+> **Stationary covariance** · Noise floor here: **0.125** (slow) and **0.083** (fast). In general, a cloud centred at the minimum, with covariance given by the discrete Lyapunov equation. It grows with $\eta$, shrinks with $B$, and blows up as any $\eta\lambda_i\to 0$ or $2$.
 
 Whole-matrix error: Lyapunov **0.5–1.5%**, small-step **36–37%**.
 
-**P19 checker · 54/54 cases passed** (50 seeded + 4 adversarial). Under Cauchy noise the running second moment never settles.
+**SGD stationary covariance checker · 54/54 cases passed** (50 seeded + 4 adversarial). Under Cauchy noise the running second moment never settles.
 
 <span class="evidence-source">Arena seeds 0–2 · 20,000 updates · first 200 discarded · relative Frobenius error.</span>
 

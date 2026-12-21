@@ -191,7 +191,7 @@ Tôn Thất Nhật Minh · adaptive optimizers.
 class: adaptive-slide adaptive-problem
 ---
 
-# P06 · Adam bias correction
+# Problem: Adam bias correction
 
 <div class="adam-recap">
 
@@ -302,7 +302,7 @@ class: adaptive-slide adaptive-results
 
 # Results and discovery log
 
-**P06 checker** · Accepted 54/54 reference answers and rejected 100/100 incorrect answers.
+**Adam bias correction checker** · Accepted 54/54 reference answers and rejected 100/100 incorrect answers.
 
 <div class="adaptive-results-grid">
 <div>

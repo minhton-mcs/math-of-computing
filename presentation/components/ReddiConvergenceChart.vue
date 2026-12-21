@@ -54,7 +54,7 @@ const yTicks = [-1, -0.5, 0, 0.5, 1]
     class="eos-chart"
     :viewBox="`0 0 ${W} ${H}`"
     role="img"
-    aria-label="Iterate x_t over the first 120 steps (40 cycles) of P11 seed 0. Bias-corrected Adam dips briefly on each spike and immediately rebounds to the worst boundary x = +1. AMSGrad moves steadily downward, hitting the true optimum x* = -1 at step 37 and staying near -1."
+    aria-label="Iterate x_t over the first 120 steps (40 cycles) of Reddi’s sequence, seed 0. Bias-corrected Adam dips briefly on each spike and immediately rebounds to the worst boundary x = +1. AMSGrad moves steadily downward, hitting the true optimum x* = -1 at step 37 and staying near -1."
   >
     <defs>
       <clipPath id="reddi-plot"><rect :x="L" :y="T" :width="pw" :height="ph" /></clipPath>

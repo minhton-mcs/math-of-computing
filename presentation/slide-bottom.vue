@@ -4,19 +4,23 @@ import { computed } from 'vue'
 
 const { $frontmatter, $page, $nav } = useSlideContext()
 
-const hidden = computed(() => ['cover', 'section', 'end'].includes($frontmatter.layout))
+const showDeckDetails = computed(() => !['cover', 'section', 'end'].includes($frontmatter.layout))
 const pad = (n: number) => String(n).padStart(2, '0')
 </script>
 
 <template>
-  <footer v-if="!hidden" class="mc-footer">
+  <footer v-if="$frontmatter.speaker || showDeckDetails" class="mc-footer">
     <div class="mc-footer__left">
-      <span v-if="$frontmatter.tag" class="mc-footer__chip">{{ $frontmatter.tag }}</span>
-      <span>Optimizer Arena</span>
-      <span>·</span>
-      <span>Math of Computing</span>
+      <span v-if="$frontmatter.speaker">{{ $frontmatter.speaker }}</span>
+      <template v-if="showDeckDetails">
+        <span v-if="$frontmatter.speaker">·</span>
+        <span v-if="$frontmatter.tag" class="mc-footer__chip">{{ $frontmatter.tag }}</span>
+        <span>Optimizer Arena</span>
+        <span>·</span>
+        <span>Math of Computing</span>
+      </template>
     </div>
-    <div>{{ pad($page) }} / {{ pad($nav.total) }}</div>
+    <div v-if="showDeckDetails">{{ pad($page) }} / {{ pad($nav.total) }}</div>
   </footer>
 </template>
 

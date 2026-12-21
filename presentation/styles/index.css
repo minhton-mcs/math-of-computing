@@ -974,16 +974,6 @@
   text-align: left;
 }
 
-.chain-step + .chain-step::before {
-  content: '↓';
-  position: absolute;
-  top: -0.62rem;
-  left: -0.62rem;
-  color: var(--mc-gold-700);
-  font-size: var(--mc-type-note);
-  line-height: 1;
-}
-
 .formula-row {
   display: grid;
   grid-template-columns: 6.2rem minmax(0, 1fr);
@@ -1438,6 +1428,11 @@
   margin-top: 0.6rem;
   color: var(--mc-green-900);
   font-weight: 700;
+}
+
+.quad-threshold .evidence-source,
+.quad-threshold .quad-takeaway {
+  font-size: 15px;
 }
 
 .quad-slide .quad-rates {

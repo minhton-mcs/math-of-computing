@@ -66,7 +66,7 @@ Phạm Việt Hoàng · RMSProp and P17 · 7:05–7:35
 class: rmsprop-slide rmsprop-setting
 ---
 
-# Setting · P17 on a tanh network
+# Problem: Edge of stability
 
 We train a tanh network of width four (8 parameters) on 33 samples of $y=\sin(3x)$, using full-batch steps. At every checkpoint we measure one number, the ratio $r$:
 

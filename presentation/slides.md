@@ -46,35 +46,43 @@ Today we start with gradient descent and introduce widely used momentum and adap
 
 ---
 src: ./sections/02-gradient-update.md
+speaker: Tôn Thất Nhật Minh
 ---
 
 ---
 src: ./sections/03-workload-distribution.md
+speaker: Tôn Thất Nhật Minh
 ---
 
 ---
 src: ./sections/03-classical-p01-p04.md
+speaker: Nguyễn Đức Lộc
 ---
 
 ---
 src: ./sections/03-sgd.md
 class: sgd-slide
+speaker: Lê Vũ Thanh Trúc
 ---
 
 ---
 src: ./sections/04-rmsprop-p17.md
+speaker: Phạm Việt Hoàng
 ---
 
 ---
 src: ./sections/05-adaptive-p06.md
+speaker: Tôn Thất Nhật Minh
 ---
 
 ---
 src: ./sections/06-amsgrad-p11.md
+speaker: Nguyễn Thế Quang
 ---
 
 ---
 src: ./sections/06-optimizer-recap.md
+speaker: Tôn Thất Nhật Minh
 ---
 
 ---
