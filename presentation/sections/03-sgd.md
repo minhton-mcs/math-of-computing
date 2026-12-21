@@ -70,7 +70,7 @@ $H=\operatorname{diag}(1,3)$, $C=\begin{bmatrix}1&0.4\\0.4&1\end{bmatrix}$, $\et
 | Slow, $\lambda=1$ | 0.4 | 0.100 | **0.125** | 0.123–0.127 |
 | Fast, $\lambda=3$ | 1.2 | 0.033 | **0.083** | 0.082–0.084 |
 
-> **Answer to P19** · Noise floor here: **0.125** (slow) and **0.083** (fast). In general, a cloud centred at the minimum, with covariance given by the discrete Lyapunov equation. In a noisy mode, variance grows as $\eta\lambda_i\to2$, or as $\lambda_i\to0$ at fixed $\eta$.
+> **P19 noise floor** · Variance is **0.125** in the slow mode and **0.083** in the fast mode.
 
 Whole-matrix error: Lyapunov **0.5–1.5%**, small-step **36–37%**.
 
@@ -82,7 +82,7 @@ Whole-matrix error: Lyapunov **0.5–1.5%**, small-step **36–37%**.
 Speaker E · about 40 s
 - Test bowl: H = diag(1, 3), step 0.4, batch 2.
 - Read the fast row: small-step theory predicts 0.033, the exact variance is 0.083, 2.5 times larger: exactly 2/0.8 from the previous slide. Slow mode: only 1.25 (0.100 → 0.125). The bigger ηλ, the more small-step theory under-predicts.
-- Answer box: "So, how high is the noise floor? For our bowl, 0.125 and 0.083." Then read the general answer.
+- The discrete Lyapunov equation gives variances of 0.125 and 0.083 here. With nonzero noise in the mode, variance diverges as ηλ → 2 or as λ → 0 at fixed η.
 - Lyapunov is within 0.5–1.5% (sampling error); small-step is off by 36–37%, so it makes SGD look more precise than it is. To lower the real floor: smaller step or bigger batch.
 - Checker: 54/54. Cauchy: the second moment never settles (seed 0: 10 → 515 → 3,327 → 1,949 → 19,010), so the checker expects a classification, not a number.
 - Handoff to D: "SGD changes the gradient that goes into the update. RMSProp changes how each coordinate uses that gradient. Over to D."

@@ -20,8 +20,7 @@ x_{t+1} &= \Pi_{\mathcal{F}}\!\left(x_t - \alpha_t\,\frac{m_t}{\sqrt{\hat{v}_t}+
 \end{aligned}
 $$
 
-- **One new line:** $\hat{v}_t = \max(\hat{v}_{t-1}, v_t)$ retains past spikes (Reddi et al., 2018, Alg. 2).
-- On $\mathcal{F}=[-1,1]$, $\Pi_{\mathcal{F}}$ clips each step into the interval.
+$\hat{v}_t$ retains the largest second moment so far. $\Pi_{\mathcal{F}}$ clips the step to $[-1,1]$.
 
 </div>
 <div>
@@ -117,7 +116,7 @@ class: rmsprop-slide rmsprop-results
 
 # Results · AMSGrad fixes Adam
 
-Seed-0 trajectories (left) and 3-seed average regret (right) comparing WP B’s bias-corrected **Adam** and WP C’s **AMSGrad**.
+Seed-0 iterates and average regret across three seeds.
 
 <div class="rms-results">
 <div>
@@ -125,11 +124,6 @@ Seed-0 trajectories (left) and 3-seed average regret (right) comparing WP B’s 
 <span class="evidence-source">Seed 0 · C = 8.73 · α = 0.604 · ε = 10⁻⁸ · Adam vs. AMSGrad</span>
 </div>
 <div>
-
-<ul class="rms-swatches">
-<li style="--c: #c27c00"><b>Adam</b> · rebounds to +1.00 every cycle (min +0.40).</li>
-<li style="--c: #00875f"><b>AMSGrad</b> · hits −1 at step 37, ends at −0.996.</li>
-</ul>
 
 <table class="ams-table">
 <thead><tr><th>Seed</th><th>C</th><th>Adam Rₜ/T</th><th>AMSGrad Rₜ/T</th></tr></thead>
@@ -142,9 +136,7 @@ Seed-0 trajectories (left) and 3-seed average regret (right) comparing WP B’s 
 
 <div class="rms-panel rms-conclusion">
 
-**Conclusion**
-
-AMSGrad cuts average regret **34–53×**; with $\beta_1=0.9,\beta_2=0.99$ Adam still drifts to $+1$ (AMSGrad $-0.67$). **P11 checker: 55/55 passed.**
+AMSGrad cuts average regret **34–53×** across these runs. **P11 checker: 55/55 passed.**
 
 </div>
 
