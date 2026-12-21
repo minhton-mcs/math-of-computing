@@ -52,7 +52,7 @@ P11 is verified across 50 regular cases and five adversarial cases. The experime
 - Course requirements, revised scope, work packages, and deliverables. [Project specification](docs/PROJECT_SPEC.md) · [Lecturer brief](docs/Capstone_Project_Topics.pdf)
 - Required anchors and four optional extensions with registered checkers, with ownership, dependencies and worked solutions. [Problem registry](PROBLEMS.md) · [Problem template](docs/PROBLEM_TEMPLATE.md)
 - Implementation and verification. [Shared interfaces](docs/INTERFACES.md) · [Optimizers](src/math_of_computing/optimizers/README.md) · [Landscapes](src/math_of_computing/landscapes/README.md) · [Verification](src/math_of_computing/verification/README.md)
-- Shared evidence and final deliverables. [Discovery log](docs/DISCOVERY_LOG.md) · [Results](results/) · [Report](report/) · [Presentation](presentation/)
+- Shared evidence and final deliverables. [Discovery log](docs/DISCOVERY_LOG.md) · [Results](results/) · [Report](report/) · [Presentation](presentation/) ([live deck](https://minhton-mcs.github.io/math-of-computing/))
 
 Implement adapters in the corresponding package under `src/math_of_computing` and add targeted tests under `tests`. Each runnable adapter registers once in its own module. See the [contributor rules and problem completion gate](AGENTS.md).
 

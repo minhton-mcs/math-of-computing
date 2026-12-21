@@ -44,3 +44,9 @@ npm run dev
 Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the member slides in `sections/05-member-sections.md`, the SGD slides in `sections/03-sgd.md`, the RMSProp and P17 slides in `sections/04-rmsprop-p17.md`, the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`, and the AMSGrad and P11 slides in `sections/06-amsgrad-p11.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
 
 Run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf`. If the browser is missing, run `npx playwright-chromium install chromium` and retry. Run `npm run build` to generate the static deck in `dist/`.
+
+## Hosted deck
+
+The deck is published at <https://minhton-mcs.github.io/math-of-computing/>, and the presenter view is at `/presenter`. The [deploy workflow](../.github/workflows/deploy-slides.yml) runs on every push to `master` that changes `presentation/`. It installs dependencies with Node.js 22, builds with `slidev build --base /math-of-computing/` so asset URLs include the repository path, and deploys `dist/` to GitHub Pages. To redeploy without a change, run **Deploy slides** from the repository's Actions tab. Only committed and pushed slides appear online; `dist/` stays untracked.
+
+To present, prefer `npm run dev` on your own laptop with `http://localhost:3030/presenter` on your screen, and keep the exported PDF as an offline fallback.
