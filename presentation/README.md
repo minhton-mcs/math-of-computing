@@ -51,4 +51,6 @@ Run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf
 
 The deck is published at <https://minhton-mcs.github.io/math-of-computing/>, and the presenter view is at `/presenter`. The [deploy workflow](../.github/workflows/deploy-slides.yml) runs on every push to `master` that changes `presentation/`. It installs dependencies with Node.js 22, builds with `slidev build --base /math-of-computing/` so asset URLs include the repository path, and deploys `dist/` to GitHub Pages. To redeploy without a change, run **Deploy slides** from the repository's Actions tab. Only committed and pushed slides appear online; `dist/` stays untracked.
 
+A stopwatch in the top-right corner of every slide counts up from 0:00. Click the time to start or pause it and the arrow to reset it. [`global-top.vue`](global-top.vue) defines it on Slidev's shared timer state, so it matches the presenter-view timer and keeps running when you change slides. It is hidden in the PDF export.
+
 To present, prefer `npm run dev` on your own laptop with `http://localhost:3030/presenter` on your screen, and keep the exported PDF as an offline fallback.
