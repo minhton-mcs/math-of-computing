@@ -32,9 +32,11 @@ Run `uv run pytest tests/unit/test_environment.py tests/integration/test_p17_exp
 To check P11 and log an Adam versus AMSGrad experiment, run
 
 ```bash
-uv run pytest tests/integration/test_p11_prototype.py
+uv run pytest tests/unit/test_amsgrad.py tests/unit/test_reddi_online.py tests/integration/test_p11_prototype.py
 uv run math-check --problem P11 --output results/p11.json
-uv run math-experiment --problem P11 --seed 0 --output results/p11-experiment-seed-0.json
+for seed in 0 1 2; do
+  uv run math-experiment --problem P11 --seed "$seed" --output "results/p11-experiment-seed-$seed.json"
+done
 ```
 
 The checker covers 50 regular cases and five adversarial cases. The experiment JSON records the two optimizer trajectories, online losses, regret, configuration, budgets, runtime, and the independent check of the resulting metrics. Use a different output path for each seed.
