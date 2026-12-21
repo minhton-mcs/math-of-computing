@@ -21,9 +21,11 @@ A 15-minute Slidev presentation for the Mathematics of Computing capstone. The o
 | 15 · P06 · Adam bias correction | Restate the Adam update, then give the hypothesis, the worked solution, the two invariants, and the four adversarial cases. |
 | 16 · Target · Binary logistic regression | Define the prediction, derive the cross-entropy loss and its gradient, and give the exact minimum. |
 | 17 · Results and discovery log | Compare the checker and the logistic experiment with the P06 prediction. |
-| 18 · Nguyễn Thế Quang | AMSGrad and the Adam baseline on Reddi’s online counterexample. |
-| 19 · The full optimizer mindmap | Read each limitation on an arrow and the corresponding change inside the next optimizer box. |
-| 20 · Thank you for your attention | Invite questions alongside an illustration of steps toward an objective minimum. |
+| 18 · AMSGrad · Max second moment | Nguyễn Thế Quang: show why Adam’s exponential average can violate $\Gamma_{t+1}\succeq 0$ and how AMSGrad’s running maximum $\hat{v}_t$ restores $O(\sqrt{T})$ regret. |
+| 19 · Setting · P11 on Reddi’s sequence | State Reddi’s 3-step linear counterexample ($x^\star=-1$), explain why Adam gets pinned at $+1$, and highlight the checker invariants plus the $C\le 2$ and Theorem 6 ($\epsilon>0$) edge cases. |
+| 20 · Results · AMSGrad fixes Adam | Chart seed-0 iterate trajectories for WP B’s bias-corrected Adam vs. WP C’s AMSGrad, summarize 3-seed average regret (34–52× reduction), and confirm the 55/55 P11 checker and Section 5 momentum check. |
+| 21 · The full optimizer mindmap | Read each limitation on an arrow and the corresponding change inside the next optimizer box. |
+| 22 · Thank you for your attention | Invite questions alongside an illustration of steps toward an objective minimum. |
 
 The [capstone brief](../docs/Capstone_Project_Topics.pdf), [project specification](../docs/PROJECT_SPEC.md), [shared interfaces](../docs/INTERFACES.md), and [problem registry](../PROBLEMS.md) define the team’s eight-anchor scope and presentation topics. Use the [discovery log](../docs/DISCOVERY_LOG.md) and linked results when preparing member evidence.
 
@@ -39,6 +41,6 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the member slides in `sections/05-member-sections.md`, the SGD slides in `sections/03-sgd.md`, the RMSProp and P17 slides in `sections/04-rmsprop-p17.md`, and the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
+Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the member slides in `sections/05-member-sections.md`, the SGD slides in `sections/03-sgd.md`, the RMSProp and P17 slides in `sections/04-rmsprop-p17.md`, the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`, and the AMSGrad and P11 slides in `sections/06-amsgrad-p11.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
 
 Run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf`. If the browser is missing, run `npx playwright-chromium install chromium` and retry. Run `npm run build` to generate the static deck in `dist/`.
