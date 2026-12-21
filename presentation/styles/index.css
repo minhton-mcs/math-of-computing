@@ -1374,3 +1374,89 @@
 .ams-slide .ams-table td:first-child {
   text-align: left;
 }
+
+/* ---------- Classical methods on the quadratic (P01–P04) ---------- */
+.quad-contour {
+  stroke: var(--mc-green-700);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+
+.quad-path {
+  stroke: var(--mc-gold-700);
+  stroke-width: 1.8;
+}
+
+.quad-point {
+  fill: var(--mc-gold-700);
+}
+
+.quad-min {
+  fill: var(--mc-ink);
+}
+
+.quad-stable,
+.quad-edge,
+.quad-unstable {
+  stroke-width: 2;
+}
+
+.quad-stable { stroke: var(--mc-green-700); fill: var(--mc-green-700); }
+.quad-edge { stroke: var(--mc-step-700); fill: var(--mc-step-700); }
+.quad-unstable { stroke: #c27c00; fill: #c27c00; }
+
+.quad-stable path,
+.quad-edge path,
+.quad-unstable path,
+.quad-stable line,
+.quad-edge line,
+.quad-unstable line {
+  fill: none;
+}
+
+.eos-chart .quad-stable text,
+.eos-chart .quad-edge text,
+.eos-chart .quad-unstable text {
+  fill: var(--mc-ink);
+}
+
+.quad-gd-line {
+  stroke: var(--mc-green-700);
+  stroke-width: 2.5;
+}
+
+.quad-hb-line {
+  stroke: #c27c00;
+  stroke-width: 2.5;
+}
+
+.quad-slide .rms-panel p:first-child {
+  margin-top: 0;
+}
+
+.quad-slide .quad-takeaway {
+  margin-top: 0.6rem;
+  color: var(--mc-green-900);
+  font-weight: 700;
+}
+
+.quad-slide .quad-rates {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.4rem;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.quad-slide .quad-rates p {
+  margin: 0.1rem 0;
+  white-space: nowrap;
+}
+
+.quad-slide ul.rms-swatches > li {
+  margin: 0.5rem 0;
+  font-size: var(--mc-type-body);
+}
+
+.quad-slide .rms-results .katex {
+  white-space: nowrap;
+}
