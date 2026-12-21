@@ -1085,3 +1085,216 @@
 .adaptive-landscape .adaptive-split {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }
+
+/* ---------- RMSProp update, P17 setting, and results ---------- */
+.slidev-layout.rmsprop-slide {
+  padding-top: 1.5rem;
+  line-height: 1.3;
+}
+
+.rmsprop-slide h1 {
+  margin-bottom: 0.6rem;
+}
+
+.rmsprop-slide h1::after {
+  margin-top: 0.4rem;
+}
+
+.rmsprop-slide h1 + p {
+  max-width: none;
+  margin-bottom: 0.6rem;
+}
+
+.rmsprop-slide p {
+  margin: 0.35rem 0;
+}
+
+.rmsprop-slide strong {
+  color: var(--mc-green-900);
+}
+
+.rmsprop-slide ul {
+  margin: 0.25rem 0;
+}
+
+.rmsprop-slide li {
+  margin: 0.2rem 0;
+  font-size: var(--mc-type-note);
+  line-height: 1.3;
+}
+
+.rmsprop-slide .katex-display {
+  margin: 0.3rem 0;
+  padding: 0;
+}
+
+.rms-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.rms-panel {
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid var(--mc-green-700);
+  border-radius: 5px 12px 12px 5px;
+  background: var(--mc-green-50);
+}
+
+.rmsprop-update .rms-panel .katex-display {
+  text-align: left;
+}
+
+.rmsprop-update .rms-panel .katex-display > .katex {
+  text-align: left;
+}
+
+.rmsprop-update .chain {
+  margin-top: 0.45rem;
+}
+
+.rmsprop-setting .katex-display {
+  margin: 0 0 0.4rem;
+}
+
+.rms-split-wide {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.rmsprop-setting .rms-panel {
+  padding: 0.35rem 0.9rem;
+}
+
+.rmsprop-setting .rms-traps {
+  margin-top: 0.5rem;
+}
+
+.rms-traps {
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.85rem;
+  border-left: 3px solid var(--mc-gold-500);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--mc-gold-50);
+  font-size: var(--mc-type-note);
+}
+
+.rms-traps p {
+  margin: 0;
+}
+
+.rmsprop-setting .evidence-source {
+  margin-top: 0.45rem;
+}
+
+.rms-results {
+  display: grid;
+  grid-template-columns: 500px minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+}
+
+.rms-results .evidence-source {
+  margin-top: 0.2rem;
+}
+
+.rms-results > div > p:first-child {
+  margin-top: 0;
+}
+
+.rms-results ul.rms-swatches > li {
+  margin: 0.1rem 0;
+}
+
+.rms-conclusion {
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.9rem;
+}
+
+.rms-conclusion p {
+  margin: 0.15rem 0;
+}
+
+.rms-conclusion p + p {
+  font-size: var(--mc-type-note);
+}
+
+.rms-conclusion .katex {
+  white-space: nowrap;
+}
+
+
+.rmsprop-slide ul.rms-swatches {
+  padding-left: 0;
+  margin: 0.25rem 0 0.6rem;
+}
+
+.rmsprop-slide ul.rms-swatches > li {
+  padding-left: 2.1rem;
+}
+
+.rmsprop-slide ul.rms-swatches > li::before {
+  left: 0;
+  top: 0.6em;
+  width: 1.5rem;
+  height: 0;
+  border-radius: 0;
+  background: none;
+  border-top: 3px solid var(--c);
+}
+
+.rmsprop-slide ul.rms-swatches > li.dashed::before {
+  border-top-style: dashed;
+}
+
+.eos-chart {
+  display: block;
+  width: 500px;
+  height: auto;
+}
+
+.eos-chart text {
+  font-family: var(--mc-sans);
+  font-size: var(--mc-type-note);
+  fill: var(--mc-ink);
+}
+
+.eos-chart .eos-muted {
+  fill: var(--mc-muted);
+}
+
+.eos-band {
+  fill: var(--mc-green-100);
+}
+
+.eos-grid {
+  stroke: var(--mc-green-100);
+  stroke-width: 1;
+}
+
+.eos-axis {
+  stroke: var(--mc-muted);
+  stroke-width: 1;
+}
+
+.eos-limit {
+  stroke: var(--mc-ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.eos-gd {
+  stroke: #c27c00;
+  stroke-width: 2;
+}
+
+.eos-rms {
+  stroke: #00875f;
+  stroke-width: 2;
+}
+
+.eos-raw {
+  stroke: #7d8590;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
