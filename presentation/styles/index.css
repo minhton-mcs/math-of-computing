@@ -1085,17 +1085,6 @@
   text-align: left;
 }
 
-.worked-steps p {
-  margin: 0;
-}
-
-.worked-steps small {
-  display: block;
-  margin: 0 0 0.35rem;
-  color: var(--mc-muted);
-  font-size: var(--mc-type-note);
-}
-
 .adaptive-landscape .adaptive-split {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }

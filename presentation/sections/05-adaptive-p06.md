@@ -203,26 +203,24 @@ $$\boxed{\hat m_t=\frac{m_t}{1-\beta_1^{\,t}}},\qquad \hat v_t=\frac{v_t}{1-\bet
 <div class="adaptive-split">
 <div>
 
+**Common mean** · Each step has the same expected gradient $\mu$.
+
+**Expected first moment**
+
+$$
+\begin{aligned}
+\text{Raw:}\quad &\mathbb E[m_t]=(1-\beta_1^{\,t})\mu \\
+\text{Corrected:}\quad &\mathbb E[\hat m_t]=\mu
+\end{aligned}
+$$
+
 <div class="adaptive-claim">
-<strong>Hypothesis</strong>
 
-With $m_0=0$ and a common mean $\mathbb E[g_k]=\mu$:
+**First step with $\beta_1=0.9$**
 
-$$\mathbb E[m_t]=(1-\beta_1^{\,t})\,\mu,\qquad \mathbb E[\hat m_t]=\mu$$
+Only **10% of the observed gradient** goes into the raw moment.
 
-</div>
-
-**Worked solution**
-
-<div class="worked-steps">
-
-$$m_t=(1-\beta_1)\textstyle\sum_{k=1}^{t}\beta_1^{\,t-k}g_k$$
-
-<small>1 · Unroll the recursion; $m_0$ drops out.</small>
-
-$$\mathbb E[m_t]=(1-\beta_1)\,\mu\textstyle\sum_{j=0}^{t-1}\beta_1^{\,j}=(1-\beta_1^{\,t})\,\mu$$
-
-<small>2 · Linearity, geometric series. 3 · Divide by $1-\beta_1^{\,t}>0$.</small>
+$g_1=2\ \Rightarrow\ m_1=0.2,\ \hat m_1=2$
 
 </div>
 
@@ -245,8 +243,10 @@ $$\mathbb E[m_t]=(1-\beta_1)\,\mu\textstyle\sum_{j=0}^{t-1}\beta_1^{\,j}=(1-\bet
 </div>
 
 <!--
-- Hypothesis: the raw momentum is biased toward zero by exactly β₁ᵗμ, and dividing by 1 − β₁ᵗ removes that bias.
-- Worked solution: three rules. Unroll the recursion; m₀ = 0 drops out. Take expectations by linearity; this step holds even if the means change. Sum the geometric series, then divide by a positive constant.
+- Say: “Imagine repeating the same setup. At each step, the gradient can vary from run to run, but its average across those runs is the same number, μ. That’s the common mean.”
+- Say: “Take the simplest case where every gradient is 2. With β₁ = 0.9, Adam gives the starting zero 90% of the weight on the first step and gives the gradient only 10%. So the raw average says 0.2 even though the signal is 2. That pull toward zero is the bias. Divide by the 0.1 that went to the gradient and you get 2 back.”
+- Unroll the update to see that the weight on the starting zero decays to β₁ᵗ. By linearity of expectation and the geometric series, the gradients contribute (1 − β₁ᵗ)μ. Dividing by their total weight restores μ in expectation.
+- Adam updates parameters using a ratio of two moments. Both start at zero and can be biased by different amounts, so the raw ratio can produce a larger early step. The results slide shows this effect.
 - The checker never runs Adam. It evaluates the closed forms, so the reference is independent of the optimizer code.
 - The two invariants are the raw and the corrected expectation. Each field is scored on its own. Wrong shortcuts, reporting the raw value twice or μ twice, score 0.5 and fail.
 - The generator keeps the bias at least 10⁻⁶ so the shortcut "μ twice" can never pass by accident.
