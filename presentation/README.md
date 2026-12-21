@@ -11,17 +11,19 @@ A 15-minute Slidev presentation for the Mathematics of Computing capstone. The o
 | 3 · Workload distribution | List each member’s optimizers, landscape, and anchor problems in presenting order. |
 | 4 · Nguyễn Đức Lộc | Quadratic landscape with GD, heavy-ball, and Nesterov. |
 | 5–7 · SGD and P19 | Derive the SGD covariance recursion, state the stationary covariance problem, and compare theory with the measured noise floor. |
-| 8 · Phạm Việt Hoàng | RMSProp and the GD baseline on a small tanh neural network. |
-| 9 · AdaGrad · Scale each coordinate | Tôn Thất Nhật Minh: uneven coordinate scales rule out a single learning rate, so AdaGrad keeps a per-coordinate memory of squared gradients. |
-| 10 · Adam · Momentum and scaling | AdaGrad and momentum each fix one problem; Adam merges them, with bias-corrected averages. |
-| 11 · AdamW · Decouple weight decay | Define L2 regularization, show how Adam rescales the penalty, and move the decay outside the moments. |
-| 12 · From GD to AdamW | Summarize the four updates beside their branch of the optimizer map. |
-| 13 · P06 · Adam bias correction | Restate the Adam update, then give the hypothesis, the worked solution, the two invariants, and the four adversarial cases. |
-| 14 · Target · Binary logistic regression | Define the prediction, derive the cross-entropy loss and its gradient, and give the exact minimum. |
-| 15 · Results and discovery log | Compare the checker and the logistic experiment with the P06 prediction. |
-| 16 · Nguyễn Thế Quang | AMSGrad and the Adam baseline on Reddi’s online counterexample. |
-| 17 · The full optimizer mindmap | Read each limitation on an arrow and the corresponding change inside the next optimizer box. |
-| 18 · Thank you for your attention | Invite questions alongside an illustration of steps toward an objective minimum. |
+| 8 · RMSProp rescales each coordinate | Phạm Việt Hoàng: give each coordinate its own step size, then carry GD's $2/\eta$ stability limit over to $P^{-1}H$. |
+| 9 · Setting · P17 on a tanh network | Define the ratio $r=(\eta/2)\lambda_{\max}$ on a width-four tanh network, how to read it, and the warm-up and saddle traps. |
+| 10 · Results · r settles at 1 for both | Chart the seed-0 ratio for GD, RMSProp and RMSProp's raw Hessian, then conclude that both settle at the edge, that only the rescaled sharpness shows it for RMSProp, and that all 50 seeds agree. |
+| 11 · AdaGrad · Scale each coordinate | Tôn Thất Nhật Minh: uneven coordinate scales rule out a single learning rate, so AdaGrad keeps a per-coordinate memory of squared gradients. |
+| 12 · Adam · Momentum and scaling | AdaGrad and momentum each fix one problem; Adam merges them, with bias-corrected averages. |
+| 13 · AdamW · Decouple weight decay | Define L2 regularization, show how Adam rescales the penalty, and move the decay outside the moments. |
+| 14 · From GD to AdamW | Summarize the four updates beside their branch of the optimizer map. |
+| 15 · P06 · Adam bias correction | Restate the Adam update, then give the hypothesis, the worked solution, the two invariants, and the four adversarial cases. |
+| 16 · Target · Binary logistic regression | Define the prediction, derive the cross-entropy loss and its gradient, and give the exact minimum. |
+| 17 · Results and discovery log | Compare the checker and the logistic experiment with the P06 prediction. |
+| 18 · Nguyễn Thế Quang | AMSGrad and the Adam baseline on Reddi’s online counterexample. |
+| 19 · The full optimizer mindmap | Read each limitation on an arrow and the corresponding change inside the next optimizer box. |
+| 20 · Thank you for your attention | Invite questions alongside an illustration of steps toward an objective minimum. |
 
 The [capstone brief](../docs/Capstone_Project_Topics.pdf), [project specification](../docs/PROJECT_SPEC.md), [shared interfaces](../docs/INTERFACES.md), and [problem registry](../PROBLEMS.md) define the team’s eight-anchor scope and presentation topics. Use the [discovery log](../docs/DISCOVERY_LOG.md) and linked results when preparing member evidence.
 
@@ -37,6 +39,6 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the member slides in `sections/05-member-sections.md`, the SGD slides in `sections/03-sgd.md`, and the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
+Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the member slides in `sections/05-member-sections.md`, the SGD slides in `sections/03-sgd.md`, the RMSProp and P17 slides in `sections/04-rmsprop-p17.md`, and the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
 
 Run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf`. If the browser is missing, run `npx playwright-chromium install chromium` and retry. Run `npm run build` to generate the static deck in `dist/`.

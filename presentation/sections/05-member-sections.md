@@ -18,20 +18,6 @@ Use the quadratic modes to explain optimal GD and heavy-ball rates, the divergen
 class: member-slide
 ---
 
-# Phạm Việt Hoàng
-
-<MemberFocus optimizer="RMSProp · Gradient Descent baseline" landscape="Small tanh neural network" anchors="P17 · Edge of stability">
-  Which curvature measurement marks the edge of stability for GD and RMSProp?
-</MemberFocus>
-
-<!--
-Present the update, objective, and assumptions. Explain how Hessian–vector products and power iteration estimate sharpness for the GD baseline and preconditioned sharpness for RMSProp. Show the independent check, seeded instances, and a near-saddle adversarial case. Compare one measured result with the prediction.
--->
-
----
-class: member-slide
----
-
 # Nguyễn Thế Quang
 
 <MemberFocus optimizer="AMSGrad · Adam baseline" landscape="Reddi’s online counterexample" anchors="P11 · Adam non-convergence">

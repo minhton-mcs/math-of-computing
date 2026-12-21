@@ -62,7 +62,7 @@ class: sgd-slide
 ---
 
 ---
-src: ./sections/05-member-sections.md#2
+src: ./sections/04-rmsprop-p17.md
 ---
 
 ---
@@ -70,7 +70,7 @@ src: ./sections/05-adaptive-p06.md
 ---
 
 ---
-src: ./sections/05-member-sections.md#3
+src: ./sections/05-member-sections.md#2
 ---
 
 ---
