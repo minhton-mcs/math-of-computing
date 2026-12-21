@@ -21,9 +21,9 @@ A 15-minute Slidev presentation for the Mathematics of Computing capstone. The o
 | 15 · P06 · Adam bias correction | Restate the Adam update, then give the hypothesis, the worked solution, the two invariants, and the four adversarial cases. |
 | 16 · Target · Binary logistic regression | Define the prediction, derive the cross-entropy loss and its gradient, and give the exact minimum. |
 | 17 · Results and discovery log | Compare the checker and the logistic experiment with the P06 prediction. |
-| 18 · AMSGrad · Max second moment | Nguyễn Thế Quang: show why Adam’s exponential average can violate $\Gamma_{t+1}\succeq 0$ and how AMSGrad’s running maximum $\hat{v}_t$ gives $O(\sqrt{T})$ regret in the zero-momentum setting. |
+| 18 · AMSGrad · Max second moment | Nguyễn Thế Quang: show why Adam’s exponential average can violate $\Gamma_{t+1}\succeq 0$ and how AMSGrad’s running maximum $\hat{v}_t$ restores $O(\sqrt{T})$ regret. |
 | 19 · Setting · P11 on Reddi’s sequence | State Reddi’s 3-step linear counterexample ($x^\star=-1$), explain why Adam gets pinned at $+1$, and highlight the checker invariants plus the $C\le 2$ and Theorem 6 ($\epsilon>0$) edge cases. |
-| 20 · Results · AMSGrad fixes Adam | Chart seed-0 iterate trajectories for WP B’s bias-corrected Adam vs. WP C’s AMSGrad, summarize 3-seed average regret (34–53× reduction), and confirm the 55/55 P11 checker and Section 5 momentum check. |
+| 20 · Results · AMSGrad fixes Adam | Chart seed-0 iterate trajectories for WP B’s bias-corrected Adam vs. WP C’s AMSGrad, summarize 3-seed average regret (34–52× reduction), and confirm the 55/55 P11 checker and Section 5 momentum check. |
 | 21 · The full optimizer mindmap | Read each limitation on an arrow and the corresponding change inside the next optimizer box. |
 | 22 · Thank you for your attention | Invite questions alongside an illustration of steps toward an objective minimum. |
 

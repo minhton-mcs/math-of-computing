@@ -733,7 +733,6 @@
   font-size: var(--mc-type-title);
   font-weight: 700;
   line-height: 1.1;
-  max-width: 45rem;
   margin-bottom: 0.65rem;
 }
 
@@ -798,9 +797,24 @@
   font-size: var(--mc-type-note);
 }
 
+.slidev-layout.sgd-slide:has(> ul):not(:has(table)) {
+  padding-top: 1.25rem;
+}
+
+.sgd-slide:has(> ul) .katex-display {
+  margin: 0.3rem 0;
+  padding: 0;
+}
+
+.sgd-slide:has(> ul) li {
+  margin: 0.2rem 0;
+  line-height: 1.2;
+}
+
 /* The results slide carries a table, a callout, and evidence lines. */
 .slidev-layout.sgd-slide:has(table) {
-  padding-top: 1.25rem;
+  padding-top: 1rem;
+  line-height: 1.2;
 }
 
 .sgd-slide:has(table) h1 {
@@ -817,8 +831,8 @@
 }
 
 .sgd-slide:has(table) blockquote {
-  margin: 0.45rem 0;
-  padding: 0.4rem 0.8rem;
+  margin: 0.3rem 0;
+  padding: 0.25rem 0.8rem;
 }
 
 .sgd-slide:has(table) .evidence-source {
@@ -1300,19 +1314,41 @@
 }
 
 /* ---------- AMSGrad / P11 compact table on results slide ---------- */
+.slidev-layout.ams-slide.rmsprop-update,
+.slidev-layout.ams-slide.rmsprop-results {
+  padding-top: 1rem;
+}
+
+.ams-slide.rmsprop-update .chain {
+  gap: 0.4rem;
+}
+
+.ams-slide .rms-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ams-slide .eos-chart {
+  width: 100%;
+}
+
+.ams-slide .rms-results ul.rms-swatches {
+  margin-bottom: 0.3rem;
+}
+
 .rmsprop-results .ams-table {
-  margin: 0.25rem 0 0.45rem;
+  margin: 0.25rem 0;
   font-size: var(--mc-type-note);
 }
 
-.ams-table th,
-.ams-table td {
+.ams-slide .ams-table th,
+.ams-slide .ams-table td {
   padding: 0.16rem 0.45rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.ams-table th:first-child,
-.ams-table td:first-child {
+.ams-slide .ams-table th:first-child,
+.ams-slide .ams-table td:first-child {
   text-align: left;
 }
