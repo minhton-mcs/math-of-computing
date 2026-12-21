@@ -209,8 +209,8 @@ $$\boxed{\hat m_t=\frac{m_t}{1-\beta_1^{\,t}}},\qquad \hat v_t=\frac{v_t}{1-\bet
 
 $$
 \begin{aligned}
-\text{Raw:}\quad &\mathbb E[m_t]=(1-\beta_1^{\,t})\mu \\
-\text{Corrected:}\quad &\mathbb E[\hat m_t]=\mu
+\text{Raw mean:}\quad &\mathbb E[m_t]=(1-\beta_1^{\,t})\mu \\
+\text{Corrected mean:}\quad &\mathbb E[\hat m_t]=\mu
 \end{aligned}
 $$
 
@@ -232,9 +232,9 @@ $g_1=2\ \Rightarrow\ m_1=0.2,\ \hat m_1=2$
 - `uncorrected-expectation` · raw $\mathbb E[m_t]$
 - `bias-corrected-mean` · $\mathbb E[\hat m_t]$
 
-| Adversarial case | Raw | Corrected |
+| Adversarial case | Raw mean | Corrected mean |
 | --- | ---: | ---: |
-| $\beta_1=0$, no memory | $-2$ | $-2$ |
+| $\beta_1=0$ | $-2$ | $-2$ |
 | $t=50$, bias $2^{-50}$ | $\approx1$ | $1$ |
 | $\beta_1=1-10^{-6}$, $t=1$ | $3{\cdot}10^{-6}$ | $3$ |
 | Means $(2,1)$, $\beta_1=\tfrac12$ | $1$ | $4/3$ |
@@ -259,46 +259,39 @@ class: adaptive-slide adaptive-landscape
 
 # Target · Binary logistic regression
 
+Binary logistic regression classifies samples into two classes, 0 and 1.
+
 <div class="adaptive-split">
 <div>
 
-**Prediction** · probability of class 1
+**Prediction** · Apply the sigmoid to each logit.
 
-$$z_i=w^\top x_i+b,\qquad p_i=\sigma(z_i)=\frac{1}{1+e^{-z_i}}$$
+$$z_i=x_i^\top w+b,\qquad p_i=\Pr(y_i=1\mid x_i)=\frac{1}{1+e^{-z_i}}$$
 
-**Loss** · mean negative log of $p_i^{\,y_i}(1-p_i)^{1-y_i}$
+Predict class 1 if $p_i\ge 0.5$ and class 0 otherwise.
 
-$$L=-\frac1n\sum_{i=1}^{n}\big[y_i\log p_i+(1-y_i)\log(1-p_i)\big]$$
+**Loss** · Penalize low probability on the observed label $y_i$.
 
-**Gradient** · $\sigma'=\sigma(1-\sigma)$ leaves $\partial L_i/\partial z_i=p_i-y_i$
+$$\ell_i=-y_i\log p_i-(1-y_i)\log(1-p_i),\qquad L=\frac1n\sum_i\ell_i$$
 
-$$\nabla_wL=\frac1n X^\top(p-y),\qquad \frac{\partial L}{\partial b}=\frac1n\sum_{i=1}^{n}(p_i-y_i)$$
+**Gradient** · Use the prediction error $p_i-y_i$.
 
-</div>
-<div class="adaptive-panel">
-
-**Why this target**
-
-- Convex; unique minimum when every feature row has both labels.
-- Our data: three feature rows, 12 samples each, $k_r$ positives in row $r$.
-- Best fit: $p_r=k_r/12$, so the exact minimum is known.
-
-$$L^\star=\tfrac13\textstyle\sum_{r}H\!\left(k_r/12\right)$$
-
-<div class="adaptive-note">
-
-Gradient checked by float64 central differences.
+$$\nabla_w L=\frac1n\sum_i(p_i-y_i)x_i,\qquad \frac{\partial L}{\partial b}=\frac1n\sum_i(p_i-y_i)$$
 
 </div>
+<div>
+
+<ClassifierComparison />
+
+<p class="adaptive-note">Circles show class 0, squares show class 1.</p>
 
 </div>
 </div>
 
 <!--
-- Prediction: a linear score z through the sigmoid gives a probability.
-- Loss: each label is a Bernoulli draw with probability p. Taking minus the log of the likelihood and averaging gives the cross-entropy. The code evaluates it as softplus((1 − 2y)z), so it never takes the log of a rounded probability.
+- Prediction: xᵢ is the feature column vector for sample i. The sigmoid maps the linear score zᵢ to a probability. The solid line shows where the trained model assigns probability 0.5. The synthetic cover illustration uses separate data from the benchmark.
+- Loss: for sample i, the observed label puts all its mass on one class. Cross-entropy therefore takes the negative log of the probability assigned to that class. Minimizing it rewards higher probability on the observed label. The code evaluates the loss as softplus((1 − 2y)z), so it never takes the log of a rounded probability.
 - Gradient: the sigmoid's derivative is σ(1 − σ). It cancels the 1/p and 1/(1 − p) from the log terms, leaving the residual p − y. Chain through z = wᵀx + b for the weights and the intercept.
-- Why this landscape: it is convex and we know the exact minimum. With rows (0,0), (1,0), (0,1), the three logits are independent, so the best model predicts each row's label frequency. The minimum loss is the average binary entropy of those frequencies, so we can report the exact gap to optimum.
 - Every optimizer starts at zero and gets 150 full-batch steps at learning rate 0.1.
 -->
 
@@ -320,6 +313,7 @@ class: adaptive-slide adaptive-results
 > **Bias toward 0** · Raw $m_1=0.1\,g_1$ but $\sqrt{v_1}=0.032\,|g_1|$, so the first raw step is $\sqrt{10}\,\eta$. The loss starts rising 3–4× sooner; the convex landscape lets it recover.
 
 - **Moving gradient** · $\lVert\hat m_2-g_2\rVert=0.023,\,0.023,\,0.006$, exactly $\beta_1(g_1-g_2)/(1+\beta_1)$.
+- **Numerical stability** · The sigmoid can round to $0$ or $1$ and trigger $\log(0)$. Use `np.logaddexp` to compute $\operatorname{softplus}((1-2y)z)$ from the logit.
 
 <span class="evidence-source">150 full-batch steps · η = 0.1 · β₁ = 0.9 · β₂ = 0.999 · step = largest coordinate change · gap to exact minimum</span>
 
@@ -330,6 +324,7 @@ class: adaptive-slide adaptive-results
 - The bias itself fades on its own: m is 90% recovered by step 22, v only by step 2,300. What carries forward is the extra distance those oversized steps moved θ. The raw run starts overshooting at step 5–8 instead of 17–31.
 - On this convex problem it recovers and even ends slightly closer to the minimum. So the correction protects the warm-up, not the final answer here. On a nonconvex landscape an early jump could change which minimum we reach; we did not test that.
 - Moving gradient: P06 assumes a common mean. In training the gradient changes, so the corrected moment is a weighted average of past gradients, off by exactly β₁(g₁ − g₂)/(1 + β₁) at step 2.
+- I learned to evaluate binary cross-entropy directly from logits. A large logit can make the float64 sigmoid round to 0 or 1, and the probability formula then tries to take log(0). With one of each label and a shared logit of either +1000 or −1000, the stable loss gives a mean of 500.
 - AdamW with λ = 0 equals Adam exactly. AdaGrad never raises the loss, but its shrinking steps leave the largest gap. AdamW with decay minimizes the penalized loss, not the one we measure.
 - These runs use one learning rate, so they do not rank the optimizers in general.
 - Handoff to Quang: "Adam converged here. Quang shows a problem where it does not."

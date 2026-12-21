@@ -1053,6 +1053,19 @@
   padding: 0.2rem 0.55rem;
 }
 
+.adaptive-problem .adaptive-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.adaptive-problem thead th,
+.adaptive-problem tbody td {
+  padding: 0.18rem 0.45rem;
+}
+
+.adaptive-problem th {
+  white-space: nowrap;
+}
+
 .adaptive-results table {
   font-size: var(--mc-type-note);
 }
