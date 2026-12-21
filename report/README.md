@@ -25,23 +25,27 @@ After the abstract and contents, state how the team used AI for coding and prepa
 
 ## 1. Motivation and syllabus connections
 
-Open with two paths from the same point in a narrow valley. Why can one step size make progress while another oscillates or diverges? Explain why learning needs repeated updates, pose the research question, and preview the scope. The syllabus subsection draws on the course ZIP and whiteboard review and connects linear algebra, calculus, numerical methods, probability, and hypothesis testing to the project.
+The introduction explains why optimizer choice depends on the geometry of the loss, the cost of computing gradients, and the noise in an update. It introduces the research questions and outlines the report. The syllabus subsection connects course concepts to training steps and to the P06 and P19 analyses.
 
 ## 2. Mathematical foundations
 
-**2.1 Optimization problem.** Define parameters, objective, feasible set, minimizer and the gradient available at step t. Distinguish full gradients, stochastic estimates and online losses with a fixed comparator. Define convergence, contraction and regret where used.
+**2.1 Optimization problem.** The formulation introduces the objective shared by methods within a comparison, distinguishes the Arena's gradient modes and online losses, and uses the presentation mindmap to recap the nine optimizers.
 
-**2.2 Nine optimizers.** Give each method one update equation, its rationale and one limitation. Share notation for velocity, moments and elementwise operations. Use the exact initialization, epsilon and decay conventions of the adapters.
+**2.2 Nine optimizers.** Give each optimizer a numbered subsection with its update, rationale and limitation. Share notation for velocity, moments and elementwise operations. Use the exact initialization, epsilon and decay conventions of the adapters.
 
-- GD, heavy-ball and Nesterov move from the current gradient to momentum and look-ahead. Explain conditioning and transient oscillation.
+- GD follows the current gradient. Explain sensitivity to conditioning.
 - SGD reduces per-update data cost when subsampling is available. Explain persistent variance at a constant step.
+- Momentum (heavy-ball) carries the previous displacement. Explain transient oscillation.
+- Nesterov evaluates the gradient at a look-ahead point.
+- AdaGrad illustrates coordinate imbalance and scales by cumulative squared gradients. Explain why effective learning rates can shrink over time.
 - RMSProp rescales coordinates using recent squared gradients. Explain sensitivity to changing scales.
-- Adam combines first and second moments. AdamW decouples decay. Contrast both with AdaGrad's cumulative squared gradients and shrinking steps.
+- Adam combines first and second moments and corrects their initialization bias.
+- AdamW applies weight decay outside the adaptive moment update.
 - AMSGrad retains a running maximum. Explain how a past spike can constrain future steps.
 
-**2.3 Five landscapes.** Use one compact table with the variables, objective, derivative and challenge for each row. Include the quadratic gradient Hx and conditioning, Rosenbrock's two partial derivatives and curved valley, logistic cross-entropy and sigmoid residual, the tanh MLP's half mean squared error and chain rule, and Reddi's online linear loss, slope and interval constraint. The stochastic quadratic reuses the quadratic objective.
+**2.3 Five landscapes.** Give each landscape a numbered subsection with its variables, objective, derivative and challenge. Cover the quadratic gradient Hx and conditioning, Rosenbrock's two partial derivatives and curved valley, the tanh MLP's half mean squared error and chain rule, logistic cross-entropy and sigmoid residual, and Reddi's online linear loss, slope and interval constraint. The stochastic quadratic reuses the quadratic objective.
 
-**Proof sketches.** Diagonalize the quadratic update to obtain the multiplier 1 − ηλ and its stability interval. Expand Adam's first moment as a geometric sum under constant mean. Refer back to these equations in §3 and explain why changing MLP curvature limits the quadratic analogy.
+**Proof sketches.** Diagonalize the quadratic update to obtain the multiplier 1 − ηλ and its stability interval. Refer back to the update equations in §3 and explain why changing MLP curvature limits the quadratic analogy. The derivation of Adam's initialization bias appears in §3.8.
 
 ## 3. Problem-set design and Arena protocol
 
@@ -57,7 +61,7 @@ Open with two paths from the same point in a narrow valley. Why can one step siz
 | 3.5 | [P04](../docs/problems/P04.md) Substitute the GD step into the smoothness inequality. | 4.4 Sufficient-decrease inequality and slack |
 | 3.6 | [P19](../docs/problems/P19.md) Propagate covariance under stable dynamics and finite noise variance. Classify Cauchy noise. | 4.5 Empirical covariance error and exceptional cases |
 | 3.7 | [P17](../docs/problems/P17.md) Derive GD and RMSProp sharpness ratios. Explain saddle probes and eigenpair checks. | 4.6 Sharpness traces and classifications for both methods |
-| 3.8 | [P06](../docs/problems/P06.md) Derive raw and corrected first-moment expectations. | 4.7 Moment errors, followed by the companion logistic experiment |
+| 3.8 | [P06](../docs/problems/P06.md) Derive raw and corrected moment expectations, then show how initialization affects the first and later Adam steps. | 4.7 Moment errors, followed by the companion logistic experiment |
 | 3.9 | [P11](../docs/problems/P11.md) Sum the cycle slopes to determine the comparator and examine adaptive scaling. | 4.8 Projected Adam and AMSGrad paths and regret |
 
 **3.10 Optimizer Arena setup.** Plan all nine methods on all five landscapes for seeds 0, 1 and 2, giving 135 planned runs per configuration. Verify coverage explicitly. The current Arena runner covers selected scenarios. Use the per-scenario artifacts referenced in [the results README](../results/README.md) and report actual coverage against the plan.
@@ -89,4 +93,4 @@ cd report
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 
-The PDF is written to `report/build/main.pdf`. Edit `metadata.tex` for the cover details and `sections/` for the writing prompts. The cover reuses the VGU logo supplied in the team's Advanced Algorithms report.
+The PDF is written to `report/build/main.pdf`. Edit `metadata.tex` for the cover details and `sections/` for the report text and remaining prompts. The mindmap PDF in `assets/` comes from [OptimizerMap.vue](../presentation/components/OptimizerMap.vue). The cover reuses the VGU logo supplied in the team's Advanced Algorithms report.

@@ -68,4 +68,4 @@ for seed in 0 1 2; do
 done
 ```
 
-The companion experiment compares AdaGrad, Adam and AdamW with and without decay on the same full-batch logistic data. It records the loss gap to the known minimum and how closely the corrected Adam moment tracks the second gradient. See the [measured results](docs/DISCOVERY_LOG.md#wp-b--bias-correction-and-changing-gradients).
+The companion experiment compares AdaGrad, Adam, Adam without bias correction, and AdamW with and without decay on the same full-batch logistic data. It records the loss gap to the known minimum, step sizes, loss increases, and how closely the corrected Adam moment tracks the second gradient. See the [measured results](docs/DISCOVERY_LOG.md#wp-b--bias-correction-and-changing-gradients).

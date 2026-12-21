@@ -16,11 +16,11 @@ A 15-minute Slidev presentation for the Mathematics of Computing capstone. The o
 | 10 · Results · r settles at 1 for both | Chart the seed-0 ratio for GD, RMSProp and RMSProp's raw Hessian, then conclude that both settle at the edge, that only the rescaled sharpness shows it for RMSProp, and that all 50 seeds agree. |
 | 11 · AdaGrad · Scale each coordinate | Tôn Thất Nhật Minh: uneven coordinate scales rule out a single learning rate, so AdaGrad keeps a per-coordinate memory of squared gradients. |
 | 12 · Adam · Momentum and scaling | AdaGrad and momentum each fix one problem; Adam merges them, with bias-corrected averages. |
-| 13 · AdamW · Decouple weight decay | Define L2 regularization, show how Adam rescales the penalty, and move the decay outside the moments. |
+| 13 · AdamW · Decouple weight decay | Illustrate a misclassified test sample at an overfit decision boundary, then show how AdamW moves weight decay outside the moments. |
 | 14 · From GD to AdamW | Summarize the four updates beside their branch of the optimizer map. |
 | 15 · P06 · Adam bias correction | Compare the expected raw and corrected first moments, illustrate the 10% first-step weight at $\beta_1=0.9$, and show the checker invariants and adversarial cases. |
 | 16 · Target · Binary logistic regression | Revisit the cover’s classifier to explain prediction, cross-entropy, and the residual gradient. |
-| 17 · Results and discovery log | Compare the checker and the logistic experiment with the P06 prediction. |
+| 17 · Results and discovery log | Compare the P06 checker and the three-seed summary with seed-0 learning curves for training loss and its gap to the exact minimum. |
 | 18 · AMSGrad · Max second moment | Nguyễn Thế Quang: show why Adam’s exponential average can violate $\Gamma_{t+1}\succeq 0$ and how AMSGrad’s running maximum $\hat{v}_t$ restores $O(\sqrt{T})$ regret. |
 | 19 · Setting · P11 on Reddi’s sequence | State Reddi’s 3-step linear counterexample ($x^\star=-1$), explain why Adam gets pinned at $+1$, and highlight the checker invariants plus the $C\le 2$ and Theorem 6 ($\epsilon>0$) edge cases. |
 | 20 · Results · AMSGrad fixes Adam | Chart seed-0 iterate trajectories for WP B’s bias-corrected Adam vs. WP C’s AMSGrad, summarize 3-seed average regret (34–52× reduction), and confirm the 55/55 P11 checker and Section 5 momentum check. |

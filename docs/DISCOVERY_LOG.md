@@ -104,9 +104,29 @@ The [WP B experiment](../src/math_of_computing/experiments/p06_adaptive_logistic
 | [1](../results/P06-experiment-seed-1.json) | 0.02261 | 4.79e-3 | 8.83e-9 | 2.87e-4 |
 | [2](../results/P06-experiment-seed-2.json) | 0.00558 | 1.03e-4 | 4.65e-9 | 2.47e-5 |
 
-The difference matched the two-step formula for all seeds. Bias correction normalizes the historical weights while retaining information from the first gradient. AdamW without decay matched Adam throughout. Decay reduced the final parameter norm and increased the unregularized loss gap on these runs. These finite runs use one learning rate and do not establish an asymptotic ranking.
+The difference matched the two-step formula for all seeds. Bias correction normalizes the historical weights while retaining information from the first gradient.
+
+AdamW with weight decay $\lambda=0$ is exactly Adam for the same initialization, hyperparameters, and gradient evaluations. The decoupled shrinkage term $-\eta\lambda\theta_{t-1}$ vanishes, leaving Adam's moment and parameter updates. The zero-decay control matched Adam's recorded metrics exactly on all three seeds. With decay set to 0.1, the final parameter norm decreased and the unregularized loss gap increased. These finite runs use one learning rate and do not establish an asymptotic ranking.
 
 The first generator let the bias fall below the checker tolerance on 10 of 50 regular tasks. We moved this limiting behavior into a named adversarial case and require a measurable bias on every regular instance.
+
+### WP B — Without bias correction, the zero start inflates Adam's early steps
+
+P06 shows that the raw moments start biased toward zero: with $m_0=0$ and a common mean $\mu$, $\mathbb E[m_t]=(1-\beta_1^t)\mu$, because the missing weight $\beta_1^t$ sits on the zero initial value. The bias decays geometrically rather than accumulating, but $v_t$ forgets its zero start far more slowly than $m_t$. With $\beta_1=0.9$ and $\beta_2=0.999$, $m_t$ recovers 90% of its target by step 22, while $v_t$ needs 2,302 steps. For a constant gradient the uncorrected step is therefore $\eta(1-\beta_1^t)/\sqrt{1-\beta_2^t}$, which is $\sqrt{10}\,\eta\approx3.16\eta$ at $t=1$ and peaks at $6.57\eta$ at $t=12$. The prediction was that removing the correction would enlarge early steps and cause early overshoot.
+
+The [WP B experiment](../src/math_of_computing/experiments/p06_adaptive_logistic.py) adds `adam_uncorrected`, an experiment-local Adam that skips both divisions by $1-\beta^t$, on the same data and hyperparameters.
+
+| Seed and evidence | First step, corrected / raw | Largest raw step (step) | First loss rise, corrected / raw | Rises in steps 1–30, corrected / raw | Final gap, corrected / raw |
+|---|---:|---:|---:|---:|---:|
+| [0](../results/P06-experiment-seed-0.json) | 0.100 / 0.316 | 0.397 (7) | 26 / 8 | 5 / 8 | 9.21e-9 / 1.18e-9 |
+| [1](../results/P06-experiment-seed-1.json) | 0.100 / 0.316 | 0.397 (5) | 31 / 8 | 0 / 12 | 8.83e-9 / 5.80e-9 |
+| [2](../results/P06-experiment-seed-2.json) | 0.100 / 0.316 | 0.446 (3) | 17 / 5 | 10 / 12 | 4.65e-9 / 2.51e-9 |
+
+The first raw step matched $\eta(1-\beta_1)/\sqrt{1-\beta_2}$ on every seed. The largest raw step was about $4\eta$ rather than the constant-gradient peak of $6.6\eta$, because the logistic gradient shrinks as the iterate moves. Without correction, the loss first rose 3–4 times earlier and rose more often in the first 30 steps. The extra displacement from those steps stays in the iterate until gradients pull it back. On this convex landscape the iterate recovered, and the uncorrected run ended closer to the minimum on all three seeds. The finite runs show early overshoot, not a worse final result; on a nonconvex landscape the same early displacement could change the basin reached, which these runs do not test.
+
+### WP B — Evaluating logistic loss from logits avoids $\log(0)$
+
+For large logits, the float64 sigmoid can round to $0$ or $1$, so the probability form of binary cross-entropy can evaluate $\log(0)$. We learned to compute the same per-example loss from the logit $z$ and binary label $y$ as $\operatorname{softplus}((1-2y)z)$ using `np.logaddexp(0.0, (1 - 2*y)*z)`. The extreme-logit test uses one example of each label with a shared logit of $\pm1000$ and confirms a finite mean loss of $500$ in both cases. [Logistic landscape](../src/math_of_computing/landscapes/logistic_regression.py) · [Extreme-logit test](../tests/unit/test_logistic_regression.py)
 
 ### Finding — Bias-corrected Adam drifts to the wrong boundary on P11
 

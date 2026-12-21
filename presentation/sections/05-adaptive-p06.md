@@ -96,7 +96,7 @@ class: adaptive-slide adaptive-story
 <div class="chain-step problem">
 <span>L2 regularization</span>
 
-Punish large, complex weights: $L_\lambda(\theta)=L(\theta)+\tfrac{\lambda}{2}\lVert\theta\rVert^2$, so the gradient gains $\lambda\theta$.
+Penalize large weights to help control overfitting. With $L_\lambda(\theta)=L(\theta)+\tfrac{\lambda}{2}\lVert\theta\rVert^2$, the gradient gains $\lambda\theta$.
 
 </div>
 <div class="chain-step problem">
@@ -115,11 +115,12 @@ $$\theta_t=\theta_{t-1}-\eta\left(\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}+\lam
 </div>
 </div>
 
-<AdaptiveFlow stage="adamw" />
+<OverfitClassifier />
 
 </div>
 
 <!--
+- The illustration shows a flexible classifier fitting every training point. Its boundary bends around individual examples, leaving a new class 0 sample in the class 1 region. This is a schematic example of overfitting.
 - L2 regularization adds λ/2 times the squared norm to the loss. Its gradient λθ pulls every weight toward zero at the same relative rate. That is the intended "weight decay".
 - In Adam the penalty gradient goes through the same per-coordinate scaling as the data gradient. A coordinate with a large v gets its penalty divided by a large number, so the decay is uneven. This is the recap arrow "L2 penalty gets rescaled".
 - AdamW keeps the moments for the data gradient only and subtracts ηλθ separately, so every coordinate decays by the same factor.
@@ -248,8 +249,8 @@ $g_1=2\ \Rightarrow\ m_1=0.2,\ \hat m_1=2$
 - Unroll the update to see that the weight on the starting zero decays to β₁ᵗ. By linearity of expectation and the geometric series, the gradients contribute (1 − β₁ᵗ)μ. Dividing by their total weight restores μ in expectation.
 - Adam updates parameters using a ratio of two moments. Both start at zero and can be biased by different amounts, so the raw ratio can produce a larger early step. The results slide shows this effect.
 - The checker never runs Adam. It evaluates the closed forms, so the reference is independent of the optimizer code.
-- The two invariants are the raw and the corrected expectation. Each field is scored on its own. Wrong shortcuts, reporting the raw value twice or μ twice, score 0.5 and fail.
-- The generator keeps the bias at least 10⁻⁶ so the shortcut "μ twice" can never pass by accident.
+- Start from the reference pair (raw expectation, corrected expectation). Replace the corrected field with the raw value to simulate skipping bias correction. Replace the raw field with the corrected value to simulate assuming the raw moment is already unbiased. For the first-step example, the correct pair is (0.2, 2) and the two incorrect pairs are (0.2, 0.2) and (2, 2).
+- Regular tasks keep the two targets at least 10⁻⁶ apart, above the 10⁻¹² tolerance. In edge cases where the targets agree within tolerance, generate incorrect submissions by adding 1 to one field at a time.
 - Adversarial cases. β₁ = 0: no memory, nothing to correct. t = 50, β₁ = 0.5: the bias 2⁻⁵⁰ is below tolerance, both answers round to 1. β₁ = 0.999999, t = 1: the first weight is 10⁻⁶, which catches an ε in the denominator or an off-by-one step. Changing means (2, 1) with β₁ = 0.5: the hypothesis no longer applies. The corrected moment is a weighted average, (β₁μ₁ + μ₂)/(1 + β₁) = 4/3, not the latest mean 1.
 -->
 
@@ -301,27 +302,36 @@ class: adaptive-slide adaptive-results
 
 # Results and discovery log
 
-**P06 checker · 54/54 cases passed** · 100/100 shortcut answers rejected
+**P06 checker** · Accepted 54/54 reference answers and rejected 100/100 incorrect answers.
 
-| Seeds 0–2 | First step | Largest step | First loss rise | Final gap |
-| --- | ---: | ---: | ---: | ---: |
-| **Adam, corrected** | 0.100 | 0.100 | step 17–31 | $4.7$–$9.2\times10^{-9}$ |
-| **Adam, raw** | 0.316 | 0.40–0.45 | step 5–8 | $1.2$–$5.8\times10^{-9}$ |
-| AdaGrad | 0.100 | 0.100 | never | $1.0\times10^{-4}$–$4.8\times10^{-3}$ |
-| AdamW, $\lambda=0.1$ | 0.100 | 0.100 | step 19–42 | $2.5\times10^{-5}$–$2.9\times10^{-4}$ |
+<div class="adaptive-results-grid">
+<div>
 
-> **Bias toward 0** · Raw $m_1=0.1\,g_1$ but $\sqrt{v_1}=0.032\,|g_1|$, so the first raw step is $\sqrt{10}\,\eta$. The loss starts rising 3–4× sooner; the convex landscape lets it recover.
+| Seeds 0–2 | First step | Final gap |
+| --- | ---: | ---: |
+| **Adam, corrected** | 0.100 | $(4.7\text{–}9.2)\times10^{-9}$ |
+| **Adam, raw** | 0.316 | $(1.2\text{–}5.8)\times10^{-9}$ |
+| AdaGrad | 0.100 | $(0.10\text{–}4.8)\times10^{-3}$ |
+| AdamW, $\lambda=0.1$ | 0.100 | $(0.25\text{–}2.9)\times10^{-4}$ |
 
-- **Moving gradient** · $\lVert\hat m_2-g_2\rVert=0.023,\,0.023,\,0.006$, exactly $\beta_1(g_1-g_2)/(1+\beta_1)$.
-- **Numerical stability** · The sigmoid can round to $0$ or $1$ and trigger $\log(0)$. Use `np.logaddexp` to compute $\operatorname{softplus}((1-2y)z)$ from the logit.
+<span class="evidence-source">First step = largest coordinate change</span>
 
-<span class="evidence-source">150 full-batch steps · η = 0.1 · β₁ = 0.9 · β₂ = 0.999 · step = largest coordinate change · gap to exact minimum</span>
+**Zero weight decay** · AdamW with $\lambda=0$ matches Adam on all three seeds.
+
+**Numerical stability** · Computing loss from logits with `np.logaddexp` avoids $\log(0)$.
+
+<span class="evidence-source">Full batch · η = 0.1 · β₁ = 0.9 · β₂ = 0.999</span>
+
+</div>
+
+<P06LearningCurves />
+
+</div>
 
 <!--
-- The checker passes all 54 cases, and every shortcut answer scores 0.5 and fails.
-- Compare the two Adam rows. They differ only in the division by 1 − βᵗ.
-- Bias toward 0: m and v start at zero. After one step m holds only 1 − β₁ = 10% of the gradient, but v holds only 1 − β₂ = 0.1% of the squared gradient, whose root is 3.2%. The raw step is 10% / 3.2% = √10 ≈ 3.16 times η. That ratio keeps growing while v is still warming up, to about 6.6η at step 12 for a constant gradient. Here the gradient shrinks, so the largest raw step is about 4η.
-- The bias itself fades on its own: m is 90% recovered by step 22, v only by step 2,300. What carries forward is the extra distance those oversized steps moved θ. The raw run starts overshooting at step 5–8 instead of 17–31.
+- The checker accepts all 54 reference submissions. The 100 true negatives come from two deliberately incorrect submissions for each of the 50 regular tasks. Each gets one of the two fields right, scores 0.5, and is rejected.
+- Compare the two Adam rows. They differ only in the division by 1 − βᵗ. After one step m holds 10% of the gradient and v holds 0.1% of the squared gradient, whose root is 3.2%. The raw first step is √10 ≈ 3.16 times η.
+- The curves show seed 0 on a log step axis: every step up to 35, then the checkpoints every 10 steps, so the early steps get most of the width. Circles mark each optimizer's first loss rise: raw Adam at step 8, corrected Adam at step 26, AdamW at step 34; AdaGrad never rises. The top shows training cross-entropy. The log scale below resolves the distance to the exact minimum as both Adam variants converge.
 - On this convex problem it recovers and even ends slightly closer to the minimum. So the correction protects the warm-up, not the final answer here. On a nonconvex landscape an early jump could change which minimum we reach; we did not test that.
 - Moving gradient: P06 assumes a common mean. In training the gradient changes, so the corrected moment is a weighted average of past gradients, off by exactly β₁(g₁ − g₂)/(1 + β₁) at step 2.
 - I learned to evaluate binary cross-entropy directly from logits. A large logit can make the float64 sigmoid round to 0 or 1, and the probability formula then tries to take log(0). With one of each label and a shared logit of either +1000 or −1000, the stable loss gives a mean of 500.

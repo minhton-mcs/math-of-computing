@@ -1066,18 +1066,32 @@
   white-space: nowrap;
 }
 
+.adaptive-results-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 468px;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.slidev-layout.adaptive-results h1 + p {
+  max-width: none;
+  margin-bottom: 0.75rem;
+  font-size: var(--mc-type-note);
+}
+
 .adaptive-results table {
   font-size: var(--mc-type-note);
 }
 
-.adaptive-results blockquote {
-  margin: 0.5rem 0;
-  padding: 0.35rem 0.8rem;
+.adaptive-results thead th,
+.adaptive-results tbody td {
+  padding: 0.3rem 0.4rem;
+  white-space: nowrap;
 }
 
-.adaptive-results li {
+.adaptive-results-grid > div > p {
   font-size: var(--mc-type-note);
-  margin: 0.15rem 0;
+  margin: 0.65rem 0;
 }
 
 .adaptive-results .evidence-source {
