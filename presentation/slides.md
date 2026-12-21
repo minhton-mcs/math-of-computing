@@ -70,7 +70,7 @@ src: ./sections/05-adaptive-p06.md
 ---
 
 ---
-src: ./sections/05-member-sections.md#2
+src: ./sections/06-amsgrad-p11.md
 ---
 
 ---

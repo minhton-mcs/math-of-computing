@@ -1298,3 +1298,21 @@
   stroke-width: 2;
   stroke-dasharray: 6 4;
 }
+
+/* ---------- AMSGrad / P11 compact table on results slide ---------- */
+.rmsprop-results .ams-table {
+  margin: 0.25rem 0 0.45rem;
+  font-size: var(--mc-type-note);
+}
+
+.ams-table th,
+.ams-table td {
+  padding: 0.16rem 0.45rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ams-table th:first-child,
+.ams-table td:first-child {
+  text-align: left;
+}

@@ -173,20 +173,23 @@ def _finite_float(value: Any) -> tuple[bool, float]:
         value, (int, float, np.floating, np.integer)
     ):
         return False, 0.0
-    out = float(value)
+    try:
+        out = float(value)
+    except OverflowError:
+        return False, 0.0
     if not math.isfinite(out):
         return False, 0.0
     return True, out
 
 
 class P11Reddi:
-    """P11 anchor prototype: Adam non-convergence and AMSGrad remedy (Reddi et al.)."""
+    """P11 anchor: Adam non-convergence and AMSGrad remedy (Reddi et al., 2018)."""
 
     metadata = ProblemMetadata(
         problem_id="P11",
         owner="C",
         kind="anchor",
-        status="implemented",
+        status="verified",
         title="Adam non-convergence and the AMSGrad remedy",
         dependency="WP B: Adam",
         optimizers=("adam", "amsgrad"),
