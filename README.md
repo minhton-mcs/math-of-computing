@@ -45,7 +45,7 @@ for seed in 0 1 2; do
 done
 ```
 
-The checker covers 50 regular cases and five adversarial cases. The experiment JSON records the two optimizer trajectories, online losses, regret, configuration, budgets, runtime, and the independent check of the resulting metrics. Use a different output path for each seed.
+P11 is verified across 50 regular cases and five adversarial cases. The experiment JSON records the two optimizer trajectories, online losses, regret, configuration, budgets, runtime, and the independent check of the resulting metrics. Use a different output path for each seed.
 
 ## Project guide
 

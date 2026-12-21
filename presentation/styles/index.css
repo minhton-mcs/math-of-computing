@@ -1300,19 +1300,19 @@
 }
 
 /* ---------- AMSGrad / P11 compact table on results slide ---------- */
-.ams-table {
+.rmsprop-results .ams-table {
   margin: 0.25rem 0 0.45rem;
-  font-size: var(--mc-type-note) !important;
+  font-size: var(--mc-type-note);
 }
 
-.ams-table thead th,
-.ams-table tbody td {
+.ams-table th,
+.ams-table td {
   padding: 0.16rem 0.45rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.ams-table thead th:first-child,
-.ams-table tbody td:first-child {
+.ams-table th:first-child,
+.ams-table td:first-child {
   text-align: left;
 }

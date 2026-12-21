@@ -173,7 +173,10 @@ def _finite_float(value: Any) -> tuple[bool, float]:
         value, (int, float, np.floating, np.integer)
     ):
         return False, 0.0
-    out = float(value)
+    try:
+        out = float(value)
+    except OverflowError:
+        return False, 0.0
     if not math.isfinite(out):
         return False, 0.0
     return True, out

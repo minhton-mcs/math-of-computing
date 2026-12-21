@@ -116,4 +116,6 @@ Each run records 150 training gradients plus two diagnostic evaluations per opti
 
 ### P11 Adam and AMSGrad comparison
 
+P11 is verified across 50 regular and five adversarial cases. The saved adapter comparisons use [seed 0](../results/p11-experiment-seed-0.json), [seed 1](../results/p11-experiment-seed-1.json), and [seed 2](../results/p11-experiment-seed-2.json). Run each with `math-experiment --problem P11 --seed N`. The Section 5 momentum case uses the original Reddi recurrence in the [checker results](../results/p11.json).
+
 P11's experiment runs the shared Adam and original Reddi AMSGrad adapters under `bias-corrected-adam-vs-reddi-amsgrad` with `eps=1e-8`. Each method's `metrics.traces` entry contains `T+1` iterates, including the initial value, and `T` online losses and cumulative regret values. Loss at round `t` uses the iterate before that round's update. `metrics.checker` records the outcome of comparing the measured summary against the independent P11 reference.

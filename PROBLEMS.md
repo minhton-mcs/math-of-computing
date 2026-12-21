@@ -1,6 +1,6 @@
 # Problem registry
 
-The eight required anchors are registered as `implemented` and await review before they can be marked `verified`. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests.
+P11 is verified. The other seven required anchors are registered as `implemented` and await review. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests.
 
 ## Required anchors
 
@@ -11,7 +11,7 @@ The eight required anchors are registered as `implemented` and await review befo
 | P03 | A | Anchor | Independent | GD | Quadratic | [Divergence threshold](docs/problems/P03.md). Confirm divergence for $\eta>2/L$ with a nonzero top eigencomponent. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
 | P04 | A | Anchor | Independent | GD | Quadratic | [Monotone decrease](docs/problems/P04.md). For an $L$-smooth function and $0<\eta\le 1/L$, GD satisfies $f(x_{k+1})\le f(x_k)-\frac{\eta}{2}\lVert\nabla f(x_k)\rVert^2$. | Lecturer PDF; [Boyd & Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) |
 | P06 | B | Anchor | Independent | Adam | Stationary gradient sequence | [Adam bias correction](docs/problems/P06.md). Implemented with 50 regular cases and four adversarial cases, pending review. Under stationarity and $m_0=0$, $\mathbb{E}[m_t]=(1-\beta_1^t)\mathbb{E}[g]$, so $m_t/(1-\beta_1^t)$ is unbiased. | Lecturer PDF; [Kingma & Ba](https://arxiv.org/abs/1412.6980) |
-| P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | [Adam non-convergence](docs/problems/P11.md). Adam drifts toward $+1$ while AMSGrad approaches the optimum $-1$ on the Reddi sequence. Run `math-experiment --problem P11` for the adapter comparison. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
+| P11 | C | Anchor | WP B: Adam | Adam, AMSGrad | Reddi online problem | [Adam non-convergence](docs/problems/P11.md). Verified across 50 regular and five adversarial cases. Adam drifts toward $+1$ while AMSGrad approaches the optimum $-1$ on the Reddi sequence. Run `math-experiment --problem P11` for the three-seed adapter comparison. | Lecturer PDF; [Reddi et al.](https://openreview.net/references/pdf?id=HJRTlSAPf) |
 | P17 | D | Anchor | WP A: GD | GD, RMSProp | Small MLP | [Edge of stability](docs/problems/P17.md). Use power iteration with Hessian-vector products to test whether sharpness rises to about $2/\eta$ under full-batch GD; part (b) tests RMSProp's preconditioned sharpness $\lambda_{\max}(P^{-1}H)$ against the same threshold. All 50 regular seeds were classified `observed` in both parts. The experiment runs both registered adapters through the shared environment. | Lecturer PDF; [Cohen et al. 2021](https://arxiv.org/abs/2103.00065); [Cohen et al. 2022](https://arxiv.org/abs/2207.14484) |
 | P19 | E | Anchor | WP A: Quadratic | SGD | Quadratic | [SGD stationary covariance](docs/problems/P19.md). Solve $\Sigma=(I-\eta H)\Sigma(I-\eta H)+\eta^2 C/B$ with `scipy.linalg.solve_discrete_lyapunov`. | Lecturer PDF; [Mandt et al.](https://www.jmlr.org/papers/v18/17-214.html) |
 

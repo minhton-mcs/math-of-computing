@@ -33,6 +33,7 @@ def test_p11_rejects_malformed_and_non_finite_submissions() -> None:
         {},
         {**ref, "optimum_unique": "yes"},
         {**ref, "x_star": float("nan")},
+        {**ref, "x_star": 10**1000},
         {**ref, "amsgrad_regret": float("inf")},
         {**ref, "adam_final_x": "1.0"},
     )
