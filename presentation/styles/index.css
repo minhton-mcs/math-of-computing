@@ -21,7 +21,8 @@
 
   --mc-sans: Arial, 'Liberation Sans', sans-serif;
   --mc-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Menlo, Consolas, monospace;
-  --mc-type-title: 44px;
+  --mc-type-display: 44px;
+  --mc-type-title: 34px;
   --mc-type-body: 22px;
   --mc-type-note: 17px;
 
@@ -316,6 +317,7 @@
 }
 
 .slidev-layout.cover h1 {
+  font-size: var(--mc-type-display);
   margin: 0;
 }
 
@@ -699,6 +701,10 @@
   grid-template-columns: minmax(0, 1fr) 390px;
   align-items: center;
   gap: 2rem;
+}
+
+.slidev-layout.thank-you h1 {
+  font-size: var(--mc-type-display);
 }
 
 .slidev-layout.thank-you h1::after {
