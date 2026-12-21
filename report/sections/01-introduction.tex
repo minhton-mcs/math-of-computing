@@ -1,21 +1,58 @@
 % Target: one page.
 \section{Motivation and Syllabus Connections}
 \subsection{Why optimizer choice matters}
-\draftprompt{Open with two step sizes from the same point in a narrow valley. Introduce learning as repeated updates and pose the research question.}
+
+A model's architecture determines how it turns inputs into predictions, and
+its trainable parameters determine which predictions it makes. The data
+provide examples, and the loss measures how well the predictions match their
+targets. Even with good data and a suitable model, searching for parameters
+without an optimizer is like moving through a maze without a map. The loss
+rates the current parameters, and the optimizer chooses where to move and
+how far.
+
+That choice matters because training problems have different geometry and
+gradient costs. Gradient descent is a natural baseline for smooth problems
+with inexpensive full gradients. In a narrow quadratic valley, momentum
+can speed up progress along shallow directions \cite{polyak1964}.
+When gradient magnitudes differ across coordinates, adaptive methods such
+as Adam adjust each coordinate's step scale \cite{kingma2015}. When a full
+gradient is expensive, SGD can make cheaper updates from sampled data,
+at the cost of noisier steps \cite{mandt2017}.
+
+An established default such as Adam is a practical starting point.
+Understanding its update rule helps diagnose why training slows, oscillates,
+or stalls and whether changing the learning rate or the method could help.
+Convergence theory makes those diagnoses testable.
+
+Section~2 introduces the common objective, the optimizer updates, and the
+landscapes on which we test them. Section~3 turns the predictions into
+checkable problems and describes the benchmark protocol. Section~4 compares
+the predictions with measured rates, stability, and variability. Section~5 uses
+the discovery log to explain where the predictions held and which
+assumptions mattered when they broke down.
+
 \subsection{Connections to the course}
-The project uses four course areas to derive and check convergence predictions. Hypothesis testing provides an optional way to compare finite-run behavior.
 
-\paragraph{Linear algebra.}
-The Hessian eigenvectors give independent directions for gradient descent on a quadratic. The error in a direction with eigenvalue $\lambda_i$ is multiplied by $1-\eta\lambda_i$ at each step. The magnitudes of these multipliers determine stability and the worst-case contraction rate (P01 and P03). The heavy-ball recurrence uses the same directions to analyze the effect of momentum (P02).
+\noindent\textbf{Linear algebra.}
+Matrix--vector products compute predictions for many examples at once.
+Vectors represent parameters and their updates, and Hessian eigenvalues
+reveal which directions are steep or flat on a quadratic.
 
-\paragraph{Calculus.}
-The chain rule gives the handwritten gradients for the small MLP. Taylor expansion relates a proposed step to the slope and curvature of the objective. A smoothness bound on the Taylor remainder makes this relationship precise and gives a sufficient-decrease condition for gradient descent (P04).
+\noindent\textbf{Calculus.}
+Partial derivatives form the gradient, and the chain rule carries the
+prediction error back through the model. A directional derivative estimates
+whether a small move will lower the loss, while the Hessian describes
+curvature.
 
-\paragraph{Numerical methods.}
-Central differences check the handwritten derivatives in float64. On the MLP, power iteration with Hessian--vector products estimates sharpness along training without forming a dense Hessian. We compare the resulting stability measurements for GD and the preconditioned RMSProp update (P17).
+\noindent\textbf{Numerical methods.}
+Smoothness helps explain how large a gradient step can be before it
+overshoots. For a differentiable convex objective, a zero gradient is enough
+to identify a global minimum.
 
-\paragraph{Probability.}
-Thinking of gradients as random variables gives two separate predictions. Under a common gradient mean, Adam's first-moment bias correction recovers that mean in expectation (P06). With stable dynamics and finite noise covariance, constant-step SGD on a quadratic can have a stationary spread described by a discrete Lyapunov equation (P19).
-
-\paragraph{Hypothesis testing.}
-For an optional empirical rate comparison, pair optimizers on the same generated instances and seeds at a common gradient-evaluation budget. Predefine the rate metric, report the paired effect and its confidence interval, and test a zero mean difference when the assumptions and sample size support the test. This assesses sampling variation in measured rates over the chosen budget. The convergence results follow from their mathematical assumptions.
+\noindent\textbf{Probability and statistics.}
+A classifier's conditional probabilities give a negative log-likelihood loss,
+which penalizes low probability assigned to the observed label. P06 shows
+that Adam's bias-corrected first moment equals the gradient mean in
+expectation when that mean is constant. P19 uses the covariance of gradient
+noise to predict the stationary spread of constant-step SGD iterates around
+a quadratic minimizer.
