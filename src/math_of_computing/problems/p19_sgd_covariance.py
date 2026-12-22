@@ -104,6 +104,14 @@ def _as_matrix(value: Any, n: int) -> np.ndarray | None:
     return M
 
 
+def _relative(numerator: float, denominator: float) -> float:
+    """numerator / denominator, with 0/0 = 0 (exact zero answer) and x/0 = inf for x > 0."""
+    numerator, denominator = float(numerator), float(denominator)
+    if denominator > 0.0:
+        return numerator / denominator
+    return 0.0 if numerator == 0.0 else float("inf")
+
+
 def _summary(value: Any) -> Any:
     if isinstance(value, (str, int, float, bool, type(None))):
         return value
@@ -235,13 +243,15 @@ class P19SGDCovariance:
                     checks[name] = InvariantResult(False, actual=_summary(raw_sigma),
                                                    message=f"sigma must be a finite {n}x{n} float matrix")
             else:
-                residual = float(np.linalg.norm(Sigma - A @ Sigma @ A.T - Qd)
-                                 / (np.linalg.norm(Sigma) + np.linalg.norm(Qd)))
-                distance = float(np.linalg.norm(Sigma - truth) / np.linalg.norm(truth))
+                # Zero noise (C = 0) makes Sigma = 0 the exact answer, so every relative measure
+                # needs an explicit zero-denominator branch instead of dividing 0 by 0.
+                residual = _relative(np.linalg.norm(Sigma - A @ Sigma @ A.T - Qd),
+                                     np.linalg.norm(Sigma) + np.linalg.norm(Qd))
+                distance = _relative(np.linalg.norm(Sigma - truth), np.linalg.norm(truth))
                 norm = float(np.linalg.norm(Sigma))
-                asym = float(np.linalg.norm(Sigma - Sigma.T) / norm) if norm > 0 else np.inf
+                asym = _relative(np.linalg.norm(Sigma - Sigma.T), norm)
                 min_eig = float(np.min(np.linalg.eigvalsh(0.5 * (Sigma + Sigma.T))))
-                psd_ok = norm > 0 and asym <= SYMMETRY_RTOL and min_eig >= -PSD_RTOL * float(np.linalg.norm(Sigma, 2))
+                psd_ok = asym <= SYMMETRY_RTOL and min_eig >= -PSD_RTOL * float(np.linalg.norm(Sigma, 2))
                 checks["lyapunov-residual"] = InvariantResult(
                     residual <= RESIDUAL_RTOL, expected=0.0, actual=residual, tolerance=RESIDUAL_RTOL,
                     message="relative residual of Sigma = A Sigma A^T + eta^2 C / B")
