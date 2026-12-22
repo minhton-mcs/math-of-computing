@@ -1,6 +1,6 @@
 # Problem registry
 
-P11 is verified. The other seven required anchors are registered as `implemented` and await review. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests.
+P01–P04, P11, P17 and P19 are verified. P06 is registered as `implemented` and awaits review. Each owner maintains the problem in [the Python package](src/math_of_computing/problems/), the linked statement and worked solution, and targeted tests.
 
 ## Required anchors
 

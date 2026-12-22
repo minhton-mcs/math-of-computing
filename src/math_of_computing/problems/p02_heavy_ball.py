@@ -2,11 +2,11 @@
 import numpy as np
 from math_of_computing.core import ProblemMetadata
 from math_of_computing.problems.registry import register_problem
-from ._package_a_common import task_for, edge, spectrum, hb_params, mode_radius, checked, wrong, numeric_close
+from ._package_a_common import task_for, edge, spectrum, hb_params, mode_radius, checked, wrong, numeric_close, submitted_scalar
 
 
 class P02HeavyBall:
-    metadata=ProblemMetadata("P02","A","anchor","implemented","Polyak heavy-ball parameters and asymptotic rate", "Independent",
+    metadata=ProblemMetadata("P02","A","anchor","verified","Polyak heavy-ball parameters and asymptotic rate", "Independent",
                              ("heavy-ball",), ("quadratic",), "Polyak 1964; Nocedal & Wright Numerical Optimization §5.2", ("polyak-parameters","characteristic-roots"))
     def generate(self, seed):
         return task_for("P02", seed)
@@ -21,11 +21,20 @@ class P02HeavyBall:
         return wrong(self.reference_solution(task))
     def check(self, submission, task):
         mu,L=spectrum(task)
-        eta,beta,rho=hb_params(mu,L)
-        radii=[mode_radius(lam,eta,beta) for lam in (mu,L)]
-        inv=[("polyak-parameters",numeric_close(beta,rho**2),"beta=rho^2"),
-             ("characteristic-roots",all(numeric_close(t,rho,rtol=1e-6,atol=1e-7) for t in radii),"both endpoint characteristic roots have modulus rho"),
-             ("accelerated-rate",bool(rho < (L-mu)/(L+mu)) if L>mu else bool(rho==0),"compare asymptotic factors, not finite-step ratios")]
+        # Each identity is evaluated with the submitted (eta, beta, rho), not the reference.
+        eta=submitted_scalar(submission,"eta_star")
+        beta=submitted_scalar(submission,"beta_star")
+        rho=submitted_scalar(submission,"rho_asymptotic")
+        if eta is None or beta is None or rho is None or beta<0:
+            reason="submitted eta_star, beta_star >= 0 and rho_asymptotic must be finite numbers"
+            inv=[(name,False,reason) for name in ("polyak-parameters","characteristic-roots","accelerated-rate")]
+        else:
+            root=np.sqrt(beta)
+            radii=[mode_radius(lam,eta,beta) for lam in (mu,L)]
+            inv=[("polyak-parameters",numeric_close(1.+beta-eta*mu,2.*root) and numeric_close(1.+beta-eta*L,-2.*root) and numeric_close(beta,rho**2),
+                  "endpoint matching 1+beta-eta*mu = 2*sqrt(beta), 1+beta-eta*L = -2*sqrt(beta), and beta = rho^2"),
+                 ("characteristic-roots",all(numeric_close(t,rho,rtol=1e-6,atol=1e-7) for t in radii),"with the submitted eta and beta, both endpoint characteristic roots have modulus rho"),
+                 ("accelerated-rate",bool(0.<=rho<(L-mu)/(L+mu)) if L>mu else numeric_close(rho,0.),"submitted asymptotic rate beats the optimal GD factor (kappa-1)/(kappa+1)")]
         return checked(submission,self.reference_solution(task),inv,task["case"])
 
 

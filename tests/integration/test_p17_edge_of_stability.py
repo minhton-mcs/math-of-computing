@@ -30,7 +30,7 @@ def adversarial():
 def test_registered_metadata() -> None:
     assert isinstance(PROBLEM, p17.P17EdgeOfStability)
     meta = PROBLEM.metadata
-    assert (meta.problem_id, meta.owner, meta.kind, meta.status) == ("P17", "D", "anchor", "implemented")
+    assert (meta.problem_id, meta.owner, meta.kind, meta.status) == ("P17", "D", "anchor", "verified")
     assert meta.invariant_names == ("hvp-eigenvalue", "edge-of-stability", "rmsprop-preconditioned-edge")
     assert meta.optimizers == ("gd", "rmsprop") and meta.landscapes == ("mlp",)
 
@@ -194,6 +194,10 @@ def test_valid_negative_observation_passes(regular) -> None:
         lambda s: {**s, "ratios": s["ratios"][:-1]},
         lambda s: {**s, "sharpness": np.full_like(s["sharpness"], np.nan)},
         lambda s: {**s, "losses": ["a"] * len(s["losses"])},
+        lambda s: {**s, "losses": [str(v) for v in s["losses"]]},
+        lambda s: {**s, "sharpness": s["sharpness"].astype(str)},
+        lambda s: {**s, "ratios": np.ones_like(s["ratios"], dtype=bool)},
+        lambda s: {**s, "rmsprop": {**s["rmsprop"], "losses": [str(v) for v in s["rmsprop"]["losses"]]}},
         lambda s: {**s, "classification": "maybe"},
         lambda s: {k: v for k, v in s.items() if k != "rmsprop"},
         lambda s: {**s, "rmsprop": {**s["rmsprop"], "classification": "maybe"}},

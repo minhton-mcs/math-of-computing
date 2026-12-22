@@ -219,7 +219,7 @@ class P17EdgeOfStability:
         problem_id="P17",
         owner="D",
         kind="anchor",
-        status="implemented",
+        status="verified",
         title="MLP sharpness at the edge of stability",
         dependency="WP A: GD",
         optimizers=("gd", "rmsprop"),
@@ -551,9 +551,13 @@ def _parse_arrays(
         if key not in submission:
             raise ValueError(f"missing {name}")
         try:
-            value = np.asarray(submission[key], dtype=np.float64)
+            value = np.asarray(submission[key])
         except (TypeError, ValueError) as error:
             raise ValueError(f"{name} must be numeric") from error
+        # Only real numbers count: text such as "0.5" and bools are malformed.
+        if value.dtype.kind not in "iuf":
+            raise ValueError(f"{name} must contain real numbers")
+        value = value.astype(np.float64)
         if value.shape != shapes[key]:
             raise ValueError(f"{name} must have shape {shapes[key]}, got {value.shape}")
         if not np.all(np.isfinite(value)):

@@ -24,11 +24,11 @@ from math_of_computing.verification import check_gradient
 PROBLEM = P19SGDCovariance()
 
 
-def test_p19_is_registered_as_an_implemented_anchor() -> None:
+def test_p19_is_registered_as_a_verified_anchor() -> None:
     registered = get_problem("P19")
     assert isinstance(registered, P19SGDCovariance)
     meta = registered.metadata
-    assert (meta.kind, meta.owner, meta.status) == ("anchor", "E", "implemented")
+    assert (meta.kind, meta.owner, meta.status) == ("anchor", "E", "verified")
     assert meta.optimizers == ("sgd",) and meta.landscapes == ("quadratic",)
 
 
@@ -94,6 +94,16 @@ def test_checker_never_raises_on_malformed_submissions() -> None:
     for junk in (None, 3, {}, {"classification": FINITE}, {"classification": FINITE, "sigma": np.full((n, n), np.nan)},
                  {"classification": FINITE, "sigma": np.eye(n + 1)}, {"classification": FINITE, "sigma": np.zeros((n, n))}):
         assert not PROBLEM.check(junk, task).passed
+
+
+def test_text_and_bool_covariances_are_malformed() -> None:
+    task = PROBLEM.generate(0)
+    reference = PROBLEM.reference_solution(task)
+    assert PROBLEM.check(reference, task).passed
+    for sigma in (reference["sigma"].astype(str), [[str(v) for v in row] for row in reference["sigma"]],
+                  np.eye(task["H"].shape[0], dtype=bool)):
+        result = PROBLEM.check({**reference, "sigma": sigma}, task)
+        assert not result.passed and result.score < 1.0
 
 
 def test_check_does_not_mutate_task() -> None:

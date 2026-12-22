@@ -96,9 +96,13 @@ def _as_matrix(value: Any, n: int) -> np.ndarray | None:
     if value is None or isinstance(value, (str, bool)):
         return None
     try:
-        M = np.asarray(value, dtype=np.float64)
+        M = np.asarray(value)
     except (TypeError, ValueError, OverflowError):
         return None
+    # Only real numbers count: text such as "0.5" and bools are malformed.
+    if M.dtype.kind not in "iuf":
+        return None
+    M = M.astype(np.float64)
     if M.shape != (n, n) or not np.all(np.isfinite(M)):
         return None
     return M
@@ -123,7 +127,7 @@ class P19SGDCovariance:
         problem_id="P19",
         owner="E",
         kind="anchor",
-        status="implemented",
+        status="verified",
         title="Stationary SGD covariance via a discrete Lyapunov equation",
         dependency="WP A: Quadratic",
         optimizers=("sgd",),

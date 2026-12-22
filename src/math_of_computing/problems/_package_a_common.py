@@ -45,11 +45,34 @@ def numeric_close(got, want, rtol=1e-8, atol=1e-10):
     try:
         if isinstance(want, str) or want is None or isinstance(want, bool):
             return type(got) is type(want) and got == want
-        a = np.asarray(got, dtype=np.float64)
+        # Only real numbers (or arrays of them) count: text such as "10" and bools are malformed.
+        a = np.asarray(got)
+        if a.dtype.kind not in "iuf":
+            return False
+        a = a.astype(np.float64)
         b = np.asarray(want, dtype=np.float64)
         return a.shape == b.shape and bool(np.all(np.isfinite(a))) and bool(np.allclose(a, b, rtol=rtol, atol=atol))
     except (TypeError, ValueError, OverflowError):
         return False
+
+
+def submitted_scalar(submission, key):
+    """Return a submitted finite real number as float, or None if missing or malformed."""
+    if not isinstance(submission, dict):
+        return None
+    value = submission.get(key)
+    if isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating)):
+        return None
+    value = float(value)
+    return value if np.isfinite(value) else None
+
+
+def submitted_flag(submission, key):
+    """Return a submitted bool, or None if missing or not a bool."""
+    if not isinstance(submission, dict):
+        return None
+    value = submission.get(key)
+    return value if isinstance(value, bool) else None
 
 
 def checked(submission, expected, invariants, case_id):
