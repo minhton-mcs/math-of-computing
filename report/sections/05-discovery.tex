@@ -11,5 +11,4 @@
 With identical settings, AdamW at $\lambda=0$ is exactly Adam because the decay term in Equation~\eqref{eq:adamw} vanishes. All recorded metrics matched across the three seeds.
 \paragraph{Numerical stability in P06.} We learned that the float64 sigmoid can round to $0$ or $1$ for large logits, causing the probability form of binary cross-entropy to evaluate $\log(0)$. We compute the same per-example loss directly from the logit $z$ and binary label $y$ as $\operatorname{softplus}((1-2y)z)$ using \texttt{np.logaddexp}. With one example of each label and a shared logit of $\pm1000$, the mean loss is finite and equals $500$ for both signs.
 \paragraph{P11.} Explain the effect of a rare large gradient on the update scale. See Section~\ref{result:p11}.
-\paragraph{Optimizer Arena.} \draftprompt{Compare predictions across the tested settings and explain a reproducible pattern.}
 \paragraph{Conclusion.} \draftprompt{Answer the research question directly and state the limits of the tested settings.}

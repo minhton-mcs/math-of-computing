@@ -5,19 +5,19 @@
 \begingroup
 \small
 \noindent\begin{tabularx}{\linewidth}{@{}
-  l
+  >{\raggedright\arraybackslash}p{.25\linewidth}
   >{\raggedright\arraybackslash}p{.20\linewidth}
   >{\raggedright\arraybackslash}p{.24\linewidth}
   >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Member} & \textbf{Optimizer} & \textbf{Landscape} & \textbf{Anchor problems} \\
+\textbf{Member / ID} & \textbf{Optimizer} & \textbf{Landscape} & \textbf{Anchor problems} \\
 \midrule
-\memberLoc & GD, heavy-ball, Nesterov & Quadratic &
+\memberLoc\newline 21026007 & GD, heavy-ball, Nesterov & Quadratic &
   GD on a quadratic, Optimal heavy-ball, Divergence threshold, Monotone decrease \\
-\memberTruc & SGD & Rosenbrock & SGD stationary covariance \\
-\memberHoang & RMSProp & Small tanh MLP & Edge of stability \\
-\memberMinh & Adam, AdaGrad, AdamW & Logistic regression & Adam bias correction \\
-\memberQuang & AMSGrad & Reddi online problem & Adam non-convergence \\
+\memberTruc\newline 21026022 & SGD & Rosenbrock & SGD stationary covariance \\
+\memberHoang\newline 21026010 & RMSProp & Small tanh MLP & Edge of stability \\
+\memberMinh\newline 21026029 & Adam, AdaGrad, AdamW & Logistic regression & Adam bias correction \\
+\memberQuang\newline 21026042 & AMSGrad & Reddi online problem & Adam non-convergence \\
 \bottomrule
 \end{tabularx}\par
 \endgroup
