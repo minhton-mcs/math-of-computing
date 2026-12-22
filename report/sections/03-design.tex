@@ -37,69 +37,122 @@ for full-batch RMSProp
 \cite[sec.~2 and Fig.~5]{cohen2022adaptive}.
 \draftprompt{Connect GD and RMSProp sharpness to the local stability scale. Explain eigenpair checks and saddle probes.}
 \subsection{P06 --- Adam bias correction}\label{design:p06}
-Zero initialization pulls Adam's raw moment estimates toward zero in
-expectation during early updates. It also affects the parameter step.
-In Eqs.~\eqref{eq:adam-raw} and~\eqref{eq:adam}, setting $\epsilon=0$
-and using the default decay coefficients gives a first-step magnitude ratio
-of $(1-0.9)/\sqrt{1-0.999}\approx3.16$ between the uncorrected and corrected
-updates on a coordinate with a nonzero gradient \cite[Algorithm~1 and sec.~3]{kingma2015}.
 
 \paragraph{Problem and reference derivation.}
-The anchor asks for the expected raw and corrected first moments
-\cite[p.~6]{capstone}. Set $m_0=0$, fix $\beta_1\in[0,1)$, and let
-$t\geq1$ count completed updates. In a regular instance each scalar
-gradient $g_k$ has the same finite mean $\mu$ for $1\leq k\leq t$.
-The two submitted scalars are $\mathbb{E}[m_t]$ and
-$\mathbb{E}[\widehat m_t]$. Repeated substitution in Eq.~\eqref{eq:adam-raw}
-and the finite geometric series give
+For one gradient coordinate, Adam's raw first moment in
+Eq.~\eqref{eq:adam-raw} is
 \[
-  m_t=(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}g_k, \qquad
-  (1-\beta_1)\sum_{j=0}^{t-1}\beta_1^j=1-\beta_1^t.
+  m_t=\beta_1m_{t-1}+(1-\beta_1)g_t, \qquad \beta_1\in[0,1),
 \]
-By linearity of expectation, which also holds for correlated gradients,
-$\mathbb{E}[m_t]=(1-\beta_1^t)\mu$. The raw bias is $-\beta_1^t\mu$.
-Dividing by the positive weight $1-\beta_1^t$ gives
-$\mathbb{E}[\widehat m_t]=\mu$.
+where $g_t$ is the scalar gradient used in update $t\geq1$. Starting from
+$m_0=0$, the first two updates give
+\[
+  \begin{aligned}
+    m_1 &= (1-\beta_1)g_1, \\
+    m_2 &= \beta_1m_1+(1-\beta_1)g_2
+         = (1-\beta_1)(\beta_1g_1+g_2).
+  \end{aligned}
+\]
+The gradient weights sum to $1-\beta_1$ and $1-\beta_1^2$, respectively.
+For $\beta_1>0$, both totals are below one. Even if both gradients equal
+the same nonzero value, the raw moments are scaled toward zero.
+
+To track the contribution from the starting value, keep $m_0$ explicit
+while unrolling the recurrence. Assume each $g_k$ has the same finite
+mean $\mu=\mathbb{E}[g_k]$. By linearity of expectation and the finite
+geometric series,
+\[
+  \begin{aligned}
+    m_t &= \beta_1^t m_0+(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}g_k, \\
+    \mathbb{E}[m_t]
+        &= \beta_1^t m_0+(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}\mathbb{E}[g_k] \\
+        &= \beta_1^t m_0+(1-\beta_1^t)\mu.
+  \end{aligned}
+\]
+The bias relative to the common mean is
+$\mathbb{E}[m_t]-\mu=\beta_1^t(m_0-\mu)$. Thus the expected raw moment is
+pulled toward its starting value. With Adam's $m_0=0$, the bias is
+$-\beta_1^t\mu$.
+
+Adam's corrected first moment in Eq.~\eqref{eq:adam} divides by the total
+gradient weight $1-\beta_1^t>0$. With $m_0=0$,
+\[
+  \widehat m_t=\frac{m_t}{1-\beta_1^t}, \qquad
+  \mathbb{E}[\widehat m_t]
+    =\frac{\mathbb{E}[m_t]}{1-\beta_1^t}
+    =\frac{(1-\beta_1^t)\mu}{1-\beta_1^t}=\mu.
+\]
+The corrected first moment is therefore unbiased. P06 investigates this
+initialization bias and its correction by asking for both
+$\mathbb{E}[m_t]$ and $\mathbb{E}[\widehat m_t]$.
+
+The same argument applies to the raw second moment $v_t$. If the squared
+gradients share a finite mean $\nu=\mathbb{E}[g_k^2]$, then $v_0=0$ gives
+$\mathbb{E}[v_t]=(1-\beta_2^t)\nu$. Dividing by $1-\beta_2^t$ makes
+$\widehat v_t$ unbiased for $\nu$.
 
 \paragraph{Invariants and scoring.}
-The \texttt{uncorrected-expectation} check requires the first output to
-retain the factor $1-\beta_1^t$. The \texttt{bias-corrected-mean} check
-requires the second output to equal $\mu$ on regular instances.
-The checker evaluates the analytic targets independently of the optimizer
-and requires absolute error at most $10^{-12}$ on each field. This
-allows float64 rounding in the reference formulas while resolving the
-smallest nonzero raw target in the adversarial cases, $3\times10^{-6}$.
-The score is the fraction of checks passed, and both must pass. For
-$(\beta_1,t,\mu)=(0.9,2,2)$ the target pair is $(0.38,2)$, so returning
-$0.38$ twice scores $0.5$.
+The checker applies both invariants to each of the 54 cases (50 regular
+and four adversarial). It computes the theoretical expectations from each case's
+inputs and compares them with the submitted values. For a common mean
+$\mu$, the two checks are
+\begin{itemize}
+  \item \texttt{uncorrected-expectation} checks that the submitted raw
+    expectation agrees with $(1-\beta_1^t)\mu$.
+  \item \texttt{bias-corrected-mean} checks that the submitted corrected
+    expectation agrees with the common mean $\mu$.
+\end{itemize}
+A submitted value $x$ passes its check when the absolute error from its
+theoretical reference $y$ satisfies
+\[
+  |x-y|\leq 10^{-12}.
+\]
+This threshold allows for float64 rounding on the supplied cases. The score
+is the fraction of invariants satisfied, and both must pass.
 
 \paragraph{Adversarial cases.}
-For changing means $\mu_1$ and $\mu_2$, the same sum gives
+Linearity of expectation still applies when the gradient means change.
+Taking the expectation of each term in $m_2$ gives
 $\mathbb{E}[m_2]=(1-\beta_1)(\beta_1\mu_1+\mu_2)$ and
-$\mathbb{E}[\widehat m_2]=(\beta_1\mu_1+\mu_2)/(1+\beta_1)$.
-The four cases exercise the following expectations and failure modes.
+dividing by $1-\beta_1^2$ gives
+$\mathbb{E}[\widehat m_2]=(\beta_1\mu_1+\mu_2)/(1+\beta_1)$,
+a weighted average of the two means.
 
 \smallskip
-\noindent\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+{\small
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}cc>{\raggedright\arraybackslash}X@{}}
   \toprule
-  Case and inputs & (Raw, corrected) & What the case checks \\
+  Case and inputs & Expected raw & Expected corrected & What the case checks \\
   \midrule
-  Zero momentum & $(-2,-2)$ & With no memory, $m_t=g_t$ and both targets coincide. \\
-  $(\beta_1,t,\mu)=(0,3,-2)$ & & \\[2pt]
-  Vanishing bias & $(1-2^{-50},1)$ & The gap is below tolerance, so $1$ passes in either field. \\
-  $(\beta_1,t,\mu)=(0.5,50,1)$ & & \\[2pt]
-  Near-one first step & $(3\times10^{-6},3)$ & The small divisor exposes a wrong step index or adding $\epsilon$ to the correction. \\
-  $(\beta_1,t,\mu)=(0.999999,1,3)$ & & \\[2pt]
-  Changing means, $t=2$ & $(1,4/3)$ & The corrected moment retains both means. Returning the latest mean $1$ fails the second check. \\
-  $(\beta_1,\mu_1,\mu_2)=(0.5,2,1)$ & & \\
+  \textbf{Zero momentum}\newline $(\beta_1,t,\mu)=(0,3,-2)$
+    & $-2$ & $-2$
+    & With $\beta_1=0$, the raw moment equals the current gradient. The starting value has zero weight, so the bias vanishes and the correction leaves the expectation at $-2$. \\
+  \midrule
+  \textbf{Vanishing bias}\newline $(\beta_1,t,\mu)=(0.5,50,1)$
+    & $1-2^{-50}$ & $1$
+    & The bias magnitude decays as $0.5^t$. At $t=50$, it is about $8.9\times10^{-16}$, below the absolute tolerance, so $1$ passes in both fields. \\
+  \midrule
+  \textbf{Near-one first step}\newline $\beta_1=0.999999$, $t=1$, $\mu=3$
+    & $3\times10^{-6}$ & $3$
+    & After one update the raw expectation is only one millionth of the gradient mean. Dividing by the tiny first-step weight $1-\beta_1=10^{-6}$ should recover the full mean. \\
+  \midrule
+  \textbf{Changing means}\newline $t=2$, $\beta_1=0.5$,
+  $\mu_1=2$, $\mu_2=1$
+    & $1$ & $4/3$
+    & By linearity of expectation, the same weighted-sum formula applies as in the common-mean case. Bias correction gives a weighted average of the two means, which reduces to the common mean when they are equal. \\
   \bottomrule
-\end{tabularx}\par
+\end{tabularx}\par}
 
-\paragraph{Regular instance generation.}
-Seeds 0--49 set $t$ from 1 to 50. Each seed samples $\beta_1$ uniformly
-from $[\max(0.1,10^{-5/t}),0.95)$ and draws a mean with a random sign
-and magnitude in $[0.1,2)$. The two targets differ by at least $10^{-6}$
-on every regular instance, so returning the same value twice fails.
+\paragraph{Regular instances.}
+Each seed $s$ from 0 to 49 generates one instance with $t=s+1$ completed
+updates. The seed also initializes the random generator that draws
+$\beta_1$ uniformly from $[\max(0.1,10^{-5/t}),0.95)$ and gives the common
+mean $\mu$ a random sign and a uniform magnitude in $[0.1,2)$.
+Varying $t$ checks the power $\beta_1^t$ from the first update through
+later updates. Varying $\beta_1$ tests how quickly the initialization
+bias decays, while varying $\mu$ checks both signs and different bias
+magnitudes. The lower bound on $\beta_1$ keeps the raw and corrected
+expectations at least $10^{-6}$ apart in all 50 instances.
 See the \href{https://github.com/minhton-mcs/math-of-computing/blob/master/docs/problems/P06.md}{worked solution}
 and Section~\ref{result:p06} for the checker results and companion
 full-batch logistic regression experiment.
