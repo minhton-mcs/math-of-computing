@@ -1,14 +1,23 @@
 % Target: 1.25 pages.
-\section{Discovery Log and Conclusion}\label{report:discovery}
+\section{Discovery Log}
 \draftprompt{Compile one shared log. For each entry record the hypothesis, consequential surprise or dead end, evidence and mathematical interpretation.}
+
+\subsection{\memberLoc}\label{discovery:loc}
 \paragraph{P01.} Conditioning and loss of strong convexity. See Section~\ref{result:p01}.
 \paragraph{P02.} Repeated roots and transient behavior. See Section~\ref{result:p02}.
 \paragraph{P03.} Which initial conditions excite an unstable mode? See Section~\ref{result:p03}.
 \paragraph{P04.} Distinguish the sufficient-decrease and stability thresholds. See Section~\ref{result:p04}.
+
+\subsection{\memberTruc}\label{discovery:truc}
 \paragraph{P19.} Finite variance and the limits of the continuous approximation. See Section~\ref{result:p19}.
+
+\subsection{\memberHoang}\label{discovery:hoang}
 \paragraph{P17.} Interpret curvature alongside the actual iterate dynamics. See Section~\ref{result:p17}.
+
+\subsection{\memberMinh}\label{discovery:minh}
 \paragraph{P06.} Distinguish initialization bias from a changing gradient mean. See Section~\ref{result:p06}.
 With identical settings, AdamW at $\lambda=0$ is exactly Adam because the decay term in Equation~\eqref{eq:adamw} vanishes. All recorded metrics matched across the three seeds.
 \paragraph{Numerical stability in P06.} We learned that the float64 sigmoid can round to $0$ or $1$ for large logits, causing the probability form of binary cross-entropy to evaluate $\log(0)$. We compute the same per-example loss directly from the logit $z$ and binary label $y$ as $\operatorname{softplus}((1-2y)z)$ using \texttt{np.logaddexp}. With one example of each label and a shared logit of $\pm1000$, the mean loss is finite and equals $500$ for both signs.
+
+\subsection{\memberQuang}\label{discovery:quang}
 \paragraph{P11.} Explain the effect of a rare large gradient on the update scale. See Section~\ref{result:p11}.
-\paragraph{Conclusion.} \draftprompt{Answer the research question directly and state the limits of the tested settings.}

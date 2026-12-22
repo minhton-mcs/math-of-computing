@@ -2,7 +2,16 @@
 \usepackage[T5,T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,booktabs,tabularx,graphicx}
+\usepackage[nocompress]{cite}
 \usepackage{hyperref}
+
+% BibTeX reads the style control entry without assigning it a citation number.
+\makeatletter
+\newcommand{\bibliographycontrol}[1]{%
+  \if@filesw\immediate\write\@auxout{\string\citation{#1}}\fi
+}
+\makeatother
+
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{3}

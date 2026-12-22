@@ -40,7 +40,7 @@ where the optimizer requests a gradient. Full-batch uses all $n$ examples
 and gives the exact gradient. Single-example stochastic updates sample one
 example. Minibatch updates sample a subset with $1<|B_t|<n$, trading less
 work per update for a noisy estimate of the full gradient. The term SGD
-commonly also covers the minibatch case \cite[\S3.1]{mandt2017}.
+commonly also covers the minibatch case \cite[sec.~3.1]{mandt2017}.
 
 Figure~\ref{fig:optimizer-mindmap} recaps all nine optimizers and the
 limitation that motivates each branch.
@@ -57,23 +57,23 @@ For updates evaluated at the current iterate, $g_t$ denotes the gradient
 returned by the oracle at $x_{t-1}$ in update $t\geq 1$. Vector squares,
 square roots and divisions below act coordinatewise.
 
-\subsubsection{Gradient descent (GD)}
-GD follows $-\nabla f$ \cite[\S9.3]{boyd2004}.
+\subsubsection{Gradient descent (GD)}\label{foundations:gd}
+GD follows $-\nabla f$ \cite[sec.~9.3]{boyd2004}.
 \draftprompt{Explain curvature sensitivity and sketch the modal proof for the GD multiplier.}
 
-\subsubsection{Stochastic gradient descent (SGD)}
+\subsubsection{Stochastic gradient descent (SGD)}\label{foundations:sgd}
 The stochastic update replaces the full gradient with an estimate, for example
-a minibatch average \cite[\S3.1, Eqs.~(4)--(5)]{mandt2017}.
+a minibatch average \cite[sec.~3.1, Eqs.~(4)--(5)]{mandt2017}.
 \draftprompt{Discuss gradient cost and persistent constant-step variance.}
 
-\subsubsection{Momentum (heavy-ball)}
+\subsubsection{Momentum (heavy-ball)}\label{foundations:heavy-ball}
 Polyak's heavy-ball method adds the previous displacement
-\cite[\S2, Eq.~(9)]{polyak1964}.
+\cite[sec.~2, Eq.~(9)]{polyak1964}.
 \draftprompt{Explain momentum transients.}
 
-\subsubsection{Nesterov acceleration}
+\subsubsection{Nesterov acceleration}\label{foundations:nesterov}
 Nesterov evaluates the gradient at a look-ahead point
-\cite[\S2.2, scheme~(2.2.8)]{nesterov2004}.
+\cite[sec.~2.2, scheme~(2.2.8)]{nesterov2004}.
 
 \subsubsection{AdaGrad}\label{foundations:adagrad}
 AdaGrad (Adaptive Gradient) addresses the same imbalance as RMSProp in
@@ -82,7 +82,7 @@ one learning rate controls two very different update magnitudes. A rate
 large enough to make progress in the second coordinate can overshoot in
 the first, while reducing the rate can leave the second moving slowly.
 AdaGrad tracks gradient magnitudes by accumulating a separate sum of
-squared gradients for each coordinate \cite[\S3]{duchi2011}.
+squared gradients for each coordinate \cite[sec.~3]{duchi2011}.
 \begin{equation}
   s_0=0, \qquad s_t=s_{t-1}+g_t^2, \qquad
   x_t=x_{t-1}-\eta\frac{g_t}{\sqrt{s_t}+\epsilon}.
@@ -97,7 +97,7 @@ many updates.
 \subsubsection{RMSProp}\label{foundations:rmsprop}
 The coordinate scaling uses an exponential average of squared gradients
 \cite[Lecture~6e, slide~29]{hinton2012}. The adapter adds $\epsilon$ outside the
-square root, as in \cite[\S2, Eq.~(1)]{cohen2022adaptive}.
+square root, as in \cite[sec.~2, Eq.~(1)]{cohen2022adaptive}.
 \draftprompt{Discuss sensitivity to the averaging window.}
 
 \subsubsection{Adam}\label{foundations:adam}
@@ -106,7 +106,7 @@ gradients through the displacement, smoothing the update direction.
 AdaGrad and RMSProp remember squared gradients to adapt the step scale by
 coordinate. Adam combines both ideas by tracking an exponential average
 $m_t$ of gradients and an exponential average $v_t$ of squared gradients
-\cite[Algorithm~1 and \S3]{kingma2015}. With decay coefficients
+\cite[Algorithm~1 and sec.~3]{kingma2015}. With decay coefficients
 $\beta_1,\beta_2\in[0,1)$, the raw moments give the following uncorrected update.
 \begin{equation}
   \begin{aligned}
@@ -139,7 +139,7 @@ shrinkage step $-\eta\lambda x_{t-1}$. Feeding the regularized gradient
 $g_t+\lambda x_{t-1}$ into Adam instead mixes the penalty with the loss
 gradient in both $m_t$ and $v_t$. The effect of the penalty then depends on
 past weights and gradients. A large second moment can damp its effect in
-that coordinate \cite[\S2]{loshchilov2019}.
+that coordinate \cite[sec.~2]{loshchilov2019}.
 
 AdamW computes the same corrected moments as Adam from $g_t$ and applies
 decoupled weight decay directly to the current weights
@@ -152,30 +152,29 @@ decoupled weight decay directly to the current weights
 Every coordinate receives the same proportional decay $\eta\lambda$,
 independent of its gradient history.
 
-\subsubsection{AMSGrad}
+\subsubsection{AMSGrad}\label{foundations:amsgrad}
 AMSGrad takes a coordinatewise running maximum of the second-moment estimate
-\cite[\S4, Algorithm~2]{reddi2018}.
+\cite[sec.~4, Algorithm~2]{reddi2018}.
 \draftprompt{Explain how a past spike affects later steps.}
 \subsection{Landscape objectives and derivatives}\label{foundations:landscapes}
-\subsubsection{Quadratic}
+\subsubsection{Quadratic}\label{foundations:quadratic}
 The Hessian spectrum controls the conditioning of the positive-definite
-quadratic \cite[\S9.3.2]{boyd2004} and the modal rates of the fixed-step
-methods \cite[\S2, Proposition~1]{lessard2016}.
+quadratic \cite[sec.~9.3.2]{boyd2004} and the modal rates of the fixed-step
+methods \cite[sec.~2, Proposition~1]{lessard2016}.
 \draftprompt{Describe the gradient and the gradient context for the stochastic wrapper.}
-\subsubsection{Rosenbrock}
+\subsubsection{Rosenbrock}\label{foundations:rosenbrock}
 The benchmark uses Rosenbrock's two-dimensional curved-valley test function
-\cite{rosenbrock1960}. The landscape also supports the chained extension
-\cite[\S2.2, Eq.~(5)]{kok2009}.
+\cite{rosenbrock1960}. The landscape also supports the chained extension.
 \draftprompt{Give both partial derivatives and describe the curved valley.}
-\subsubsection{Small MLP}
-The landscape uses backpropagation for the gradient \cite{rumelhart1986}
-and differentiates the gradient in a given direction to obtain
-Hessian--vector products \cite[\S2]{pearlmutter1994}.
+\subsubsection{Small MLP}\label{foundations:mlp}
+The landscape uses backpropagation for the gradient and differentiates
+the gradient in a given direction to obtain
+Hessian--vector products \cite[sec.~2]{pearlmutter1994}.
 \draftprompt{Give the half mean squared error and the tanh derivatives.}
-\subsubsection{Logistic regression}
+\subsubsection{Logistic regression}\label{foundations:logistic}
 Logistic regression models the probability that a sample belongs to class
 $1$ given its features, written $p_i=\Pr(y_i=1\mid x_i)$
-\cite[\S7.1.1, Eq.~(7.3)]{boyd2004}. Here $x_i\in\mathbb{R}^d$ is the
+\cite[sec.~7.1.1, Eq.~(7.3)]{boyd2004}. Here $x_i\in\mathbb{R}^d$ is the
 column vector of features for sample $i$, and $y_i\in\{0,1\}$ is its
 observed label.
 
@@ -258,7 +257,7 @@ The Arena packs these derivatives into a vector of length $d+1$, with
 the intercept derivative last. Each weight derivative scales the residual
 by its feature values, so features at different scales can produce
 large differences in gradient magnitude across coordinates.
-\subsubsection{Reddi online problem}
+\subsubsection{Reddi online problem}\label{foundations:reddi}
 The periodic linear losses on $[-1,1]$ are based on Reddi, Kale and Kumar's
-counterexample and synthetic comparison \cite[Appendix~A and \S5]{reddi2018}.
+counterexample and synthetic comparison \cite[Appendix~A and sec.~5]{reddi2018}.
 \draftprompt{Define the constrained linear losses, their slopes and the fixed comparator.}

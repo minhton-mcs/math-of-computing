@@ -15,7 +15,7 @@ Use one unnumbered opening page for the VGU title, workload distribution, and AI
 | 2 Mathematical foundations | 2.75 | 02-foundations.tex |
 | 3 Problem-set design | 3.5 | 03-design.tex |
 | 4 Experimental results | 2.5 | 04-results.tex |
-| 5 Discovery log and conclusion | 1.25 | 05-discovery.tex |
+| 5 Discovery log | 1.25 | 05-discovery.tex |
 
 Use main.tex for order, metadata.tex for the cover, macros.tex for shared notation and references.bib for sources. Each owner can supply problems/Pxx.tex and results/Pxx.tex under sections/ for inclusion with LaTeX input commands. Use labels such as eq:gd, design:p01 and result:p01 to connect the update, reference answer and observation. Keep the complete rule-by-rule solutions in [the problem documents](../docs/problems/).
 
@@ -73,13 +73,13 @@ Use **one short subsection per anchor** in the order above. Give the prediction,
 - Mark **PASS** when all required cases and invariants pass and **FAIL** when a required check fails. Show missing evidence as pending during drafting. Record verification status separately. A correctly detected divergence or inapplicable edge can pass.
 - Work through one saved P01 instance in §4.1 and one P19 instance in §4.5. Show inputs, rule, substitution, reference value, observation and decision.
 
-## 5. Discovery log and conclusion
+## 5. Discovery log
 
-Compile [one shared log](../docs/DISCOVERY_LOG.md) with one labeled entry per anchor. Give each a prediction, a consequential surprise or failed attempt, evidence linked to §4, and the assumption that explains it. Finish with a short answer to the opening question and the limits of the tested settings.
+Use the [shared discovery log](../docs/DISCOVERY_LOG.md) to group the anchor entries under each member's name. Give each entry a prediction, a consequential surprise or failed attempt, evidence linked to §4, and the assumption that explains it.
 
 ## Build the draft
 
-Run from the repository root with LaTeX, BibTeX and T5 Vietnamese font encoding support installed. On Debian and Ubuntu, `texlive-lang-other` provides T5 support.
+Run from the repository root with LaTeX, BibTeX, the `IEEEtran` bibliography style and T5 Vietnamese font encoding support installed. On Debian and Ubuntu, `texlive-publishers` provides `IEEEtran` and `texlive-lang-other` provides T5 support.
 
 ```sh
 cd report

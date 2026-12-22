@@ -10,31 +10,31 @@ The minimax fixed step and worst-case parameter contraction on a
 positive-definite quadratic are given in \cite[Proposition~1 and Appendix~A]{lessard2016}.
 \draftprompt{Balance the endpoint multipliers and discuss $\kappa=10^6$ and $\mu=0$.}
 \subsection{P02 --- Optimal heavy-ball}\label{design:p02}
-For the heavy-ball recurrence \cite[\S2, Eq.~(9)]{polyak1964}, the
+For the heavy-ball recurrence \cite[sec.~2, Eq.~(9)]{polyak1964}, the
 quadratic tuning and spectral rate are given in \cite[Proposition~1]{lessard2016}.
 \draftprompt{Derive the parameters from the modal characteristic roots.}
 \subsection{P03 --- GD divergence threshold}\label{design:p03}
 The GD factor $1-\eta\lambda$ yields the instability threshold $2/L$
 for a nonzero component along the top eigenspace
-\cite[\S2]{cohen2021edge}.
+\cite[sec.~2]{cohen2021edge}.
 \draftprompt{Analyze the top mode and its initial amplitude around $2/L$.}
 \subsection{P04 --- Monotone decrease}\label{design:p04}
 For the quadratic instances, the upper bound along the negative gradient
 gives sufficient decrease for $0<\eta\le 1/L$
-\cite[\S9.3.1, Eq.~(9.17)]{boyd2004}.
+\cite[sec.~9.3.1, Eq.~(9.17)]{boyd2004}.
 \draftprompt{Substitute the GD update into the smoothness inequality.}
 \subsection{P19 --- SGD stationary covariance}\label{design:p19}
 With $A=I-\eta H$ and additive gradient noise of covariance $C/B$, the
 stationary equation $\Sigma=A\Sigma A^\top+\eta^2 C/B$ is the discrete-time
 covariance identity of \cite[Theorem~1, Eq.~(6)]{liu2021} in our notation.
 The continuous-time approximation used for comparison follows
-\cite[\S3.2]{mandt2017}.
+\cite[sec.~3.2]{mandt2017}.
 \draftprompt{Derive the discrete Lyapunov equation and classify the stability and finite-variance exceptions.}
 \subsection{P17 --- Edge of stability}\label{design:p17}
 Full-batch GD experiments motivate the $2/\eta$ threshold for sharpness
-\cite[\S\S2--3]{cohen2021edge}. Part~(b) uses preconditioned sharpness
+\cite[secs.~2--3]{cohen2021edge}. Part~(b) uses preconditioned sharpness
 for full-batch RMSProp
-\cite[\S2 and Fig.~5]{cohen2022adaptive}.
+\cite[sec.~2 and Fig.~5]{cohen2022adaptive}.
 \draftprompt{Connect GD and RMSProp sharpness to the local stability scale. Explain eigenpair checks and saddle probes.}
 \subsection{P06 --- Adam bias correction}\label{design:p06}
 Zero initialization pulls Adam's raw moment estimates toward zero in
@@ -42,7 +42,7 @@ expectation during early updates. It also affects the parameter step.
 In Eqs.~\eqref{eq:adam-raw} and~\eqref{eq:adam}, setting $\epsilon=0$
 and using the default decay coefficients gives a first-step magnitude ratio
 of $(1-0.9)/\sqrt{1-0.999}\approx3.16$ between the uncorrected and corrected
-updates on a coordinate with a nonzero gradient \cite[Algorithm~1 and \S3]{kingma2015}.
+updates on a coordinate with a nonzero gradient \cite[Algorithm~1 and sec.~3]{kingma2015}.
 
 \paragraph{Problem and reference derivation.}
 The anchor asks for the expected raw and corrected first moments
@@ -116,6 +116,6 @@ P05 uses the standard Nesterov tuning and its quadratic spectral rate
 condition and running maximum to spike-and-tail gradients
 \cite[Eq.~(2) and Algorithm~2]{reddi2018}. P12 evaluates the regret and
 momentum expressions in Appendix~D of the 2018 conference version. The
-2019 revision changes a coefficient in the regret bound \cite{reddi2018}.
+2019 revision changes a coefficient in the regret bound \cite{reddi2019}.
 P13 uses the weighted projection in AMSGrad and its nonexpansiveness in
 the same metric \cite[Algorithm~2 and Appendix~G, Lemma~4]{reddi2018}.
