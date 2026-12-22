@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+import warnings
 
 import numpy as np
 import pytest
@@ -16,6 +17,7 @@ from math_of_computing.problems.p19_sgd_covariance import (
     HEAVY_TAILED,
     UNSTABLE,
     P19SGDCovariance,
+    _task,
 )
 from math_of_computing.verification import check_gradient
 
@@ -100,6 +102,47 @@ def test_check_does_not_mutate_task() -> None:
     PROBLEM.check(PROBLEM.reference_solution(task), task)
     for key, value in before.items():
         np.testing.assert_array_equal(task[key], value)
+
+
+@pytest.mark.parametrize("H, eta, batch", [
+    (np.diag([1.0, 2.0]), 0.3, 4),       # stable, eta*lambda < 1
+    (np.diag([0.5, 4.0]), 0.45, 2),      # stable with an oscillating fast mode
+    ([[1.0]], 0.5, 1),                   # scalar
+])
+def test_zero_noise_accepts_the_exact_zero_covariance_without_warnings(H, eta, batch) -> None:
+    n = np.asarray(H).shape[0]
+    task = _task("zero-noise", H, np.zeros((n, n)), eta, batch)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")    # any divide/invalid RuntimeWarning fails the test
+        reference = PROBLEM.reference_solution(task)
+        assert reference["classification"] == FINITE
+        np.testing.assert_array_equal(reference["sigma"], np.zeros((n, n)))
+        result = PROBLEM.check({"classification": FINITE, "sigma": np.zeros((n, n))}, task)
+        assert result.passed and result.score == 1.0
+        for name in ("lyapunov-residual", "stationary-covariance", "symmetric-psd"):
+            assert result.invariants[name].actual == 0.0
+        assert PROBLEM.check(reference, task).passed
+        # A nonzero matrix is wrong when there is no noise.
+        for wrong in (np.eye(n), 1e-6 * np.eye(n), -np.eye(n)):
+            assert not PROBLEM.check({"classification": FINITE, "sigma": wrong}, task).passed
+        assert not PROBLEM.check({"classification": UNSTABLE, "sigma": None}, task).passed
+
+
+def test_zero_noise_does_not_change_boundary_or_cauchy_classifications() -> None:
+    cases = {c.case_id: c.task for c in PROBLEM.adversarial_cases()}
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        for case_id, expected in (("stability-boundary-eta-2-over-L", UNSTABLE),
+                                  ("singular-hessian-random-walk", UNSTABLE),
+                                  ("pdf-cauchy-heavy-tailed", HEAVY_TAILED)):
+            task = dict(cases[case_id], noise_cov=np.zeros_like(cases[case_id]["noise_cov"]))
+            n = task["H"].shape[0]
+            assert PROBLEM.reference_solution(task) == {"classification": expected, "sigma": None}
+            assert PROBLEM.check({"classification": expected, "sigma": None}, task).passed
+            # Sigma = 0 also solves the boundary equation when C = 0, but it is not unique,
+            # so the label still must be the non-finite one and a number is still rejected.
+            assert not PROBLEM.check({"classification": FINITE, "sigma": np.zeros((n, n))}, task).passed
+            assert not PROBLEM.check({"classification": expected, "sigma": np.zeros((n, n))}, task).passed
 
 
 # ---------------------------------------------------------------- stochastic wrapper
