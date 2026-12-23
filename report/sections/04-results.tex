@@ -64,4 +64,55 @@ norms and larger training-loss gaps than corrected Adam on every seed.
   \label{fig:p06-learning-curves}
 \end{figure}
 \subsection{Adam and AMSGrad on the Reddi sequence}\label{result:p11}
-\anchorverdict{} \draftprompt{Show trajectories and regret with the exact Adam variant and comparator. See Section~\ref{design:p11} for the reference.}
+\textbf{PASS.} All 50 regular cases (seeds 0--49) and all five adversarial
+cases passed all four invariants ($\text{score}=1.0$, $\text{rtol}=10^{-8}$,
+$\text{atol}=10^{-10}$, max runtime $0.28\text{ s}$) in
+\texttt{results/p11.json} and \texttt{results/\allowbreak checker\_results.json}, while
+swapped Adam/AMSGrad answers, wrong optimum classifications, non-finite
+regrets, and malformed schemas were rejected.
+
+The Arena experiment (\texttt{experiments/\allowbreak p11\_reddi.py}, saved in
+\texttt{results/\allowbreak p11-\allowbreak experiment-\allowbreak seed-0.json} through
+\texttt{seed-2.json}) pits WP~B's \emph{bias-corrected} Adam
+(Eq.~\eqref{eq:adam}) against WP~C's original Reddi AMSGrad
+(Eq.~\eqref{eq:amsgrad}) under convention
+\texttt{bias-\allowbreak corrected-\allowbreak adam-vs-\allowbreak reddi-amsgrad}
+($\epsilon=10^{-8}$, $\beta_1=0$, $\alpha_t=\alpha/\sqrt{t}$, comparator
+$x^\star=-1$). Table~\ref{tab:p11-reddi} combines seeds 0--2 with the Section~5
+checker case (\texttt{results/p11.json}, original Reddi Adam).
+
+% Source: results/p11-experiment-seed-{0,1,2}.json and results/p11.json
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Run & $C$ & $T$ & Adam $x_T$ & Adam $\bar R_T$ & AMSGrad $x_T$ & AMSGrad $\bar R_T$ \\
+    \midrule
+    Seed 0 & 8.733 & 993 & $+1.0000$ & 4.5052 & $-0.9956$ & 0.0919 \\
+    Seed 1 & 7.606 & 909 & $+1.0000$ & 3.7629 & $-0.9923$ & 0.0716 \\
+    Seed 2 & 5.355 & 1023 & $+1.0000$ & 2.2531 & $-0.9928$ & 0.0657 \\
+    Sec.~5 ($\beta_1=0.9,\beta_2=0.99$) & 1010 & 20200 & $+1.0000$ & 0.6247 & $-0.6700$ & 0.5208 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Adam vs.\ AMSGrad on the Reddi sequence ($x^\star=-1$). Seeds 0--2
+    pair WP~B's bias-corrected Adam with original Reddi AMSGrad; Section~5 is
+    the nonzero-momentum adversarial case in \texttt{results/p11.json}.}
+  \label{tab:p11-reddi}
+\end{table}
+
+Across seeds 0--2, bias-corrected Adam rebounds to $+1.0000$ every cycle
+(minimum iterate $+0.127$ to $+0.396$) with linear regret above Theorem~1's
+bound, whereas AMSGrad hits $-1$ by step 37 on seed 0, ends near $-0.99$, and
+cuts average regret by $34\times$--$53\times$ (Figure~\ref{fig:p11-arena}).
+Because $(1-\beta_2^t)\to 1$ rapidly while spikes recur, debiasing does not
+restore $\Gamma_{t+1}\succeq 0$, whereas $\hat v_t$ preserves the spike scale.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.78\linewidth,trim=0 26 0 0,clip]{../results/figures/arena/fig4_p11_adam_vs_amsgrad.png}
+  \caption{Bias-corrected Adam versus original Reddi AMSGrad on P11. Left:
+    seed-0 trajectory $x_t$ ($C=8.733$, $T=993$). Right: average regret
+    $R_t/t$ across seeds 0--2.}
+  \label{fig:p11-arena}
+\end{figure}
