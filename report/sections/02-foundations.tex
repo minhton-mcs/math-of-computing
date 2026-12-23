@@ -1,5 +1,5 @@
 % Target: 2.75 pages.
-\section{Mathematical Foundations}
+\section{Mathematical Foundations}\label{sec:foundations}
 \subsection{Optimization problem formulation}\label{foundations:formulation}
 
 For a fixed landscape, each optimizer faces the same minimization problem
@@ -12,35 +12,16 @@ For a fixed landscape, each optimizer faces the same minimization problem
 Here $x\in\mathbb{R}^d$ is the parameter vector, $\mathcal{X}$ is the feasible
 set, and $f$ is the scalar objective. In supervised training, a common
 objective is the mean loss $f(x)=\frac{1}{n}\sum_{i=1}^{n}\ell_i(x)$,
-where $\ell_i(x)$ is the loss on training example $i$.
-Within a comparison the methods start from the same point and are evaluated
-against the same objective. An update can add its own regularization, as
-AdamW does through decoupled weight decay.
-
-Given gradient information at step $t$, most of the methods in
-Section~\ref{foundations:optimizers} ask two questions.
-\begin{itemize}
-  \item \emph{Which direction should we move?} Momentum carries information
-    from earlier steps, and Nesterov evaluates the gradient at a look-ahead
-    point.
-  \item \emph{How far should we move?} The learning rate sets a scale, and
-    adaptive methods can rescale each coordinate separately, changing both
-    the length and direction of the update.
-\end{itemize}
-These choices affect how quickly the method makes progress.
-
-\paragraph{Full-batch, stochastic and minibatch gradients.}
-For an average loss, the gradient used in an update can be written as
+where $\ell_i(x)$ is the loss on training example $i$. At step $t$, the
+optimizer evaluates the average gradient over a batch $B_t$ at a point $z$.
 \begin{equation}
   g_t(z)=\frac{1}{|B_t|}\sum_{i\in B_t}\nabla\ell_i(z),
   \label{eq:batch-gradient}
 \end{equation}
-where $B_t$ contains the examples used at step $t$ and $z$ is the point
-where the optimizer requests a gradient. Full-batch uses all $n$ examples
-and gives the exact gradient. Single-example stochastic updates sample one
-example. Minibatch updates sample a subset with $1<|B_t|<n$, trading less
-work per update for a noisy estimate of the full gradient. The term SGD
-commonly also covers the minibatch case \cite[sec.~3.1]{mandt2017}.
+Full-batch updates use all $n$ examples and give the exact gradient.
+Stochastic updates based on a single example or a minibatch
+($1<|B_t|<n$) reduce the work per update and use a noisy estimate of the
+full gradient.
 
 Figure~\ref{fig:optimizer-mindmap} recaps all nine optimizers and the
 limitation that motivates each branch.
@@ -58,22 +39,22 @@ returned by the oracle at $x_{t-1}$ in update $t\geq 1$. Vector squares,
 square roots and divisions below act coordinatewise.
 
 \subsubsection{Gradient descent (GD)}\label{foundations:gd}
-GD follows $-\nabla f$ \cite[sec.~9.3]{boyd2004}.
+GD follows $-\nabla f$ \cite{boyd2004}.
 \draftprompt{Explain curvature sensitivity and sketch the modal proof for the GD multiplier.}
 
 \subsubsection{Stochastic gradient descent (SGD)}\label{foundations:sgd}
 The stochastic update replaces the full gradient with an estimate, for example
-a minibatch average \cite[sec.~3.1, Eqs.~(4)--(5)]{mandt2017}.
+a minibatch average \cite{mandt2017}.
 \draftprompt{Discuss gradient cost and persistent constant-step variance.}
 
 \subsubsection{Momentum (heavy-ball)}\label{foundations:heavy-ball}
 Polyak's heavy-ball method adds the previous displacement
-\cite[sec.~2, Eq.~(9)]{polyak1964}.
+\cite{polyak1964}.
 \draftprompt{Explain momentum transients.}
 
 \subsubsection{Nesterov acceleration}\label{foundations:nesterov}
 Nesterov evaluates the gradient at a look-ahead point
-\cite[sec.~2.2, scheme~(2.2.8)]{nesterov2004}.
+\cite{nesterov2004}.
 
 \subsubsection{AdaGrad}\label{foundations:adagrad}
 AdaGrad (Adaptive Gradient) addresses the same imbalance as RMSProp in
@@ -82,7 +63,7 @@ one learning rate controls two very different update magnitudes. A rate
 large enough to make progress in the second coordinate can overshoot in
 the first, while reducing the rate can leave the second moving slowly.
 AdaGrad tracks gradient magnitudes by accumulating a separate sum of
-squared gradients for each coordinate \cite[sec.~3]{duchi2011}.
+squared gradients for each coordinate \cite{duchi2011}.
 \begin{equation}
   s_0=0, \qquad s_t=s_{t-1}+g_t^2, \qquad
   x_t=x_{t-1}-\eta\frac{g_t}{\sqrt{s_t}+\epsilon}.
@@ -96,8 +77,8 @@ many updates.
 
 \subsubsection{RMSProp}\label{foundations:rmsprop}
 The coordinate scaling uses an exponential average of squared gradients
-\cite[Lecture~6e, slide~29]{hinton2012}. The adapter adds $\epsilon$ outside the
-square root, as in \cite[sec.~2, Eq.~(1)]{cohen2022adaptive}.
+\cite{hinton2012}. The adapter adds $\epsilon$ outside the
+square root, as in \cite{cohen2022adaptive}.
 \draftprompt{Discuss sensitivity to the averaging window.}
 
 \subsubsection{Adam}\label{foundations:adam}
@@ -106,7 +87,7 @@ gradients through the displacement, smoothing the update direction.
 AdaGrad and RMSProp remember squared gradients to adapt the step scale by
 coordinate. Adam combines both ideas by tracking an exponential average
 $m_t$ of gradients and an exponential average $v_t$ of squared gradients
-\cite[Algorithm~1 and sec.~3]{kingma2015}. With decay coefficients
+\cite{kingma2015}. With decay coefficients
 $\beta_1,\beta_2\in[0,1)$, the raw moments give the following uncorrected update.
 \begin{equation}
   \begin{aligned}
@@ -139,11 +120,11 @@ shrinkage step $-\eta\lambda x_{t-1}$. Feeding the regularized gradient
 $g_t+\lambda x_{t-1}$ into Adam instead mixes the penalty with the loss
 gradient in both $m_t$ and $v_t$. The effect of the penalty then depends on
 past weights and gradients. A large second moment can damp its effect in
-that coordinate \cite[sec.~2]{loshchilov2019}.
+that coordinate \cite{loshchilov2019}.
 
 AdamW computes the same corrected moments as Adam from $g_t$ and applies
 decoupled weight decay directly to the current weights
-\cite[Algorithm~2]{loshchilov2019}.
+\cite{loshchilov2019}.
 \begin{equation}
   x_t=(1-\eta\lambda)x_{t-1}
       -\eta\frac{\widehat m_t}{\sqrt{\widehat v_t}+\epsilon}.
@@ -154,13 +135,13 @@ independent of its gradient history.
 
 \subsubsection{AMSGrad}\label{foundations:amsgrad}
 AMSGrad takes a coordinatewise running maximum of the second-moment estimate
-\cite[sec.~4, Algorithm~2]{reddi2018}.
+\cite{reddi2018}.
 \draftprompt{Explain how a past spike affects later steps.}
 \subsection{Landscape objectives and derivatives}\label{foundations:landscapes}
 \subsubsection{Quadratic}\label{foundations:quadratic}
 The Hessian spectrum controls the conditioning of the positive-definite
-quadratic \cite[sec.~9.3.2]{boyd2004} and the modal rates of the fixed-step
-methods \cite[sec.~2, Proposition~1]{lessard2016}.
+quadratic \cite{boyd2004} and the modal rates of the fixed-step
+methods \cite{lessard2016}.
 \draftprompt{Describe the gradient and the gradient context for the stochastic wrapper.}
 \subsubsection{Rosenbrock}\label{foundations:rosenbrock}
 The benchmark uses Rosenbrock's two-dimensional curved-valley test function
@@ -169,12 +150,12 @@ The benchmark uses Rosenbrock's two-dimensional curved-valley test function
 \subsubsection{Small MLP}\label{foundations:mlp}
 The landscape uses backpropagation for the gradient and differentiates
 the gradient in a given direction to obtain
-Hessian--vector products \cite[sec.~2]{pearlmutter1994}.
+Hessian--vector products \cite{pearlmutter1994}.
 \draftprompt{Give the half mean squared error and the tanh derivatives.}
 \subsubsection{Logistic regression}\label{foundations:logistic}
 Logistic regression models the probability that a sample belongs to class
 $1$ given its features, written $p_i=\Pr(y_i=1\mid x_i)$
-\cite[sec.~7.1.1, Eq.~(7.3)]{boyd2004}. Here $x_i\in\mathbb{R}^d$ is the
+\cite{boyd2004}. Here $x_i\in\mathbb{R}^d$ is the
 column vector of features for sample $i$, and $y_i\in\{0,1\}$ is its
 observed label.
 
@@ -191,43 +172,29 @@ logit $z_i$ gives the class-$1$ probability $p_i$.
 \end{equation}
 We set a probability threshold $\tau$ to assign a class. We predict class
 $1$ if $p_i\geq\tau$ and class $0$ otherwise. The default threshold is
-$\tau=0.5$. Figure~\ref{fig:logistic-synthetic} illustrates the resulting
-linear decision boundary for two features.
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics{assets/logistic-synthetic.pdf}
-  \caption{Binary classification with a linear decision boundary (dashed line).}
-  \label{fig:logistic-synthetic}
-\end{figure}
+$\tau=0.5$.
 
 \paragraph{Binary cross-entropy.}
 Training aims to maximize the probability assigned to the observed label.
 The logarithm preserves this ordering, and the minus sign turns
-maximizing the log probability into minimizing a loss. Since the log of
-a probability in $(0,1]$ is nonpositive, its negative is nonnegative.
+maximizing the log probability into minimizing a loss.
 
 Entropy $H(P)$ measures the average negative log probability of labels
-under their own distribution $P$. It is positive when both labels have
-positive probability. Cross-entropy $H(P,Q)$ averages over the same labels
+under their own distribution $P$. Cross-entropy $H(P,Q)$ averages over the same labels
 using the probabilities assigned by the model $Q$.
 \begin{align*}
   H(P)&=-\sum_{y\in\{0,1\}} P(y)\log P(y), &
   H(P,Q)&=-\sum_{y\in\{0,1\}} P(y)\log Q(y).
 \end{align*}
-We use the convention $0\log 0=0$. For sample $i$, the observed label gives
+For sample $i$, the observed label gives
 $P_i(1)=y_i$ and $P_i(0)=1-y_i$, while the model assigns $Q_i(1)=p_i$ and
-$Q_i(0)=1-p_i$. Therefore, only the observed label contributes to the
-cross-entropy, giving the loss $\ell_i=H(P_i,Q_i)=-\log Q_i(y_i)$.
-Averaging this loss over the samples gives the training objective $L$.
+$Q_i(0)=1-p_i$. Averaging the per-sample cross-entropy $\ell_i=H(P_i,Q_i)$
+gives the training objective $L$.
 \begin{equation}
-  \ell_i=-y_i\log p_i-(1-y_i)\log(1-p_i),\qquad
+  \ell_i=-\log Q_i(y_i)=-y_i\log p_i-(1-y_i)\log(1-p_i),\qquad
   L(w,b)=\frac{1}{n}\sum_{i=1}^{n}\ell_i.
   \label{eq:logistic-loss}
 \end{equation}
-The implementation evaluates $\ell_i$ as
-$\operatorname{logaddexp}(0,(1-2y_i)z_i)$ to avoid taking logs of
-probabilities rounded to $0$ or $1$.
 
 \paragraph{Gradient.}
 Differentiate the cross-entropy with respect to $p_i$ and the sigmoid with
@@ -253,11 +220,7 @@ and averaging over the samples gives
   \frac{\partial L}{\partial b}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i).
   \label{eq:logistic-gradient}
 \end{equation}
-The Arena packs these derivatives into a vector of length $d+1$, with
-the intercept derivative last. Each weight derivative scales the residual
-by its feature values, so features at different scales can produce
-large differences in gradient magnitude across coordinates.
 \subsubsection{Reddi online problem}\label{foundations:reddi}
 The periodic linear losses on $[-1,1]$ are based on Reddi, Kale and Kumar's
-counterexample and synthetic comparison \cite[Appendix~A and sec.~5]{reddi2018}.
+counterexample and synthetic comparison \cite{reddi2018}.
 \draftprompt{Define the constrained linear losses, their slopes and the fixed comparator.}

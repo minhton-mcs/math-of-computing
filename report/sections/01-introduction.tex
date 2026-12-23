@@ -12,24 +12,18 @@ how far.
 
 That choice matters because training problems have different geometry and
 gradient costs. Gradient descent is a natural baseline for smooth problems
-with inexpensive full gradients. In a narrow quadratic valley, momentum
-can speed up progress along shallow directions \cite{polyak1964}.
-When gradient magnitudes differ across coordinates, adaptive methods such
-as Adam adjust each coordinate's step scale \cite{kingma2015}. When a full
-gradient is expensive, SGD can make cheaper updates from sampled data,
-at the cost of noisier steps \cite{mandt2017}.
-
-An established default such as Adam is a practical starting point.
+with inexpensive full gradients. Adam is often chosen by default as a
+practical starting point.
 Understanding its update rule helps diagnose why training slows, oscillates,
 or stalls and whether changing the learning rate or the method could help.
 Convergence theory makes those diagnoses testable.
 
-Section~2 introduces the common objective, the optimizer updates, and the
-landscapes on which we test them. Section~3 turns the predictions into
-checkable problems and describes how they are verified. Section~4 compares
-the predictions with measured rates, stability, and variability. Section~5 uses
-the discovery log to explain where the predictions held and which
-assumptions mattered when they broke down.
+Section~\ref{sec:foundations} introduces the optimization objective, the
+nine optimizer updates, and the five landscapes. Section~\ref{sec:design}
+describes the eight anchor problems and how their answers are checked.
+Section~\ref{sec:results} brings together checker outcomes and experimental
+observations for the anchors. Section~\ref{sec:discovery} traces the
+assumptions behind the predictions and examines where they break down.
 
 \subsection{Connections to the course}\label{intro:course-connections}
 
@@ -51,8 +45,4 @@ to identify a global minimum.
 
 \noindent\textbf{Probability and statistics.}
 A classifier's conditional probabilities give a negative log-likelihood loss,
-which penalizes low probability assigned to the observed label. P06 shows
-that Adam's bias-corrected first moment equals the gradient mean in
-expectation when that mean is constant. P19 uses the covariance of gradient
-noise to predict the stationary spread of constant-step SGD iterates around
-a quadratic minimizer.
+which penalizes low probability assigned to the observed label.
