@@ -10,7 +10,80 @@
 \subsection{Monotone decrease}\label{result:p04}
 \anchorverdict{} \draftprompt{Report the sufficient-decrease inequality and its slack. See Section~\ref{design:p04} for the reference.}
 \subsection{SGD stationary covariance}\label{result:p19}
-\anchorverdict{} \draftprompt{Compare empirical and reference covariance. Add a worked instance with assumptions and a decision. See Section~\ref{design:p19} for the reference.}
+\paragraph{Experiment setup.} To check the floor in practice, the registered
+SGD adapter runs on the stochastic quadratic from Section~\ref{design:p19} for
+20{,}000 updates per seed. A worked instance first applies
+Eq.~\eqref{eq:lyapunov-eigen} by hand to one case, and the comparison with
+theory then sets the measured variance against the small-step and exact
+discrete predictions.
+
+\paragraph{Workflow.} The experiment runs in six steps
+(Figure~\ref{fig:p19-exp-flow}).
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[node distance=4mm,
+      box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,
+        inner sep=3pt,minimum height=11mm},>=stealth]
+    \node[box] (a) {1. Setup\\quadratic, Sec.~\ref{design:p19}\\seeds 0--2, 20k updates};
+    \node[box,right=of a] (b) {2. Worked instance\\seed 0, exact $\Sigma$\\Eq.~\eqref{eq:lyapunov-eigen}};
+    \node[box,right=of b] (c) {3. Simulate SGD\\measured $\Sigma$};
+    \node[box,right=of c] (d) {4. Compare\\Table~\ref{tab:p19-sgd}};
+    \node[box,right=of d] (e) {5. Result: PASS\\54 cases,\\4 checks};
+    \node[box,right=of e] (f) {6. Heavy-tailed run\\Cauchy noise\\$H=1$, $\eta=0.5$};
+    \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d);
+    \draw[->] (d)--(e); \draw[->] (e)--(f);
+  \end{tikzpicture}}
+  \caption{The P19 experiment.}
+  \label{fig:p19-exp-flow}
+\end{figure}
+
+\paragraph{Worked instance (seed 0).} Applying Eq.~\eqref{eq:lyapunov-eigen} by
+hand to $H=\operatorname{diag}(1,3)$,
+$C=\left[\begin{smallmatrix}1&0.4\\0.4&1\end{smallmatrix}\right]$, $\eta=0.4$,
+$B=2$ gives $\Sigma_{11}=0.125$, $\Sigma_{22}=0.0833$ and $\Sigma_{12}=0.0286$.
+The measured $\Sigma$ is within $1.2\%$ of this, while the small-step formula
+is $37\%$ off. The full step-by-step solution is in Appendix~\ref{app:p19},
+Table~\ref{tab:p19-worked}.
+
+\paragraph{Simulation and comparison.} SGD is then run on the worked instance
+for seeds 0--2, and after a 200-update burn-in the measured covariance is
+compared with the small-step formula $\eta c/(2B\lambda)$ and the exact value
+from Eq.~\eqref{eq:lyapunov-eigen}. In Table~\ref{tab:p19-sgd}, the measurement matches the exact value within
+sampling error, while the small-step formula, which drops the factor
+$2/(2-\eta\lambda)$, is $36$--$37\%$ off.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Quantity & Small-step theory & Discrete Lyapunov & Measured, seeds 0--2 \\
+    \midrule
+    Slow mode, $\eta\lambda=0.4$ & 0.100 & \textbf{0.125} & 0.123--0.127 \\
+    Fast mode, $\eta\lambda=1.2$ & 0.033 & \textbf{0.083} & 0.082--0.084 \\
+    Whole-matrix relative error & 36--37\% & 0.5--1.5\% & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Stationary variance of constant-step SGD on the stochastic quadratic.}
+  \label{tab:p19-sgd}
+\end{table}
+
+\paragraph{Result: PASS.} All 54 cases passed all four checks, with the worst
+errors ($1.7\times10^{-16}$ and $2.6\times10^{-15}$) far inside the tolerances
+($10^{-9}$ and $10^{-8}$). On every regular seed the checker also rejected all
+five named wrong answers.
+
+\paragraph{Heavy-tailed noise.} The same run is repeated with Cauchy noise
+($H=1$, $\eta=0.5$, $B=1$) to test the case where the floor should not exist.
+If the noise had a finite variance, the running second moment of the iterates
+would settle to a fixed value. Instead it keeps jumping: on seed 0 it goes from
+$10$ to $19{,}010$ over 20{,}000 updates, and the three seeds end at
+$19{,}010$, $8{,}716$ and $841$, more than an order of magnitude apart. This supports the label
+\texttt{covariance\_\allowbreak{}undefined\_\allowbreak{}heavy\_\allowbreak{}tailed}:
+there is no finite floor to compute.
+% Source: results/checker_results.json (P19), results/arena.json (scenario P19, seeds 0-2)
+
 \subsection{Edge of stability}\label{result:p17}
 \anchorverdict{} \draftprompt{Plot GD and preconditioned RMSProp sharpness. Give the observed classifications. See Section~\ref{design:p17} for the reference.}
 \subsection{Adam bias correction}\label{result:p06}

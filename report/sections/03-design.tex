@@ -16,11 +16,118 @@ For the quadratic instances, the upper bound along the negative gradient
 gives sufficient decrease for $0<\eta\le 1/L$.
 \draftprompt{Substitute the GD update into the smoothness inequality.}
 \subsection{SGD stationary covariance}\label{design:p19}
-With $A=I-\eta H$ and additive gradient noise of covariance $C/B$, the
-stationary covariance solves the discrete-time Lyapunov equation
-$\Sigma=A\Sigma A^\top+\eta^2 C/B$. This problem compares the solution with a
-continuous-time approximation.
-\draftprompt{Derive the discrete Lyapunov equation and classify the stability and finite-variance exceptions.}
+
+\paragraph{Motivation.} P19 asks: given $H$, $C$, $\eta$ and $B$, does a finite
+floor exist, and what is it? The floor limits how close constant-step SGD gets
+to the minimum, so a wrong value means a bad choice of $\eta$ and $B$. The
+experiment also tests whether the usual small-step formula $\eta c/(2B\lambda)$
+\cite{mandt2017} holds at practical step sizes.
+
+\paragraph{Problem setup.} A quadratic is used because its gradient is known
+exactly, so the floor can be computed and checked. We take
+$f(x)=\tfrac12x^\top Hx$ with $H$ symmetric positive definite, so $x^*=0$.
+Given $H$, $C$, $\eta$, $B$ and the noise model, the checker must classify
+whether constant-step SGD has a finite stationary covariance and, if it does,
+return it. Eq.~\eqref{eq:sgd} with $\nabla f(x)=Hx$ gives
+\[
+  x_t=Ax_{t-1}-\eta\xi_t,\qquad A=I-\eta H,\qquad
+  \mathbb{E}\xi_t=0,\qquad \operatorname{Cov}\xi_t=C/B .
+\]
+
+\paragraph{Workflow.} Given this setup, the test runs in five steps
+(Figure~\ref{fig:p19-check-flow}). Section~\ref{result:p19} then compares the
+floor with simulated SGD runs.
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[node distance=4mm,
+      box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,
+        inner sep=3pt,minimum height=11mm},
+      dec/.style={draw,diamond,aspect=2,align=center,font=\footnotesize,inner sep=1pt},
+      >=stealth]
+    \node[box] (a) {1. Generate\\54 cases\\(50 regular, 4 adversarial)};
+    \node[box,right=of a] (b) {2. Reference answer\\label from $\rho(A)$ and noise\\$\Sigma$ via SciPy, Eq.~\eqref{eq:lyapunov}};
+    \node[box,right=of b] (c) {3. Submission\\label, plus $\Sigma$\\if finite};
+    \node[box,right=of c] (d) {4. Check\\rebuild $\Sigma$, Eq.~\eqref{eq:lyapunov-eigen}\\apply 4 checks};
+    \node[dec,right=of d] (e) {5. All pass on\\all 54 cases?};
+    \node[box,right=6mm of e,yshift=6mm,minimum height=6mm] (f) {right};
+    \node[box,right=6mm of e,yshift=-6mm,minimum height=6mm] (g) {wrong};
+    \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+    \draw[->] (e.east)--node[above,font=\scriptsize]{yes} (f.west);
+    \draw[->] (e.east)--node[below,font=\scriptsize]{no} (g.west);
+  \end{tikzpicture}}
+  \caption{How a P19 submission is checked.}
+  \label{fig:p19-check-flow}
+\end{figure}
+
+\paragraph{Reference answer.} The mean $\mathbb{E}x_t=A^tx_0$ tends to $0$ if
+and only if $\rho(A)<1$. Since $x_{t-1}$ is independent of $\xi_t$, the cross
+terms vanish and $\Sigma_t=A\Sigma_{t-1}A^\top+\eta^2C/B$, which for
+$\rho(A)<1$ converges to the solution of the discrete Lyapunov equation
+\begin{equation}
+  \Sigma=A\Sigma A^\top+\frac{\eta^2}{B}C .
+  \label{eq:lyapunov}
+\end{equation}
+In the eigenbasis $H=Q\operatorname{diag}(\lambda)Q^\top$, with
+$\tilde C=Q^\top CQ$ and $a_i=1-\eta\lambda_i$, it decouples entry by entry,
+and the solution is unique because $|a_ia_j|<1$:
+\begin{equation}
+  \tilde\Sigma_{ij}=\frac{\eta^2\tilde C_{ij}/B}{1-a_ia_j},\qquad
+  \Sigma=Q\tilde\Sigma Q^\top .
+  \label{eq:lyapunov-eigen}
+\end{equation}
+In one dimension this is $\sigma^2=\eta c/\bigl(B\lambda(2-\eta\lambda)\bigr)$.
+The small-step Ornstein--Uhlenbeck limit \cite{mandt2017} gives
+$\eta c/(2B\lambda)$. The exact floor is larger by the factor
+$2/(2-\eta\lambda)$. The reference solves
+Eq.~\eqref{eq:lyapunov} with SciPy's \texttt{solve\_discrete\_lyapunov}. The
+checker never calls SciPy and rebuilds $\Sigma$ from
+Eq.~\eqref{eq:lyapunov-eigen}, so the two routes are independent.
+
+The derivation assumes a finite $C$ and $0<\eta\lambda_i<2$ for every $i$. A
+submission therefore returns one of three labels:
+\texttt{finite\_\allowbreak{}stationary\_\allowbreak{}covariance} with $\Sigma$,
+\texttt{unstable\_\allowbreak{}or\_\allowbreak{}boundary}, or
+\texttt{covariance\_\allowbreak{}undefined\_\allowbreak{}heavy\_\allowbreak{}tailed}.
+The last two carry no matrix.
+
+\paragraph{How an answer is marked.} A submission is right only if it
+matches the reference label and, when finite, passes the four checks
+(invariants, Table~\ref{tab:p19-checks}) on all 54 test cases (50 regular,
+4 adversarial).
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lXl@{}}
+    \toprule
+    Check & What it tests & Tolerance \\
+    \midrule
+    \texttt{lyapunov-residual} & $\Sigma$ satisfies Eq.~\eqref{eq:lyapunov} & relative Frobenius residual $\le10^{-9}$ \\
+    \texttt{stationary-covariance} & $\Sigma$ equals the closed form, Eq.~\eqref{eq:lyapunov-eigen} & relative Frobenius distance $\le10^{-8}$ \\
+    \texttt{stability-classification} & label matches the one from $\rho(A)=\max_i|1-\eta\lambda_i|$ and the noise model & boundary when $\rho(A)\ge1-10^{-12}$ \\
+    \texttt{symmetric-psd} & $\Sigma$ is a valid covariance: symmetric, no negative eigenvalues & asymmetry $\le10^{-10}$; $\lambda_{\min}(\Sigma)\ge-10^{-10}\lVert\Sigma\rVert_2$ \\
+    \bottomrule
+  \end{tabularx}
+  \caption{The four P19 checks.}
+  \label{tab:p19-checks}
+\end{table}
+
+\paragraph{Right versus wrong.} A right answer differs from the exact $\Sigma$
+only by rounding (worst $2.6\times10^{-15}$), while every common wrong answer
+misses by about $1\%$ or more, so the tolerances ($10^{-12}$ to $10^{-8}$)
+separate the two cleanly. For $C=0$ the exact answer is $\Sigma=0$, so relative
+measures count $0/0$ as a match and $x/0$ ($x>0$) as a miss.
+
+\paragraph{Regular instances.} 50 random problems (seeds 0--49): $n\in\{2,3,4\}$,
+$\lambda_i\sim U[0.5,5]$, a random SPD $C$, $\eta=s'\cdot2/\lambda_{\max}$ with
+$s'\sim U[0.1,0.9]$, and $B\in\{2,\dots,32\}$. All are stable
+($\rho(A)\le0.98$); some have $\eta\lambda_{\max}>1$ (negative multipliers), and
+$B>1$ means a missing $1/B$ always fails.
+
+\paragraph{Adversarial cases.} Four trap cases (Appendix~\ref{app:p19},
+Table~\ref{tab:p19-adversarial}) cover heavy-tailed noise, the stability
+boundary $\eta=2/L$, a singular Hessian, and a case just inside the boundary.
+
 \subsection{Edge of stability}\label{design:p17}
 Full-batch GD experiments motivate the $2/\eta$ threshold for sharpness.
 Part~(b) uses preconditioned sharpness for full-batch RMSProp.

@@ -9,7 +9,24 @@
 \paragraph{Monotone decrease.} Distinguish the sufficient-decrease and stability thresholds. See Section~\ref{result:p04}.
 
 \subsection{\memberTruc}\label{discovery:truc}
-\paragraph{SGD stationary covariance.} Finite variance and the limits of the continuous approximation. See Section~\ref{result:p19}.
+\begin{itemize}
+  \item \textbf{The exact floor beats the small-step formula.} The measured
+    $\Sigma$ matches the Lyapunov value within sampling error, while the
+    small-step formula is $36$--$37\%$ off because it drops the factor
+    $2/(2-\eta\lambda)$ (Section~\ref{result:p19}).
+  \item \textbf{$\eta<2/L$ is not enough.} The singular-Hessian trap showed that
+    a zero eigenvalue gives a random walk, so every eigenvalue needs
+    $0<\eta\lambda_i<2$ (Section~\ref{design:p19}).
+  \item \textbf{A solver error is not an answer.} At $\eta=2/L$ SciPy fails, so
+    P19 asks for the label \texttt{unstable\_\allowbreak{}or\_\allowbreak{}boundary}
+    (Section~\ref{design:p19}).
+  \item \textbf{Heavy tails remove the question.} Cauchy noise has no finite $C$,
+    so the answer is
+    \texttt{covariance\_\allowbreak{}undefined\_\allowbreak{}heavy\_\allowbreak{}tailed},
+    and a larger batch does not help (Section~\ref{result:p19}).
+  \item \textbf{Exact zero needs care.} The checker first rejected the right
+    answer $\Sigma=0$ for $C=0$ because of $0/0$; it now counts $0/0$ as a match.
+\end{itemize}
 
 \subsection{\memberHoang}\label{discovery:hoang}
 \paragraph{Edge of stability.} Interpret curvature alongside the actual iterate dynamics. See Section~\ref{result:p17}.

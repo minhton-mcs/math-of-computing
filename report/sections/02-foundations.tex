@@ -43,9 +43,37 @@ GD follows $-\nabla f$ \cite{boyd2004}.
 \draftprompt{Explain curvature sensitivity and sketch the modal proof for the GD multiplier.}
 
 \subsubsection{Stochastic gradient descent (SGD)}\label{foundations:sgd}
-The stochastic update replaces the full gradient with an estimate, for example
-a minibatch average \cite{mandt2017}.
-\draftprompt{Discuss gradient cost and persistent constant-step variance.}
+\paragraph{Background.} SGD is gradient descent with a sampled gradient: each
+update follows the gradient of a small random batch instead of the mean loss
+over all $n$ examples. The motivation is cost. With $n=10^6$, one GD step
+(Section~\ref{foundations:gd}) needs $10^6$ gradient evaluations, but a
+minibatch of $B=32$ needs only 32, so SGD takes many cheap steps that are right
+on average, and $B$ trades cost against noise.
+
+\paragraph{Applications.} Because its steps are cheap, SGD is the standard
+method for large-scale learning, and adaptive methods such as Adam still rely
+on its sampled minibatch gradients. Examples include linear classifiers such
+as the perceptron and support vector machines \cite{bottou2010} and
+distributed training with averaged weights \cite{zinkevich2010}.
+
+\paragraph{Update equation.} The stochastic update replaces the full gradient
+with an estimate such as the minibatch average in
+Eq.~\eqref{eq:batch-gradient} \cite{mandt2017}.
+\begin{equation}
+  x_t=x_{t-1}-\eta\,g_t(x_{t-1}),\qquad
+  g_t(x_{t-1})=\nabla f(x_{t-1})+\xi_t .
+  \label{eq:sgd}
+\end{equation}
+The noise $\xi_t$ has mean zero, so $g_t$ is unbiased, and averaging $B$
+independent examples with gradient covariance $C$ gives
+$\operatorname{Cov}\xi_t=C/B$. Heavy-tailed noise such as Cauchy has no
+variance and is treated in Section~\ref{design:p19}.
+
+\paragraph{Limitation.} The noise does not shrink at a constant step. On a
+quadratic, Eq.~\eqref{eq:sgd} becomes $x_t=Ax_{t-1}-\eta\xi_t$ with
+$A=I-\eta H$: the mean contracts as in GD, but each update adds variance, so the
+iterates settle into a cloud around $x^*$ whose size, the noise floor, grows
+with $\eta$ and shrinks with $B$ (computed exactly in Section~\ref{design:p19}).
 
 \subsubsection{Momentum (heavy-ball)}\label{foundations:heavy-ball}
 Polyak's heavy-ball method adds the previous displacement
@@ -142,9 +170,34 @@ quadratic \cite{boyd2004} and the modal rates of the fixed-step
 methods \cite{lessard2016}.
 \draftprompt{Describe the gradient and the gradient context for the stochastic wrapper.}
 \subsubsection{Rosenbrock}\label{foundations:rosenbrock}
-The benchmark uses Rosenbrock's two-dimensional curved-valley test function
-\cite{rosenbrock1960}. The landscape also supports the chained extension.
-\draftprompt{Give both partial derivatives and describe the curved valley.}
+The benchmark uses Rosenbrock's two-dimensional curved-valley function
+\cite{rosenbrock1960}, a standard hard test because its minimizer is known
+exactly but its narrow valley slows fixed-step methods. It tests how a method
+handles poor conditioning ($\kappa\approx2508$) and changing curvature, whether
+momentum or per-coordinate scaling speeds progress along the valley, and
+whether a method still follows the valley under noise. With the standard $a=1$
+and $b=100$, the function and its gradient are
+\begin{equation}
+  f(x,y)=(a-x)^2+b\,(y-x^2)^2,\qquad
+  \frac{\partial f}{\partial x}=-2(a-x)-4bx\,(y-x^2),\qquad
+  \frac{\partial f}{\partial y}=2b\,(y-x^2).
+  \label{eq:rosenbrock}
+\end{equation}
+The unique minimizer is $(1,1)$ with $f=0$. The large factor $b$ keeps iterates
+near the parabola $y=x^2$, which forms the curved valley. At the minimizer the
+Hessian $\left[\begin{smallmatrix}802&-400\\-400&200\end{smallmatrix}\right]$
+has eigenvalues about $1001.6$ and $0.40$ ($\kappa\approx2508$), which is why
+first-order methods need many iterations here \cite{bhattacharjee2021}. In the
+stochastic Arena runs the gradient is $\nabla f(x)+\xi$ with zero-mean $\xi$,
+so it is unbiased and the Hessian is unchanged.
+
+\paragraph{Conclusion.} In the Arena (200 steps, $\eta=0.0005$, noise SD 0.1),
+every method fell fast and then crawled: GD and SGD from $22.7$ to $3.78$ and
+Nesterov to $2.22$, with none reaching $(1,1)$, because a step stable across
+the valley (below $2/1001.6$) is tiny along its flat floor. One limitation: GD
+and SGD received the same noisy gradient, so their runs are identical and this
+benchmark does not separate them; a fair test would give GD the exact gradient.
+
 \subsubsection{Small MLP}\label{foundations:mlp}
 The landscape uses backpropagation for the gradient and differentiates
 the gradient in a given direction to obtain
