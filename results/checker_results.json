@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T12:04:59.146902+00:00",
+  "generated_at_utc": "2026-12-23T02:32:23.862879+00:00",
   "problems": [
     {
       "cases": [
@@ -72,7 +72,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003571490087779239,
+          "runtime_seconds": 0.0006215020111994818,
           "score": 1.0,
           "seed": 0
         },
@@ -145,7 +145,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017127199680544436,
+          "runtime_seconds": 0.00044036599865648896,
           "score": 1.0,
           "seed": 1
         },
@@ -218,7 +218,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022318300034385175,
+          "runtime_seconds": 0.00039381599344778806,
           "score": 1.0,
           "seed": 2
         },
@@ -291,7 +291,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017134399968199432,
+          "runtime_seconds": 0.000333243006025441,
           "score": 1.0,
           "seed": 3
         },
@@ -364,7 +364,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001787310029612854,
+          "runtime_seconds": 0.0003239560028305277,
           "score": 1.0,
           "seed": 4
         },
@@ -437,7 +437,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001555820053908974,
+          "runtime_seconds": 0.0004822939954465255,
           "score": 1.0,
           "seed": 5
         },
@@ -510,7 +510,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017136899987235665,
+          "runtime_seconds": 0.0003139000036753714,
           "score": 1.0,
           "seed": 6
         },
@@ -583,7 +583,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015927100321277976,
+          "runtime_seconds": 0.00037336599780246615,
           "score": 1.0,
           "seed": 7
         },
@@ -656,7 +656,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015837298997212201,
+          "runtime_seconds": 0.0002691699919523671,
           "score": 1.0,
           "seed": 8
         },
@@ -729,7 +729,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015923699538689107,
+          "runtime_seconds": 0.0003671809972729534,
           "score": 1.0,
           "seed": 9
         },
@@ -802,7 +802,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022317298862617463,
+          "runtime_seconds": 0.0002529420016799122,
           "score": 1.0,
           "seed": 10
         },
@@ -875,7 +875,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00025098599144257605,
+          "runtime_seconds": 0.00024724099785089493,
           "score": 1.0,
           "seed": 11
         },
@@ -948,7 +948,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001680309942457825,
+          "runtime_seconds": 0.0002490049955667928,
           "score": 1.0,
           "seed": 12
         },
@@ -1021,7 +1021,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016303900338243693,
+          "runtime_seconds": 0.0002420519886072725,
           "score": 1.0,
           "seed": 13
         },
@@ -1094,7 +1094,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003515620046528056,
+          "runtime_seconds": 0.00024765900161582977,
           "score": 1.0,
           "seed": 14
         },
@@ -1167,7 +1167,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018044401076622307,
+          "runtime_seconds": 0.000235569998039864,
           "score": 1.0,
           "seed": 15
         },
@@ -1240,7 +1240,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016597799549344927,
+          "runtime_seconds": 0.0006411100039258599,
           "score": 1.0,
           "seed": 16
         },
@@ -1313,7 +1313,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017051000031642616,
+          "runtime_seconds": 0.0003429509961279109,
           "score": 1.0,
           "seed": 17
         },
@@ -1386,7 +1386,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002107050095219165,
+          "runtime_seconds": 0.00027874599618371576,
           "score": 1.0,
           "seed": 18
         },
@@ -1459,7 +1459,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001802609913283959,
+          "runtime_seconds": 0.00026396699831821024,
           "score": 1.0,
           "seed": 19
         },
@@ -1532,7 +1532,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017827800184022635,
+          "runtime_seconds": 0.00030087100458331406,
           "score": 1.0,
           "seed": 20
         },
@@ -1605,7 +1605,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021309099975042045,
+          "runtime_seconds": 0.0002706749946810305,
           "score": 1.0,
           "seed": 21
         },
@@ -1678,7 +1678,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001811499969335273,
+          "runtime_seconds": 0.00025134799943771213,
           "score": 1.0,
           "seed": 22
         },
@@ -1751,7 +1751,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016885199875105172,
+          "runtime_seconds": 0.0002468390011927113,
           "score": 1.0,
           "seed": 23
         },
@@ -1824,7 +1824,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.000300529005471617,
+          "runtime_seconds": 0.00029947501025162637,
           "score": 1.0,
           "seed": 24
         },
@@ -1897,7 +1897,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001817599986679852,
+          "runtime_seconds": 0.00033145501220133156,
           "score": 1.0,
           "seed": 25
         },
@@ -1970,7 +1970,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002468450111337006,
+          "runtime_seconds": 0.00026502899709157646,
           "score": 1.0,
           "seed": 26
         },
@@ -2043,7 +2043,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001345830096397549,
+          "runtime_seconds": 0.00036185300268698484,
           "score": 1.0,
           "seed": 27
         },
@@ -2116,7 +2116,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00012946499919053167,
+          "runtime_seconds": 0.0003105919895460829,
           "score": 1.0,
           "seed": 28
         },
@@ -2189,7 +2189,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00012329500168561935,
+          "runtime_seconds": 0.00024623199715279043,
           "score": 1.0,
           "seed": 29
         },
@@ -2262,7 +2262,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00012011000944767147,
+          "runtime_seconds": 0.00032331600959878415,
           "score": 1.0,
           "seed": 30
         },
@@ -2335,7 +2335,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011482500121928751,
+          "runtime_seconds": 0.00032617499527987093,
           "score": 1.0,
           "seed": 31
         },
@@ -2408,7 +2408,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011455098865553737,
+          "runtime_seconds": 0.00027304999821353704,
           "score": 1.0,
           "seed": 32
         },
@@ -2481,7 +2481,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001441530039301142,
+          "runtime_seconds": 0.00025428799563087523,
           "score": 1.0,
           "seed": 33
         },
@@ -2554,7 +2554,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011761300265789032,
+          "runtime_seconds": 0.0005786749970866367,
           "score": 1.0,
           "seed": 34
         },
@@ -2627,7 +2627,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011882800026796758,
+          "runtime_seconds": 0.00042857800144702196,
           "score": 1.0,
           "seed": 35
         },
@@ -2700,7 +2700,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001162389962701127,
+          "runtime_seconds": 0.00036367800203152,
           "score": 1.0,
           "seed": 36
         },
@@ -2773,7 +2773,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011400099901948124,
+          "runtime_seconds": 0.0002896790101658553,
           "score": 1.0,
           "seed": 37
         },
@@ -2846,7 +2846,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011286500375717878,
+          "runtime_seconds": 0.0002791330043692142,
           "score": 1.0,
           "seed": 38
         },
@@ -2919,7 +2919,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011253800767008215,
+          "runtime_seconds": 0.00024153701087925583,
           "score": 1.0,
           "seed": 39
         },
@@ -2992,7 +2992,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00014372500299941748,
+          "runtime_seconds": 0.0002363820094615221,
           "score": 1.0,
           "seed": 40
         },
@@ -3065,7 +3065,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011911199544556439,
+          "runtime_seconds": 0.0003120900073554367,
           "score": 1.0,
           "seed": 41
         },
@@ -3138,7 +3138,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011760499910451472,
+          "runtime_seconds": 0.0003124549984931946,
           "score": 1.0,
           "seed": 42
         },
@@ -3211,7 +3211,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011565200111363083,
+          "runtime_seconds": 0.0002486120065441355,
           "score": 1.0,
           "seed": 43
         },
@@ -3284,7 +3284,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001236259995494038,
+          "runtime_seconds": 0.00023581400455441326,
           "score": 1.0,
           "seed": 44
         },
@@ -3357,7 +3357,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011335800809320062,
+          "runtime_seconds": 0.00048329500714316964,
           "score": 1.0,
           "seed": 45
         },
@@ -3430,7 +3430,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011527400056365877,
+          "runtime_seconds": 0.0016765509935794398,
           "score": 1.0,
           "seed": 46
         },
@@ -3503,7 +3503,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00014769900008104742,
+          "runtime_seconds": 0.0006864379975013435,
           "score": 1.0,
           "seed": 47
         },
@@ -3576,7 +3576,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011600600555539131,
+          "runtime_seconds": 0.0006926810019649565,
           "score": 1.0,
           "seed": 48
         },
@@ -3649,7 +3649,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011358800111338496,
+          "runtime_seconds": 0.0005330689891707152,
           "score": 1.0,
           "seed": 49
         },
@@ -3722,7 +3722,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011944799916818738,
+          "runtime_seconds": 0.0005328239931259304,
           "score": 1.0,
           "seed": null
         },
@@ -3781,7 +3781,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001414339931216091,
+          "runtime_seconds": 0.0004323189932620153,
           "score": 1.0,
           "seed": null
         }
@@ -3841,7 +3841,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.001360793990897946,
+          "runtime_seconds": 0.00114618000225164,
           "score": 1.0,
           "seed": 0
         },
@@ -3893,7 +3893,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021897400438319892,
+          "runtime_seconds": 0.00081880200013984,
           "score": 1.0,
           "seed": 1
         },
@@ -3945,7 +3945,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022380700102075934,
+          "runtime_seconds": 0.0010971610026899725,
           "score": 1.0,
           "seed": 2
         },
@@ -3997,7 +3997,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0018303490069229156,
+          "runtime_seconds": 0.0006457340059569106,
           "score": 1.0,
           "seed": 3
         },
@@ -4049,7 +4049,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003049670049222186,
+          "runtime_seconds": 0.0005847370048286393,
           "score": 1.0,
           "seed": 4
         },
@@ -4101,7 +4101,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002656459982972592,
+          "runtime_seconds": 0.00045144099567551166,
           "score": 1.0,
           "seed": 5
         },
@@ -4153,7 +4153,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00033929401251953095,
+          "runtime_seconds": 0.0004452150024008006,
           "score": 1.0,
           "seed": 6
         },
@@ -4205,7 +4205,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002347779955016449,
+          "runtime_seconds": 0.000860435000504367,
           "score": 1.0,
           "seed": 7
         },
@@ -4257,7 +4257,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002008320007007569,
+          "runtime_seconds": 0.001217879995238036,
           "score": 1.0,
           "seed": 8
         },
@@ -4309,7 +4309,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001883140066638589,
+          "runtime_seconds": 0.0005658390000462532,
           "score": 1.0,
           "seed": 9
         },
@@ -4361,7 +4361,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00044126500142738223,
+          "runtime_seconds": 0.000578914987272583,
           "score": 1.0,
           "seed": 10
         },
@@ -4413,7 +4413,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003394030063645914,
+          "runtime_seconds": 0.000613092997809872,
           "score": 1.0,
           "seed": 11
         },
@@ -4465,7 +4465,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00024785500136204064,
+          "runtime_seconds": 0.0004993369948351756,
           "score": 1.0,
           "seed": 12
         },
@@ -4517,7 +4517,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003318329981993884,
+          "runtime_seconds": 0.0006891430093673989,
           "score": 1.0,
           "seed": 13
         },
@@ -4569,7 +4569,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00030452200735453516,
+          "runtime_seconds": 0.0005037360097048804,
           "score": 1.0,
           "seed": 14
         },
@@ -4621,7 +4621,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002472100022714585,
+          "runtime_seconds": 0.0005707630043616518,
           "score": 1.0,
           "seed": 15
         },
@@ -4673,7 +4673,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002373970055487007,
+          "runtime_seconds": 0.00045919499825686216,
           "score": 1.0,
           "seed": 16
         },
@@ -4725,7 +4725,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002852220059139654,
+          "runtime_seconds": 0.0010645349975675344,
           "score": 1.0,
           "seed": 17
         },
@@ -4777,7 +4777,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002512619976187125,
+          "runtime_seconds": 0.0014893019979353994,
           "score": 1.0,
           "seed": 18
         },
@@ -4829,7 +4829,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002565140021033585,
+          "runtime_seconds": 0.0014212109963409603,
           "score": 1.0,
           "seed": 19
         },
@@ -4881,7 +4881,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00033931899815797806,
+          "runtime_seconds": 0.0014895789936417714,
           "score": 1.0,
           "seed": 20
         },
@@ -4933,7 +4933,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00027748499996960163,
+          "runtime_seconds": 0.001292914996156469,
           "score": 1.0,
           "seed": 21
         },
@@ -4985,7 +4985,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00032431900035589933,
+          "runtime_seconds": 0.0015554060082649812,
           "score": 1.0,
           "seed": 22
         },
@@ -5037,7 +5037,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002981870056828484,
+          "runtime_seconds": 0.0019185749988537282,
           "score": 1.0,
           "seed": 23
         },
@@ -5089,7 +5089,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00030584899650420994,
+          "runtime_seconds": 0.0016323710005963221,
           "score": 1.0,
           "seed": 24
         },
@@ -5141,7 +5141,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00033405498834326863,
+          "runtime_seconds": 0.0006704520055791363,
           "score": 1.0,
           "seed": 25
         },
@@ -5193,7 +5193,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00032715000270400196,
+          "runtime_seconds": 0.0005837659991811961,
           "score": 1.0,
           "seed": 26
         },
@@ -5245,7 +5245,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00027450300694908947,
+          "runtime_seconds": 0.0016273840010398999,
           "score": 1.0,
           "seed": 27
         },
@@ -5297,7 +5297,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00026856400654651225,
+          "runtime_seconds": 0.0021258539927657694,
           "score": 1.0,
           "seed": 28
         },
@@ -5349,7 +5349,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0004511989973252639,
+          "runtime_seconds": 0.0018740910018095747,
           "score": 1.0,
           "seed": 29
         },
@@ -5401,7 +5401,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.000276001010206528,
+          "runtime_seconds": 0.0014446980057982728,
           "score": 1.0,
           "seed": 30
         },
@@ -5453,7 +5453,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00030753499595448375,
+          "runtime_seconds": 0.0014870070008328184,
           "score": 1.0,
           "seed": 31
         },
@@ -5505,7 +5505,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00031350000062957406,
+          "runtime_seconds": 0.0007202409906312823,
           "score": 1.0,
           "seed": 32
         },
@@ -5557,7 +5557,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00043845101026818156,
+          "runtime_seconds": 0.0008530140039511025,
           "score": 1.0,
           "seed": 33
         },
@@ -5609,7 +5609,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002675519936019555,
+          "runtime_seconds": 0.0006611489952774718,
           "score": 1.0,
           "seed": 34
         },
@@ -5661,7 +5661,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022016000002622604,
+          "runtime_seconds": 0.0010975990007864311,
           "score": 1.0,
           "seed": 35
         },
@@ -5713,7 +5713,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00020480000239331275,
+          "runtime_seconds": 0.0008994520030682907,
           "score": 1.0,
           "seed": 36
         },
@@ -5765,7 +5765,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001869950065156445,
+          "runtime_seconds": 0.0005046859878348187,
           "score": 1.0,
           "seed": 37
         },
@@ -5817,7 +5817,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021328999719116837,
+          "runtime_seconds": 0.0006571109988726676,
           "score": 1.0,
           "seed": 38
         },
@@ -5869,7 +5869,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002454049972584471,
+          "runtime_seconds": 0.0013921270001446828,
           "score": 1.0,
           "seed": 39
         },
@@ -5921,7 +5921,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019259900727774948,
+          "runtime_seconds": 0.0005934429937042296,
           "score": 1.0,
           "seed": 40
         },
@@ -5973,7 +5973,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019247000454925,
+          "runtime_seconds": 0.0006356060039252043,
           "score": 1.0,
           "seed": 41
         },
@@ -6025,7 +6025,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018614600412547588,
+          "runtime_seconds": 0.001401189001626335,
           "score": 1.0,
           "seed": 42
         },
@@ -6077,7 +6077,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017879699589684606,
+          "runtime_seconds": 0.0005222870095167309,
           "score": 1.0,
           "seed": 43
         },
@@ -6129,7 +6129,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017970899352803826,
+          "runtime_seconds": 0.0016558420029468834,
           "score": 1.0,
           "seed": 44
         },
@@ -6181,7 +6181,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00023622499429620802,
+          "runtime_seconds": 0.0018383329879725352,
           "score": 1.0,
           "seed": 45
         },
@@ -6233,7 +6233,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018353300401940942,
+          "runtime_seconds": 0.00048244200297631323,
           "score": 1.0,
           "seed": 46
         },
@@ -6285,7 +6285,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018774699128698558,
+          "runtime_seconds": 0.0004055600002175197,
           "score": 1.0,
           "seed": 47
         },
@@ -6337,7 +6337,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017786900571081787,
+          "runtime_seconds": 0.0005420689994934946,
           "score": 1.0,
           "seed": 48
         },
@@ -6389,7 +6389,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00023300900647882372,
+          "runtime_seconds": 0.0005500380066223443,
           "score": 1.0,
           "seed": 49
         },
@@ -6441,7 +6441,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017693699919618666,
+          "runtime_seconds": 0.00036107499909121543,
           "score": 1.0,
           "seed": null
         },
@@ -6493,7 +6493,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022758799605071545,
+          "runtime_seconds": 0.0004531829908955842,
           "score": 1.0,
           "seed": null
         }
@@ -6560,7 +6560,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00028544600354507565,
+          "runtime_seconds": 0.0005188459908822551,
           "score": 1.0,
           "seed": 0
         },
@@ -6619,7 +6619,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019072199938818812,
+          "runtime_seconds": 0.0004967660061083734,
           "score": 1.0,
           "seed": 1
         },
@@ -6678,7 +6678,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017179299902636558,
+          "runtime_seconds": 0.0004263689916115254,
           "score": 1.0,
           "seed": 2
         },
@@ -6737,7 +6737,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016364300972782075,
+          "runtime_seconds": 0.001472632007789798,
           "score": 1.0,
           "seed": 3
         },
@@ -6796,7 +6796,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016433400742243975,
+          "runtime_seconds": 0.0012560690083773807,
           "score": 1.0,
           "seed": 4
         },
@@ -6855,7 +6855,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001897690090117976,
+          "runtime_seconds": 0.0012768630112987012,
           "score": 1.0,
           "seed": 5
         },
@@ -6914,7 +6914,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017352899885736406,
+          "runtime_seconds": 0.00043741600529756397,
           "score": 1.0,
           "seed": 6
         },
@@ -6973,7 +6973,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016449199756607413,
+          "runtime_seconds": 0.00038901600055396557,
           "score": 1.0,
           "seed": 7
         },
@@ -7032,7 +7032,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019219299429096282,
+          "runtime_seconds": 0.00036581000313162804,
           "score": 1.0,
           "seed": 8
         },
@@ -7091,7 +7091,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00030959700234234333,
+          "runtime_seconds": 0.0008492040069540963,
           "score": 1.0,
           "seed": 9
         },
@@ -7150,7 +7150,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018498700228519738,
+          "runtime_seconds": 0.0008529449987690896,
           "score": 1.0,
           "seed": 10
         },
@@ -7209,7 +7209,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019897300808224827,
+          "runtime_seconds": 0.0006243410025490448,
           "score": 1.0,
           "seed": 11
         },
@@ -7268,7 +7268,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019145599799230695,
+          "runtime_seconds": 0.001380383997457102,
           "score": 1.0,
           "seed": 12
         },
@@ -7327,7 +7327,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021565999486483634,
+          "runtime_seconds": 0.001417263993062079,
           "score": 1.0,
           "seed": 13
         },
@@ -7386,7 +7386,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016481099009979516,
+          "runtime_seconds": 0.0010590119927655905,
           "score": 1.0,
           "seed": 14
         },
@@ -7445,7 +7445,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019675400108098984,
+          "runtime_seconds": 0.0011984029988525435,
           "score": 1.0,
           "seed": 15
         },
@@ -7504,7 +7504,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00025925898808054626,
+          "runtime_seconds": 0.0004425810038810596,
           "score": 1.0,
           "seed": 16
         },
@@ -7563,7 +7563,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017090899928007275,
+          "runtime_seconds": 0.0004220319970045239,
           "score": 1.0,
           "seed": 17
         },
@@ -7622,7 +7622,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016334900283254683,
+          "runtime_seconds": 0.00039769700379110873,
           "score": 1.0,
           "seed": 18
         },
@@ -7681,7 +7681,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017387999105267227,
+          "runtime_seconds": 0.00036160800664220005,
           "score": 1.0,
           "seed": 19
         },
@@ -7740,7 +7740,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017455000488553196,
+          "runtime_seconds": 0.0005517419922398403,
           "score": 1.0,
           "seed": 20
         },
@@ -7799,7 +7799,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016095599858090281,
+          "runtime_seconds": 0.00043850501242559403,
           "score": 1.0,
           "seed": 21
         },
@@ -7858,7 +7858,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001903910015244037,
+          "runtime_seconds": 0.00042765999387484044,
           "score": 1.0,
           "seed": 22
         },
@@ -7917,7 +7917,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001599709939910099,
+          "runtime_seconds": 0.0004887329996563494,
           "score": 1.0,
           "seed": 23
         },
@@ -7976,7 +7976,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015858199913054705,
+          "runtime_seconds": 0.00035264001053292304,
           "score": 1.0,
           "seed": 24
         },
@@ -8035,7 +8035,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015961501048877835,
+          "runtime_seconds": 0.0004662949941121042,
           "score": 1.0,
           "seed": 25
         },
@@ -8094,7 +8094,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016339299327228218,
+          "runtime_seconds": 0.001361310001811944,
           "score": 1.0,
           "seed": 26
         },
@@ -8153,7 +8153,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001568729931022972,
+          "runtime_seconds": 0.001568099993164651,
           "score": 1.0,
           "seed": 27
         },
@@ -8212,7 +8212,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001829270040616393,
+          "runtime_seconds": 0.0011453039915068075,
           "score": 1.0,
           "seed": 28
         },
@@ -8271,7 +8271,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017496300279162824,
+          "runtime_seconds": 0.001284019002923742,
           "score": 1.0,
           "seed": 29
         },
@@ -8330,7 +8330,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021888400078751147,
+          "runtime_seconds": 0.0013093930028844625,
           "score": 1.0,
           "seed": 30
         },
@@ -8389,7 +8389,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001694590027909726,
+          "runtime_seconds": 0.0005003940023016185,
           "score": 1.0,
           "seed": 31
         },
@@ -8448,7 +8448,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001652149949222803,
+          "runtime_seconds": 0.0003844439925160259,
           "score": 1.0,
           "seed": 32
         },
@@ -8507,7 +8507,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016928899276535958,
+          "runtime_seconds": 0.00045948899060022086,
           "score": 1.0,
           "seed": 33
         },
@@ -8566,7 +8566,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00017524600843898952,
+          "runtime_seconds": 0.00039366399869322777,
           "score": 1.0,
           "seed": 34
         },
@@ -8625,7 +8625,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016861699987202883,
+          "runtime_seconds": 0.0007037269970169291,
           "score": 1.0,
           "seed": 35
         },
@@ -8684,7 +8684,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016080000204965472,
+          "runtime_seconds": 0.0014269450039137155,
           "score": 1.0,
           "seed": 36
         },
@@ -8743,7 +8743,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015820299449842423,
+          "runtime_seconds": 0.0011747399985324591,
           "score": 1.0,
           "seed": 37
         },
@@ -8802,7 +8802,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022366300981957465,
+          "runtime_seconds": 0.0012179720069980249,
           "score": 1.0,
           "seed": 38
         },
@@ -8861,7 +8861,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016435299767181277,
+          "runtime_seconds": 0.001244027997017838,
           "score": 1.0,
           "seed": 39
         },
@@ -8920,7 +8920,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016060400230344385,
+          "runtime_seconds": 0.00046320199908223003,
           "score": 1.0,
           "seed": 40
         },
@@ -8979,7 +8979,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015747800352983177,
+          "runtime_seconds": 0.0008545780001441017,
           "score": 1.0,
           "seed": 41
         },
@@ -9038,7 +9038,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016105599934235215,
+          "runtime_seconds": 0.000932941009523347,
           "score": 1.0,
           "seed": 42
         },
@@ -9097,7 +9097,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00016189800226129591,
+          "runtime_seconds": 0.0008044589922064915,
           "score": 1.0,
           "seed": 43
         },
@@ -9156,7 +9156,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001609839964658022,
+          "runtime_seconds": 0.0007543530082330108,
           "score": 1.0,
           "seed": 44
         },
@@ -9215,7 +9215,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015694400644861162,
+          "runtime_seconds": 0.0005028019950259477,
           "score": 1.0,
           "seed": 45
         },
@@ -9274,7 +9274,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018906299374066293,
+          "runtime_seconds": 0.00042299799679312855,
           "score": 1.0,
           "seed": 46
         },
@@ -9333,7 +9333,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001668839977355674,
+          "runtime_seconds": 0.00047653600631747395,
           "score": 1.0,
           "seed": 47
         },
@@ -9392,7 +9392,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015890999929979444,
+          "runtime_seconds": 0.00039607899088878185,
           "score": 1.0,
           "seed": 48
         },
@@ -9451,7 +9451,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001573650079080835,
+          "runtime_seconds": 0.00043440899753477424,
           "score": 1.0,
           "seed": 49
         },
@@ -9510,7 +9510,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001800150057533756,
+          "runtime_seconds": 0.000729873005184345,
           "score": 1.0,
           "seed": null
         },
@@ -9569,7 +9569,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00015738500223960727,
+          "runtime_seconds": 0.00040452500979881734,
           "score": 1.0,
           "seed": null
         }
@@ -9629,7 +9629,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.825599798001349e-05,
+          "runtime_seconds": 0.00018039099813904613,
           "score": 1.0,
           "seed": 0
         },
@@ -9681,7 +9681,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.800499199423939e-05,
+          "runtime_seconds": 0.0002164430043194443,
           "score": 1.0,
           "seed": 1
         },
@@ -9733,7 +9733,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.248499943874776e-05,
+          "runtime_seconds": 0.0001637960085645318,
           "score": 1.0,
           "seed": 2
         },
@@ -9785,7 +9785,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.68999889260158e-05,
+          "runtime_seconds": 0.00017335299344267696,
           "score": 1.0,
           "seed": 3
         },
@@ -9837,7 +9837,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 9.385000157635659e-05,
+          "runtime_seconds": 0.00015848300245124847,
           "score": 1.0,
           "seed": 4
         },
@@ -9889,7 +9889,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.161000732798129e-05,
+          "runtime_seconds": 0.00016080201021395624,
           "score": 1.0,
           "seed": 5
         },
@@ -9941,7 +9941,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.579999510198832e-05,
+          "runtime_seconds": 0.00015856800018809736,
           "score": 1.0,
           "seed": 6
         },
@@ -9993,7 +9993,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021145300706848502,
+          "runtime_seconds": 0.0002063209976768121,
           "score": 1.0,
           "seed": 7
         },
@@ -10045,7 +10045,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011148799967486411,
+          "runtime_seconds": 0.00016474300355184823,
           "score": 1.0,
           "seed": 8
         },
@@ -10097,7 +10097,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00010597500659059733,
+          "runtime_seconds": 0.0002847970026778057,
           "score": 1.0,
           "seed": 9
         },
@@ -10149,7 +10149,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00010186000145040452,
+          "runtime_seconds": 0.00017734599532559514,
           "score": 1.0,
           "seed": 10
         },
@@ -10201,7 +10201,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 9.793799836188555e-05,
+          "runtime_seconds": 0.0005593210080405697,
           "score": 1.0,
           "seed": 11
         },
@@ -10253,7 +10253,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011449299927335232,
+          "runtime_seconds": 0.0005403969989856705,
           "score": 1.0,
           "seed": 12
         },
@@ -10305,7 +10305,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 9.167299140244722e-05,
+          "runtime_seconds": 0.0010690989875001833,
           "score": 1.0,
           "seed": 13
         },
@@ -10357,7 +10357,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.853799954522401e-05,
+          "runtime_seconds": 0.000416808994486928,
           "score": 1.0,
           "seed": 14
         },
@@ -10409,7 +10409,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.63029999891296e-05,
+          "runtime_seconds": 0.0005149270000401884,
           "score": 1.0,
           "seed": 15
         },
@@ -10461,7 +10461,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.414400508627295e-05,
+          "runtime_seconds": 0.0006672339950455353,
           "score": 1.0,
           "seed": 16
         },
@@ -10513,7 +10513,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.348900882992893e-05,
+          "runtime_seconds": 0.00058164399524685,
           "score": 1.0,
           "seed": 17
         },
@@ -10565,7 +10565,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.182399324141443e-05,
+          "runtime_seconds": 0.0003115860017715022,
           "score": 1.0,
           "seed": 18
         },
@@ -10617,7 +10617,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 9.199799387715757e-05,
+          "runtime_seconds": 0.00028490299882832915,
           "score": 1.0,
           "seed": 19
         },
@@ -10669,7 +10669,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.194000110961497e-05,
+          "runtime_seconds": 0.0002314509911229834,
           "score": 1.0,
           "seed": 20
         },
@@ -10721,7 +10721,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.622600242029876e-05,
+          "runtime_seconds": 0.0004353760014055297,
           "score": 1.0,
           "seed": 21
         },
@@ -10773,7 +10773,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.630600885022432e-05,
+          "runtime_seconds": 0.00038221800059545785,
           "score": 1.0,
           "seed": 22
         },
@@ -10825,7 +10825,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.516400364693254e-05,
+          "runtime_seconds": 0.0005633810069411993,
           "score": 1.0,
           "seed": 23
         },
@@ -10877,7 +10877,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.586099673062563e-05,
+          "runtime_seconds": 0.0004982190002920106,
           "score": 1.0,
           "seed": 24
         },
@@ -10929,7 +10929,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00011256600555498153,
+          "runtime_seconds": 0.00032703600300010294,
           "score": 1.0,
           "seed": 25
         },
@@ -10981,7 +10981,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00012514099944382906,
+          "runtime_seconds": 0.00034153700107708573,
           "score": 1.0,
           "seed": 26
         },
@@ -11033,7 +11033,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.317999891005456e-05,
+          "runtime_seconds": 0.00030960100411903113,
           "score": 1.0,
           "seed": 27
         },
@@ -11085,7 +11085,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.662699838168919e-05,
+          "runtime_seconds": 0.00027967301139142364,
           "score": 1.0,
           "seed": 28
         },
@@ -11137,7 +11137,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003864069876726717,
+          "runtime_seconds": 0.00032730901148170233,
           "score": 1.0,
           "seed": 29
         },
@@ -11189,7 +11189,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 9.606400271877646e-05,
+          "runtime_seconds": 0.0002386840060353279,
           "score": 1.0,
           "seed": 30
         },
@@ -11241,7 +11241,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.124799933284521e-05,
+          "runtime_seconds": 0.00017483200645074248,
           "score": 1.0,
           "seed": 31
         },
@@ -11293,7 +11293,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00018749400624074042,
+          "runtime_seconds": 0.00017504899005871266,
           "score": 1.0,
           "seed": 32
         },
@@ -11345,7 +11345,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0001144170091720298,
+          "runtime_seconds": 0.00020731298718601465,
           "score": 1.0,
           "seed": 33
         },
@@ -11397,7 +11397,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.76600097399205e-05,
+          "runtime_seconds": 0.00017169700004160404,
           "score": 1.0,
           "seed": 34
         },
@@ -11449,7 +11449,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.355799946002662e-05,
+          "runtime_seconds": 0.00015772900951560587,
           "score": 1.0,
           "seed": 35
         },
@@ -11501,7 +11501,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.19489941932261e-05,
+          "runtime_seconds": 0.0006927789945621043,
           "score": 1.0,
           "seed": 36
         },
@@ -11553,7 +11553,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.027799776755273e-05,
+          "runtime_seconds": 0.0006460500007960945,
           "score": 1.0,
           "seed": 37
         },
@@ -11605,7 +11605,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.827600347809494e-05,
+          "runtime_seconds": 0.000748862003092654,
           "score": 1.0,
           "seed": 38
         },
@@ -11657,7 +11657,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.557599747087806e-05,
+          "runtime_seconds": 0.0005493630014825612,
           "score": 1.0,
           "seed": 39
         },
@@ -11709,7 +11709,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.268199988175184e-05,
+          "runtime_seconds": 0.00035621201095636934,
           "score": 1.0,
           "seed": 40
         },
@@ -11761,7 +11761,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.3870993219316e-05,
+          "runtime_seconds": 0.00022672099294140935,
           "score": 1.0,
           "seed": 41
         },
@@ -11813,7 +11813,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.616399670951068e-05,
+          "runtime_seconds": 0.0004954890027875081,
           "score": 1.0,
           "seed": 42
         },
@@ -11865,7 +11865,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00010308000491932034,
+          "runtime_seconds": 0.00023020300432108343,
           "score": 1.0,
           "seed": 43
         },
@@ -11917,7 +11917,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.810699753463268e-05,
+          "runtime_seconds": 0.00021175200527068228,
           "score": 1.0,
           "seed": 44
         },
@@ -11969,7 +11969,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.501999789383262e-05,
+          "runtime_seconds": 0.00019917999452445656,
           "score": 1.0,
           "seed": 45
         },
@@ -12021,7 +12021,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.441100024152547e-05,
+          "runtime_seconds": 0.00020163100271020085,
           "score": 1.0,
           "seed": 46
         },
@@ -12073,7 +12073,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00010974399629049003,
+          "runtime_seconds": 0.0002875689970096573,
           "score": 1.0,
           "seed": 47
         },
@@ -12125,7 +12125,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.18069966044277e-05,
+          "runtime_seconds": 0.000184713993803598,
           "score": 1.0,
           "seed": 48
         },
@@ -12177,7 +12177,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.487800030503422e-05,
+          "runtime_seconds": 0.0001626450102776289,
           "score": 1.0,
           "seed": 49
         },
@@ -12229,7 +12229,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.461000106763095e-05,
+          "runtime_seconds": 0.0001819930039346218,
           "score": 1.0,
           "seed": null
         },
@@ -12281,7 +12281,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.576099596917629e-05,
+          "runtime_seconds": 0.00016884099750313908,
           "score": 1.0,
           "seed": null
         }
@@ -12313,7 +12313,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 5.246199725661427e-05,
+          "runtime_seconds": 6.615699385292828e-05,
           "score": 1.0,
           "seed": 0
         },
@@ -12337,7 +12337,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.3710989151149988e-05,
+          "runtime_seconds": 2.7878006221726537e-05,
           "score": 1.0,
           "seed": 1
         },
@@ -12361,7 +12361,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.0386007488705218e-05,
+          "runtime_seconds": 2.2692998754791915e-05,
           "score": 1.0,
           "seed": 2
         },
@@ -12385,7 +12385,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.818999049253762e-06,
+          "runtime_seconds": 1.9255996448919177e-05,
           "score": 1.0,
           "seed": 3
         },
@@ -12409,7 +12409,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.65399488247931e-06,
+          "runtime_seconds": 1.7888000002130866e-05,
           "score": 1.0,
           "seed": 4
         },
@@ -12433,7 +12433,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.968003046698868e-06,
+          "runtime_seconds": 1.7063997802324593e-05,
           "score": 1.0,
           "seed": 5
         },
@@ -12457,7 +12457,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.890004781074822e-06,
+          "runtime_seconds": 1.586799044162035e-05,
           "score": 1.0,
           "seed": 6
         },
@@ -12481,7 +12481,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.125003660097718e-06,
+          "runtime_seconds": 1.581400283612311e-05,
           "score": 1.0,
           "seed": 7
         },
@@ -12505,7 +12505,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.398012141697109e-06,
+          "runtime_seconds": 1.69669947354123e-05,
           "score": 1.0,
           "seed": 8
         },
@@ -12529,7 +12529,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.755996193736792e-06,
+          "runtime_seconds": 1.5578989405184984e-05,
           "score": 1.0,
           "seed": 9
         },
@@ -12553,7 +12553,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.0296993423253298e-05,
+          "runtime_seconds": 1.4807010302320123e-05,
           "score": 1.0,
           "seed": 10
         },
@@ -12577,7 +12577,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.010700361803174e-05,
+          "runtime_seconds": 6.558200402650982e-05,
           "score": 1.0,
           "seed": 11
         },
@@ -12601,7 +12601,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.694994565099478e-06,
+          "runtime_seconds": 3.406399628147483e-05,
           "score": 1.0,
           "seed": 12
         },
@@ -12625,7 +12625,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.281007128767669e-06,
+          "runtime_seconds": 4.919599450659007e-05,
           "score": 1.0,
           "seed": 13
         },
@@ -12649,7 +12649,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.337002898566425e-06,
+          "runtime_seconds": 2.8933005523867905e-05,
           "score": 1.0,
           "seed": 14
         },
@@ -12673,7 +12673,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.255002856254578e-06,
+          "runtime_seconds": 2.39469954976812e-05,
           "score": 1.0,
           "seed": 15
         },
@@ -12697,7 +12697,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.507987902499735e-06,
+          "runtime_seconds": 2.1047002519480884e-05,
           "score": 1.0,
           "seed": 16
         },
@@ -12721,7 +12721,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.2590046329423785e-06,
+          "runtime_seconds": 1.951000012923032e-05,
           "score": 1.0,
           "seed": 17
         },
@@ -12745,7 +12745,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.262002327479422e-06,
+          "runtime_seconds": 1.868901017587632e-05,
           "score": 1.0,
           "seed": 18
         },
@@ -12769,7 +12769,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.032002369873226e-06,
+          "runtime_seconds": 1.8574006389826536e-05,
           "score": 1.0,
           "seed": 19
         },
@@ -12793,7 +12793,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.4260024121031165e-06,
+          "runtime_seconds": 1.8601000192575157e-05,
           "score": 1.0,
           "seed": 20
         },
@@ -12817,7 +12817,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.242997526191175e-06,
+          "runtime_seconds": 1.7355996533297002e-05,
           "score": 1.0,
           "seed": 21
         },
@@ -12841,7 +12841,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.531002094969153e-06,
+          "runtime_seconds": 1.6072997823357582e-05,
           "score": 1.0,
           "seed": 22
         },
@@ -12865,7 +12865,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.340000593103468e-06,
+          "runtime_seconds": 1.6313002561219037e-05,
           "score": 1.0,
           "seed": 23
         },
@@ -12889,7 +12889,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.162998710758984e-06,
+          "runtime_seconds": 6.170201231725514e-05,
           "score": 1.0,
           "seed": 24
         },
@@ -12913,7 +12913,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.187991286627948e-06,
+          "runtime_seconds": 1.8614009604789317e-05,
           "score": 1.0,
           "seed": 25
         },
@@ -12937,7 +12937,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.742011803202331e-06,
+          "runtime_seconds": 1.811499532777816e-05,
           "score": 1.0,
           "seed": 26
         },
@@ -12961,7 +12961,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.342998287640512e-06,
+          "runtime_seconds": 1.7206999473273754e-05,
           "score": 1.0,
           "seed": 27
         },
@@ -12985,7 +12985,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.766997441649437e-06,
+          "runtime_seconds": 7.673300569877028e-05,
           "score": 1.0,
           "seed": 28
         },
@@ -13009,7 +13009,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.239999831654131e-06,
+          "runtime_seconds": 5.198699363972992e-05,
           "score": 1.0,
           "seed": 29
         },
@@ -13033,7 +13033,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.24500569049269e-06,
+          "runtime_seconds": 1.7573998775333166e-05,
           "score": 1.0,
           "seed": 30
         },
@@ -13057,7 +13057,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.4899871833622456e-06,
+          "runtime_seconds": 1.75949971890077e-05,
           "score": 1.0,
           "seed": 31
         },
@@ -13081,7 +13081,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.603011908940971e-06,
+          "runtime_seconds": 2.2382999304682016e-05,
           "score": 1.0,
           "seed": 32
         },
@@ -13105,7 +13105,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.3490082286298275e-06,
+          "runtime_seconds": 1.646899909246713e-05,
           "score": 1.0,
           "seed": 33
         },
@@ -13129,7 +13129,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 2.1422994905151427e-05,
+          "runtime_seconds": 1.667400647420436e-05,
           "score": 1.0,
           "seed": 34
         },
@@ -13153,7 +13153,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.4303994248621166e-05,
+          "runtime_seconds": 1.614500069990754e-05,
           "score": 1.0,
           "seed": 35
         },
@@ -13177,7 +13177,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.040300412569195e-05,
+          "runtime_seconds": 1.5757992514409125e-05,
           "score": 1.0,
           "seed": 36
         },
@@ -13201,7 +13201,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.098698703572154e-05,
+          "runtime_seconds": 1.6869991668500006e-05,
           "score": 1.0,
           "seed": 37
         },
@@ -13225,7 +13225,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.704999345354736e-06,
+          "runtime_seconds": 1.675600651651621e-05,
           "score": 1.0,
           "seed": 38
         },
@@ -13249,7 +13249,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 9.513998520560563e-06,
+          "runtime_seconds": 5.301700730342418e-05,
           "score": 1.0,
           "seed": 39
         },
@@ -13273,7 +13273,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.015199813991785e-05,
+          "runtime_seconds": 1.942599192261696e-05,
           "score": 1.0,
           "seed": 40
         },
@@ -13297,7 +13297,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.767005056142807e-06,
+          "runtime_seconds": 1.8274004105478525e-05,
           "score": 1.0,
           "seed": 41
         },
@@ -13321,7 +13321,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.602000889368355e-06,
+          "runtime_seconds": 1.5258003259077668e-05,
           "score": 1.0,
           "seed": 42
         },
@@ -13345,7 +13345,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.528899883851409e-05,
+          "runtime_seconds": 1.9136001355946064e-05,
           "score": 1.0,
           "seed": 43
         },
@@ -13369,7 +13369,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.874005288816988e-06,
+          "runtime_seconds": 1.4535995433107018e-05,
           "score": 1.0,
           "seed": 44
         },
@@ -13393,7 +13393,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.374001481570303e-06,
+          "runtime_seconds": 1.4556004316546023e-05,
           "score": 1.0,
           "seed": 45
         },
@@ -13417,7 +13417,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.969007128849626e-06,
+          "runtime_seconds": 2.1871004719287157e-05,
           "score": 1.0,
           "seed": 46
         },
@@ -13441,7 +13441,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.947004633024335e-06,
+          "runtime_seconds": 1.6090998542495072e-05,
           "score": 1.0,
           "seed": 47
         },
@@ -13465,7 +13465,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 8.18299304228276e-06,
+          "runtime_seconds": 1.5452009392902255e-05,
           "score": 1.0,
           "seed": 48
         },
@@ -13489,7 +13489,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 7.741007721051574e-06,
+          "runtime_seconds": 2.22429953282699e-05,
           "score": 1.0,
           "seed": 49
         },
@@ -13513,7 +13513,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 1.1494994396343827e-05,
+          "runtime_seconds": 2.5460001779720187e-05,
           "score": 1.0,
           "seed": null
         },
@@ -13537,7 +13537,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 6.99399970471859e-06,
+          "runtime_seconds": 1.3447992387227714e-05,
           "score": 1.0,
           "seed": null
         },
@@ -13561,7 +13561,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 6.255999323911965e-06,
+          "runtime_seconds": 1.2308999430388212e-05,
           "score": 1.0,
           "seed": null
         },
@@ -13585,7 +13585,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 6.024987669661641e-06,
+          "runtime_seconds": 1.549000444356352e-05,
           "score": 1.0,
           "seed": null
         }
@@ -13663,7 +13663,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011324303995934315,
+          "runtime_seconds": 0.022731688994099386,
           "score": 1.0,
           "seed": 0
         },
@@ -13733,7 +13733,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011243233995628543,
+          "runtime_seconds": 0.021047722999355756,
           "score": 1.0,
           "seed": 1
         },
@@ -13803,7 +13803,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011623236001469195,
+          "runtime_seconds": 0.031712215990410186,
           "score": 1.0,
           "seed": 2
         },
@@ -13873,7 +13873,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011855299002490938,
+          "runtime_seconds": 0.025862138994853012,
           "score": 1.0,
           "seed": 3
         },
@@ -13943,7 +13943,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0135480080061825,
+          "runtime_seconds": 0.03568487800657749,
           "score": 1.0,
           "seed": 4
         },
@@ -14013,7 +14013,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.013271157993585803,
+          "runtime_seconds": 0.032456584012834355,
           "score": 1.0,
           "seed": 5
         },
@@ -14083,7 +14083,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010645122005371377,
+          "runtime_seconds": 0.0370771260058973,
           "score": 1.0,
           "seed": 6
         },
@@ -14153,7 +14153,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00947746098972857,
+          "runtime_seconds": 0.03666359699855093,
           "score": 1.0,
           "seed": 7
         },
@@ -14223,7 +14223,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009705846008728258,
+          "runtime_seconds": 0.03173377701023128,
           "score": 1.0,
           "seed": 8
         },
@@ -14293,7 +14293,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009121858005528338,
+          "runtime_seconds": 0.02506065199850127,
           "score": 1.0,
           "seed": 9
         },
@@ -14363,7 +14363,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010673987999325618,
+          "runtime_seconds": 0.03390173499064986,
           "score": 1.0,
           "seed": 10
         },
@@ -14433,7 +14433,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010107310008606873,
+          "runtime_seconds": 0.0274784439970972,
           "score": 1.0,
           "seed": 11
         },
@@ -14503,7 +14503,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011841365005238913,
+          "runtime_seconds": 0.027730707995942794,
           "score": 1.0,
           "seed": 12
         },
@@ -14573,7 +14573,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.007822936997399665,
+          "runtime_seconds": 0.021959561010589823,
           "score": 1.0,
           "seed": 13
         },
@@ -14643,7 +14643,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009446632000617683,
+          "runtime_seconds": 0.027459521996206604,
           "score": 1.0,
           "seed": 14
         },
@@ -14713,7 +14713,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.007913526991615072,
+          "runtime_seconds": 0.02559775800909847,
           "score": 1.0,
           "seed": 15
         },
@@ -14783,7 +14783,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009829709990299307,
+          "runtime_seconds": 0.05194965499686077,
           "score": 1.0,
           "seed": 16
         },
@@ -14853,7 +14853,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00898707400483545,
+          "runtime_seconds": 0.04011426499346271,
           "score": 1.0,
           "seed": 17
         },
@@ -14923,7 +14923,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009742940004798584,
+          "runtime_seconds": 0.059591418990748934,
           "score": 1.0,
           "seed": 18
         },
@@ -14993,7 +14993,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010899795001023449,
+          "runtime_seconds": 0.06516398199892137,
           "score": 1.0,
           "seed": 19
         },
@@ -15063,7 +15063,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011017407989129424,
+          "runtime_seconds": 0.06194713599688839,
           "score": 1.0,
           "seed": 20
         },
@@ -15133,7 +15133,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00843682799313683,
+          "runtime_seconds": 0.04777099800412543,
           "score": 1.0,
           "seed": 21
         },
@@ -15203,7 +15203,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.012475497991545126,
+          "runtime_seconds": 0.07835082498786505,
           "score": 1.0,
           "seed": 22
         },
@@ -15273,7 +15273,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01123852000455372,
+          "runtime_seconds": 0.05384706899349112,
           "score": 1.0,
           "seed": 23
         },
@@ -15343,7 +15343,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014180187004967593,
+          "runtime_seconds": 0.05085623200284317,
           "score": 1.0,
           "seed": 24
         },
@@ -15413,7 +15413,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.007985570991877466,
+          "runtime_seconds": 0.04389512199850287,
           "score": 1.0,
           "seed": 25
         },
@@ -15483,7 +15483,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009555366006679833,
+          "runtime_seconds": 0.04296488800900988,
           "score": 1.0,
           "seed": 26
         },
@@ -15553,7 +15553,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009805749999941327,
+          "runtime_seconds": 0.07960229901073035,
           "score": 1.0,
           "seed": 27
         },
@@ -15623,7 +15623,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.012097296988940798,
+          "runtime_seconds": 0.04240053999819793,
           "score": 1.0,
           "seed": 28
         },
@@ -15693,7 +15693,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.008556231987313367,
+          "runtime_seconds": 0.03814938000869006,
           "score": 1.0,
           "seed": 29
         },
@@ -15763,7 +15763,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009654826993937604,
+          "runtime_seconds": 0.022636993002379313,
           "score": 1.0,
           "seed": 30
         },
@@ -15833,7 +15833,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.008735417999560013,
+          "runtime_seconds": 0.04109901998890564,
           "score": 1.0,
           "seed": 31
         },
@@ -15903,7 +15903,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009639969997806475,
+          "runtime_seconds": 0.02417550999962259,
           "score": 1.0,
           "seed": 32
         },
@@ -15973,7 +15973,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01094424600887578,
+          "runtime_seconds": 0.03016461999504827,
           "score": 1.0,
           "seed": 33
         },
@@ -16043,7 +16043,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01677200999984052,
+          "runtime_seconds": 0.028039929005899467,
           "score": 1.0,
           "seed": 34
         },
@@ -16113,7 +16113,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.011004988002241589,
+          "runtime_seconds": 0.03547358400828671,
           "score": 1.0,
           "seed": 35
         },
@@ -16183,7 +16183,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.01014556699374225,
+          "runtime_seconds": 0.02916450399789028,
           "score": 1.0,
           "seed": 36
         },
@@ -16253,7 +16253,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.008077753998804837,
+          "runtime_seconds": 0.023842353009968065,
           "score": 1.0,
           "seed": 37
         },
@@ -16323,7 +16323,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00868533800530713,
+          "runtime_seconds": 0.028099205999751575,
           "score": 1.0,
           "seed": 38
         },
@@ -16393,7 +16393,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.013995425004395656,
+          "runtime_seconds": 0.02787305299716536,
           "score": 1.0,
           "seed": 39
         },
@@ -16463,7 +16463,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010656215003109537,
+          "runtime_seconds": 0.030571952011086978,
           "score": 1.0,
           "seed": 40
         },
@@ -16533,7 +16533,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010947144008241594,
+          "runtime_seconds": 0.03594600499491207,
           "score": 1.0,
           "seed": 41
         },
@@ -16603,7 +16603,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.008851984006469138,
+          "runtime_seconds": 0.03763612799230032,
           "score": 1.0,
           "seed": 42
         },
@@ -16673,7 +16673,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010070621006889269,
+          "runtime_seconds": 0.03943500900641084,
           "score": 1.0,
           "seed": 43
         },
@@ -16743,7 +16743,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.008995979995233938,
+          "runtime_seconds": 0.04358413799491245,
           "score": 1.0,
           "seed": 44
         },
@@ -16813,7 +16813,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0092568480031332,
+          "runtime_seconds": 0.043347402999643236,
           "score": 1.0,
           "seed": 45
         },
@@ -16883,7 +16883,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009093050000956282,
+          "runtime_seconds": 0.03886916099872906,
           "score": 1.0,
           "seed": 46
         },
@@ -16953,7 +16953,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010130516995559447,
+          "runtime_seconds": 0.04285593300301116,
           "score": 1.0,
           "seed": 47
         },
@@ -17023,7 +17023,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.012177887008874677,
+          "runtime_seconds": 0.046835026994813234,
           "score": 1.0,
           "seed": 48
         },
@@ -17093,7 +17093,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.009764699003426358,
+          "runtime_seconds": 0.029116852005245164,
           "score": 1.0,
           "seed": 49
         },
@@ -17163,7 +17163,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010530554995057173,
+          "runtime_seconds": 0.03138477000175044,
           "score": 1.0,
           "seed": null
         },
@@ -17233,7 +17233,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0031835739937378094,
+          "runtime_seconds": 0.00995037899701856,
           "score": 1.0,
           "seed": null
         },
@@ -17303,7 +17303,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0024831560003804043,
+          "runtime_seconds": 0.0108113230089657,
           "score": 1.0,
           "seed": null
         },
@@ -17373,7 +17373,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.006845687996246852,
+          "runtime_seconds": 0.033872860003612004,
           "score": 1.0,
           "seed": null
         },
@@ -17443,7 +17443,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.22112533400650136,
+          "runtime_seconds": 0.7032065459934529,
           "score": 1.0,
           "seed": null
         }
@@ -17577,7 +17577,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5734627769998042,
+          "runtime_seconds": 2.2528148440032965,
           "score": 1.0,
           "seed": 0
         },
@@ -17703,7 +17703,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5400019720109412,
+          "runtime_seconds": 1.8937726550066145,
           "score": 1.0,
           "seed": 1
         },
@@ -17829,7 +17829,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.42310926200298127,
+          "runtime_seconds": 1.2482425729976967,
           "score": 1.0,
           "seed": 2
         },
@@ -17955,7 +17955,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.323150779993739,
+          "runtime_seconds": 0.7815776380011812,
           "score": 1.0,
           "seed": 3
         },
@@ -18081,7 +18081,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5336556749971351,
+          "runtime_seconds": 1.1263392800028669,
           "score": 1.0,
           "seed": 4
         },
@@ -18207,7 +18207,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5973248340014834,
+          "runtime_seconds": 1.570909321992076,
           "score": 1.0,
           "seed": 5
         },
@@ -18333,7 +18333,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.37931675001163967,
+          "runtime_seconds": 1.0398650230054045,
           "score": 1.0,
           "seed": 6
         },
@@ -18459,7 +18459,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.42850618599914014,
+          "runtime_seconds": 1.2303320950013585,
           "score": 1.0,
           "seed": 7
         },
@@ -18585,7 +18585,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5705524610093562,
+          "runtime_seconds": 1.7620557240006747,
           "score": 1.0,
           "seed": 8
         },
@@ -18711,7 +18711,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4606163190037478,
+          "runtime_seconds": 1.0301670610060683,
           "score": 1.0,
           "seed": 9
         },
@@ -18837,7 +18837,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5732372609927552,
+          "runtime_seconds": 1.4578047700051684,
           "score": 1.0,
           "seed": 10
         },
@@ -18963,7 +18963,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5241291260026628,
+          "runtime_seconds": 1.0897055460081901,
           "score": 1.0,
           "seed": 11
         },
@@ -19089,7 +19089,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3534376500028884,
+          "runtime_seconds": 0.9047707120043924,
           "score": 1.0,
           "seed": 12
         },
@@ -19215,7 +19215,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.452429006996681,
+          "runtime_seconds": 0.9028580110025359,
           "score": 1.0,
           "seed": 13
         },
@@ -19341,7 +19341,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3308400200039614,
+          "runtime_seconds": 0.7151201459928416,
           "score": 1.0,
           "seed": 14
         },
@@ -19467,7 +19467,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4905587579996791,
+          "runtime_seconds": 1.306835775001673,
           "score": 1.0,
           "seed": 15
         },
@@ -19593,7 +19593,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4669231919979211,
+          "runtime_seconds": 2.33502601699729,
           "score": 1.0,
           "seed": 16
         },
@@ -19719,7 +19719,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4729480539972428,
+          "runtime_seconds": 2.104056682001101,
           "score": 1.0,
           "seed": 17
         },
@@ -19845,7 +19845,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4501591399894096,
+          "runtime_seconds": 1.3769324830063852,
           "score": 1.0,
           "seed": 18
         },
@@ -19971,7 +19971,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.8780868179892423,
+          "runtime_seconds": 4.8507783630047925,
           "score": 1.0,
           "seed": 19
         },
@@ -20097,7 +20097,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4731195010099327,
+          "runtime_seconds": 2.7057149699976435,
           "score": 1.0,
           "seed": 20
         },
@@ -20223,7 +20223,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4139969489915529,
+          "runtime_seconds": 1.5185851040005218,
           "score": 1.0,
           "seed": 21
         },
@@ -20349,7 +20349,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.458335444011027,
+          "runtime_seconds": 1.920045096994727,
           "score": 1.0,
           "seed": 22
         },
@@ -20475,7 +20475,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4182009259966435,
+          "runtime_seconds": 1.8865912599867443,
           "score": 1.0,
           "seed": 23
         },
@@ -20601,7 +20601,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.47920348300249316,
+          "runtime_seconds": 1.9534611230046721,
           "score": 1.0,
           "seed": 24
         },
@@ -20727,7 +20727,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.509970103012165,
+          "runtime_seconds": 2.041922649004846,
           "score": 1.0,
           "seed": 25
         },
@@ -20853,7 +20853,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.43656228500185534,
+          "runtime_seconds": 1.123680418008007,
           "score": 1.0,
           "seed": 26
         },
@@ -20979,7 +20979,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.514788068991038,
+          "runtime_seconds": 2.070462202987983,
           "score": 1.0,
           "seed": 27
         },
@@ -21105,7 +21105,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5767654549999861,
+          "runtime_seconds": 2.82383978299913,
           "score": 1.0,
           "seed": 28
         },
@@ -21231,7 +21231,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5187115369917592,
+          "runtime_seconds": 3.2065700620005373,
           "score": 1.0,
           "seed": 29
         },
@@ -21357,7 +21357,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3699849370023003,
+          "runtime_seconds": 2.2847736659896327,
           "score": 1.0,
           "seed": 30
         },
@@ -21483,7 +21483,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5769048709917115,
+          "runtime_seconds": 2.602518430008786,
           "score": 1.0,
           "seed": 31
         },
@@ -21609,7 +21609,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3714537210034905,
+          "runtime_seconds": 2.4169549490034115,
           "score": 1.0,
           "seed": 32
         },
@@ -21735,7 +21735,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.36908275799942203,
+          "runtime_seconds": 2.074840993998805,
           "score": 1.0,
           "seed": 33
         },
@@ -21861,7 +21861,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4515870250033913,
+          "runtime_seconds": 2.5768140029977076,
           "score": 1.0,
           "seed": 34
         },
@@ -21987,7 +21987,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.31097949300601613,
+          "runtime_seconds": 1.3744175189931411,
           "score": 1.0,
           "seed": 35
         },
@@ -22113,7 +22113,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.5112439799995627,
+          "runtime_seconds": 2.3056186640023952,
           "score": 1.0,
           "seed": 36
         },
@@ -22239,7 +22239,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3762814410001738,
+          "runtime_seconds": 2.6700855570088606,
           "score": 1.0,
           "seed": 37
         },
@@ -22365,7 +22365,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4160773500043433,
+          "runtime_seconds": 1.9840302269876702,
           "score": 1.0,
           "seed": 38
         },
@@ -22491,7 +22491,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3445728299993789,
+          "runtime_seconds": 1.892753085005097,
           "score": 1.0,
           "seed": 39
         },
@@ -22617,7 +22617,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4790819570043823,
+          "runtime_seconds": 3.125370975001715,
           "score": 1.0,
           "seed": 40
         },
@@ -22743,7 +22743,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4586344200070016,
+          "runtime_seconds": 2.508530378996511,
           "score": 1.0,
           "seed": 41
         },
@@ -22869,7 +22869,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.33243429999856744,
+          "runtime_seconds": 1.8498847519949777,
           "score": 1.0,
           "seed": 42
         },
@@ -22995,7 +22995,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3657665060018189,
+          "runtime_seconds": 2.196222371989279,
           "score": 1.0,
           "seed": 43
         },
@@ -23121,7 +23121,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4057357700075954,
+          "runtime_seconds": 1.8411360710015288,
           "score": 1.0,
           "seed": 44
         },
@@ -23247,7 +23247,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.6088147170084994,
+          "runtime_seconds": 2.8510712040006183,
           "score": 1.0,
           "seed": 45
         },
@@ -23373,7 +23373,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.36046281599556096,
+          "runtime_seconds": 1.8543184109876165,
           "score": 1.0,
           "seed": 46
         },
@@ -23499,7 +23499,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.4119555930083152,
+          "runtime_seconds": 2.0903964939934667,
           "score": 1.0,
           "seed": 47
         },
@@ -23625,7 +23625,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.3295204169990029,
+          "runtime_seconds": 1.458964441990247,
           "score": 1.0,
           "seed": 48
         },
@@ -23751,7 +23751,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.46971069400024135,
+          "runtime_seconds": 2.8185823610110674,
           "score": 1.0,
           "seed": 49
         },
@@ -23805,7 +23805,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.014236293995054439,
+          "runtime_seconds": 0.08640023801126517,
           "score": 1.0,
           "seed": null
         },
@@ -23851,7 +23851,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.002514723004424013,
+          "runtime_seconds": 0.03470135999668855,
           "score": 1.0,
           "seed": null
         },
@@ -23905,7 +23905,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.010244178003631532,
+          "runtime_seconds": 0.09238480300700758,
           "score": 1.0,
           "seed": null
         }
@@ -23954,7 +23954,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0008580830035498366,
+          "runtime_seconds": 0.0031139269995037466,
           "score": 1.0,
           "seed": 0
         },
@@ -23995,7 +23995,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002561110013630241,
+          "runtime_seconds": 0.0022767629998270422,
           "score": 1.0,
           "seed": 1
         },
@@ -24036,7 +24036,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022880500182509422,
+          "runtime_seconds": 0.0028557159967022017,
           "score": 1.0,
           "seed": 2
         },
@@ -24077,7 +24077,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00020067699369974434,
+          "runtime_seconds": 0.001627389996428974,
           "score": 1.0,
           "seed": 3
         },
@@ -24118,7 +24118,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00019404599152039737,
+          "runtime_seconds": 0.0013949409913038835,
           "score": 1.0,
           "seed": 4
         },
@@ -24159,7 +24159,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002977190015371889,
+          "runtime_seconds": 0.0011317289900034666,
           "score": 1.0,
           "seed": 5
         },
@@ -24200,7 +24200,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.000288795999949798,
+          "runtime_seconds": 0.0013132599997334182,
           "score": 1.0,
           "seed": 6
         },
@@ -24241,7 +24241,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003087780060013756,
+          "runtime_seconds": 0.003708581003593281,
           "score": 1.0,
           "seed": 7
         },
@@ -24282,7 +24282,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021006001043133438,
+          "runtime_seconds": 0.0010884310031542554,
           "score": 1.0,
           "seed": 8
         },
@@ -24323,7 +24323,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002013100020121783,
+          "runtime_seconds": 0.0009489009971730411,
           "score": 1.0,
           "seed": 9
         },
@@ -24364,7 +24364,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002575690014054999,
+          "runtime_seconds": 0.0006958120065974072,
           "score": 1.0,
           "seed": 10
         },
@@ -24405,7 +24405,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00032488499709870666,
+          "runtime_seconds": 0.002227090997621417,
           "score": 1.0,
           "seed": 11
         },
@@ -24446,7 +24446,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022522899962496012,
+          "runtime_seconds": 0.004369802991277538,
           "score": 1.0,
           "seed": 12
         },
@@ -24487,7 +24487,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00023459299700334668,
+          "runtime_seconds": 0.0015694739995524287,
           "score": 1.0,
           "seed": 13
         },
@@ -24528,7 +24528,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00025034901045728475,
+          "runtime_seconds": 0.0020495999924605712,
           "score": 1.0,
           "seed": 14
         },
@@ -24569,7 +24569,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002154039975721389,
+          "runtime_seconds": 0.0014280360046541318,
           "score": 1.0,
           "seed": 15
         },
@@ -24610,7 +24610,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00020286599465180188,
+          "runtime_seconds": 0.0013451849954435602,
           "score": 1.0,
           "seed": 16
         },
@@ -24651,7 +24651,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.000285639995126985,
+          "runtime_seconds": 0.0016754630050854757,
           "score": 1.0,
           "seed": 17
         },
@@ -24692,7 +24692,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021344299602787942,
+          "runtime_seconds": 0.0023578020045533776,
           "score": 1.0,
           "seed": 18
         },
@@ -24733,7 +24733,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00024338500224985182,
+          "runtime_seconds": 0.0018252409936394542,
           "score": 1.0,
           "seed": 19
         },
@@ -24774,7 +24774,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021984400518704206,
+          "runtime_seconds": 0.001414440994267352,
           "score": 1.0,
           "seed": 20
         },
@@ -24815,7 +24815,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00023470100131817162,
+          "runtime_seconds": 0.0015813420031918213,
           "score": 1.0,
           "seed": 21
         },
@@ -24856,7 +24856,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002166640042560175,
+          "runtime_seconds": 0.0011713389976648614,
           "score": 1.0,
           "seed": 22
         },
@@ -24897,7 +24897,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021111700334586203,
+          "runtime_seconds": 0.001119448003009893,
           "score": 1.0,
           "seed": 23
         },
@@ -24938,7 +24938,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021579100575763732,
+          "runtime_seconds": 0.0016988860006676987,
           "score": 1.0,
           "seed": 24
         },
@@ -24979,7 +24979,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002044709981419146,
+          "runtime_seconds": 0.0014025239943293855,
           "score": 1.0,
           "seed": 25
         },
@@ -25020,7 +25020,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022274699585977942,
+          "runtime_seconds": 0.002050102993962355,
           "score": 1.0,
           "seed": 26
         },
@@ -25061,7 +25061,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002741839998634532,
+          "runtime_seconds": 0.0012331850011833012,
           "score": 1.0,
           "seed": 27
         },
@@ -25102,7 +25102,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0003186840040143579,
+          "runtime_seconds": 0.0011634809925453737,
           "score": 1.0,
           "seed": 28
         },
@@ -25143,7 +25143,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021670700516551733,
+          "runtime_seconds": 0.0029936530045233667,
           "score": 1.0,
           "seed": 29
         },
@@ -25184,7 +25184,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021436800307128578,
+          "runtime_seconds": 0.0015537690051132813,
           "score": 1.0,
           "seed": 30
         },
@@ -25225,7 +25225,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002239620080217719,
+          "runtime_seconds": 0.001322682001045905,
           "score": 1.0,
           "seed": 31
         },
@@ -25266,7 +25266,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021405400184448808,
+          "runtime_seconds": 0.0013762790040345863,
           "score": 1.0,
           "seed": 32
         },
@@ -25307,7 +25307,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002518219989724457,
+          "runtime_seconds": 0.0012239030038472265,
           "score": 1.0,
           "seed": 33
         },
@@ -25348,7 +25348,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00020648600184358656,
+          "runtime_seconds": 0.002547059004427865,
           "score": 1.0,
           "seed": 34
         },
@@ -25389,7 +25389,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002579160063760355,
+          "runtime_seconds": 0.0030054050002945587,
           "score": 1.0,
           "seed": 35
         },
@@ -25430,7 +25430,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00027813301130663604,
+          "runtime_seconds": 0.003502783991280012,
           "score": 1.0,
           "seed": 36
         },
@@ -25471,7 +25471,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021133200789336115,
+          "runtime_seconds": 0.0032159240072360262,
           "score": 1.0,
           "seed": 37
         },
@@ -25512,7 +25512,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00023852499725762755,
+          "runtime_seconds": 0.004604579007718712,
           "score": 1.0,
           "seed": 38
         },
@@ -25553,7 +25553,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002901859988924116,
+          "runtime_seconds": 0.0033496510004624724,
           "score": 1.0,
           "seed": 39
         },
@@ -25594,7 +25594,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002283220092067495,
+          "runtime_seconds": 0.0031855099950917065,
           "score": 1.0,
           "seed": 40
         },
@@ -25635,7 +25635,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002241260081063956,
+          "runtime_seconds": 0.0030902369908289984,
           "score": 1.0,
           "seed": 41
         },
@@ -25676,7 +25676,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00021307700080797076,
+          "runtime_seconds": 0.0015966560022206977,
           "score": 1.0,
           "seed": 42
         },
@@ -25717,7 +25717,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00020665500778704882,
+          "runtime_seconds": 0.00447262499073986,
           "score": 1.0,
           "seed": 43
         },
@@ -25758,7 +25758,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002427239960525185,
+          "runtime_seconds": 0.003715220998856239,
           "score": 1.0,
           "seed": 44
         },
@@ -25799,7 +25799,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002597570128273219,
+          "runtime_seconds": 0.002794989006360993,
           "score": 1.0,
           "seed": 45
         },
@@ -25840,7 +25840,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002209209924330935,
+          "runtime_seconds": 0.0014308429963421077,
           "score": 1.0,
           "seed": 46
         },
@@ -25881,7 +25881,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00020274499547667801,
+          "runtime_seconds": 0.0014593130035791546,
           "score": 1.0,
           "seed": 47
         },
@@ -25922,7 +25922,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.00022051400446798652,
+          "runtime_seconds": 0.0011060580000048503,
           "score": 1.0,
           "seed": 48
         },
@@ -25963,7 +25963,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002192999963881448,
+          "runtime_seconds": 0.00148645399895031,
           "score": 1.0,
           "seed": 49
         },
@@ -26004,7 +26004,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 2.869799209292978e-05,
+          "runtime_seconds": 0.00013761200534645468,
           "score": 1.0,
           "seed": null
         },
@@ -26045,7 +26045,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 2.9435002943500876e-05,
+          "runtime_seconds": 0.00017113800277002156,
           "score": 1.0,
           "seed": null
         },
@@ -26086,7 +26086,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 2.7708010748028755e-05,
+          "runtime_seconds": 0.00019908900139853358,
           "score": 1.0,
           "seed": null
         },
@@ -26127,7 +26127,7 @@
             }
           },
           "passed": true,
-          "runtime_seconds": 0.0002360399957979098,
+          "runtime_seconds": 0.0009721099922899157,
           "score": 1.0,
           "seed": null
         }

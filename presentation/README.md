@@ -37,7 +37,9 @@ For each member section, explain the optimizer update and landscape, state the a
 
 ## Open the deck
 
-Use Node.js 22.22 or newer and run these commands from the repository root.
+Use Node.js 22.22.0 or newer. If you use `nvm` and your Node version is older, run `nvm install 22` to install and activate a supported Node.js 22 release. Confirm the version with `node --version`.
+
+From the repository root, enter `presentation/` and finish installing dependencies before starting Slidev.
 
 ```sh
 cd presentation
@@ -47,7 +49,7 @@ npm run dev
 
 Open the local URL printed by Slidev. Edit the introduction in `slides.md` and the imported files in `sections/`. The presenting order is in `sections/03-workload-distribution.md`. Edit the P01–P04 slides in `sections/03-classical-p01-p04.md`, the SGD slides in `sections/03-sgd.md`, the RMSProp and P17 slides in `sections/04-rmsprop-p17.md`, the adaptive-optimizer and P06 slides in `sections/05-adaptive-p06.md`, and the AMSGrad and P11 slides in `sections/06-amsgrad-p11.md`. Presenter notes hold the examples, assumptions, and handoffs. The [deck design](design-system.md) describes the type and color defaults.
 
-Run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf`. If the browser is missing, run `npx playwright-chromium install chromium` and retry. Run `npm run build` to generate the static deck in `dist/`.
+After `npm ci` completes, run `npm run export` from `presentation/` to generate `build/optimizer-arena.pdf`. If you interrupted the install and see `slidev: not found`, rerun `npm ci`. If the browser is missing, run `npx playwright-chromium install chromium` and retry. Run `npm run build` to generate the static deck in `dist/`.
 
 ## Hosted deck
 
