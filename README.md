@@ -1,6 +1,6 @@
 # Math of Computing
 
-This Optimizer Arena capstone, Topic 3 of the [lecturer brief](docs/Capstone_Project_Topics.pdf), asks when convergence theory predicts observed optimizer behavior. It provides nine NumPy/SciPy optimizers, five landscapes, reproducible experiments, eight automatically checked anchor problems and four optional extensions.
+This Optimizer Arena capstone, Topic 3 of the [lecturer brief](docs/Capstone_Project_Topics.pdf), asks when convergence theory predicts observed optimizer behavior. It provides nine NumPy optimizers, five landscapes, reproducible experiments, eight automatically checked anchor problems and four optional extensions.
 
 ## Team
 
@@ -14,13 +14,25 @@ This Optimizer Arena capstone, Topic 3 of the [lecturer brief](docs/Capstone_Pro
 
 ## Setup
 
-Use Python 3.11 or newer and run every command from the repository root.
+Use Python 3.11 or newer. Choose one setup option and run its commands from the repository root.
+
+### With `uv`
 
 ```bash
 uv sync --all-extras
 ```
 
-For pip, activate a virtual environment, run `python -m pip install -e ".[dev]"`, and omit `uv run` from the commands below.
+Then use the `uv run` commands below.
+
+### With `pip`
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+```
+
+To install the test dependencies as well, use `python -m pip install ".[dev]"` in the same environment. With the environment active, drop `uv run` from the commands below. For example, run `math-check --output results/checker_results.json`, `math-experiment --arena`, or `pytest` directly.
 
 ## Check the problems
 
@@ -60,7 +72,3 @@ The Arena runs six problem experiments and a noisy Rosenbrock comparison on seed
 
 - **Report, 10–15 pages.** Run `cd report && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex` to write `report/build/main.pdf`. [Report guide](report/README.md)
 - **Presentation, 15 minutes.** Run `cd presentation && npm ci && npm run dev` to open the deck. Run `npm run export` from `presentation/` to write `presentation/build/optimizer-arena.pdf`. [Presentation guide](presentation/README.md) · [Live deck](https://minhton-mcs.github.io/math-of-computing/)
-
-## Contribute
-
-Implement adapters in the corresponding package under `src/math_of_computing` and add targeted tests under `tests`. Each runnable adapter registers once in its own module. [Contributor rules](AGENTS.md) · [Shared interfaces](docs/INTERFACES.md) · [Verification guide](src/math_of_computing/verification/README.md)

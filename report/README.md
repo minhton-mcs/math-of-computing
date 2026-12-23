@@ -6,11 +6,11 @@ Follow the [brief, pp. 2 and 6](../docs/Capstone_Project_Topics.pdf) and [eight-
 
 ## Page budget and LaTeX layout
 
-Use A4 paper with 19 mm side margins and 25 mm top and bottom margins. Use compact line and heading spacing, with paragraph breaks marked by indentation. Use one unnumbered opening page for the VGU title, workload distribution, and AI disclosure. Start Arabic page numbering at the introduction, number equations by section, and generate the bibliography automatically. Let body sections flow across pages and keep the report within **10–15 physical pages**.
+Use A4 paper with 19 mm side margins and 25 mm top and bottom margins. Use compact line and heading spacing, with paragraph breaks marked by indentation. Use one unnumbered opening page for the VGU title, workload distribution, AI disclosure, and the reproducibility commands. Start Arabic page numbering at the introduction, number equations by section, and generate the bibliography automatically. Let body sections flow across pages and keep the report within **10–15 physical pages**.
 
 | Section | Pages | LaTeX source under sections/ |
 | --- | ---: | --- |
-| Title, workload distribution, and AI disclosure | 1 shared page | 00-cover.tex, 00-workload-distribution.tex, 00-ai-disclosure.tex |
+| Title, workload distribution, AI disclosure, and reproducibility | 1 shared page | 00-cover.tex, 00-workload-distribution.tex, 00-ai-disclosure.tex, 00-reproducibility.tex |
 | 1 Motivation and syllabus connections | 1 | 01-introduction.tex |
 | 2 Mathematical foundations | 2.75 | 02-foundations.tex |
 | 3 Problem-set design | 3.5 | 03-design.tex |

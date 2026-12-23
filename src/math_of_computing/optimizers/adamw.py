@@ -30,8 +30,9 @@ class AdamW(Adam):
         learning_rate: float,
         step: int,
     ) -> tuple[FloatArray, dict[str, FloatArray]]:
+        # We can reuse the Adam updat and then apply the weight decay to the parameters.
         # Keep decay out of both moments and use the step's effective rate.
-        updated, moments = super()._update(params, gradient, buffers, learning_rate, step)
+        updated, moments = super()._update(params, gradient, buffers, learning_rate, step)  # Adam update
         return updated - learning_rate * self.weight_decay * params, moments
 
 

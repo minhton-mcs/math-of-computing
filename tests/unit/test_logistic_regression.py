@@ -41,7 +41,9 @@ def test_balanced_stationary_point_and_extreme_logits():
     for z in (-1000., 1000.):
         x = np.array([0., z])
         assert model.loss(x) == pytest.approx(500.)
-        np.testing.assert_allclose(model.grad(x), np.full(2, np.sign(z) / 2))
+        with np.errstate(over="raise"):
+            grad = model.grad(x)
+        np.testing.assert_allclose(grad, np.full(2, np.sign(z) / 2))
 
 
 @pytest.mark.parametrize("name", ["adam", "adagrad", "adamw"])

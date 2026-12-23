@@ -17,7 +17,7 @@ from math_of_computing.core import (
 from math_of_computing.problems.registry import register_problem
 
 _FIELDS = ("expected_m", "expected_m_corrected")
-_ATOL = 1e-12
+_TOLERANCE = 1e-12
 
 
 def _finite_scalar(value: object, name: str) -> float:
@@ -143,7 +143,7 @@ class P06AdamBias:
         reference = self.reference_solution(task)
         raw, corrected = reference["expected_m"], reference["expected_m_corrected"]
         # The two common shortcuts are indistinguishable on the limiting cases.
-        if abs(raw - corrected) <= _ATOL:
+        if abs(raw - corrected) <= _TOLERANCE:
             return tuple(
                 {**reference, key: -value if abs(value) > 0.5 else value + 1.0}
                 for key, value in reference.items()
@@ -172,10 +172,10 @@ class P06AdamBias:
         invariants = {}
         for name, key in zip(self.metadata.invariant_names, _FIELDS, strict=True):
             invariants[name] = InvariantResult(
-                passed=abs(submission[key] - expected[key]) <= _ATOL,
+                passed=abs(submission[key] - expected[key]) <= _TOLERANCE,
                 expected=expected[key],
                 actual=submission[key],
-                tolerance=_ATOL,
+                tolerance=_TOLERANCE,
             )
         passed_count = sum(invariant.passed for invariant in invariants.values())
         return CheckResult(

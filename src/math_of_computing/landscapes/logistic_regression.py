@@ -4,7 +4,6 @@ from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
-from scipy.special import expit
 
 from math_of_computing.core import FloatArray, GradientCheckCase, validated_vector
 from math_of_computing.landscapes.registry import register_landscape
@@ -77,7 +76,9 @@ class LogisticRegressionLandscape:
         return float(np.mean(np.logaddexp(0.0, signed_logits)))
 
     def _forward(self, params: FloatArray) -> FloatArray:
-        return expit(self._logits(params))
+        logits = self._logits(params)
+        # The log-sigmoid is nonpositive, so exponentiating it cannot overflow.
+        return np.exp(-np.logaddexp(0.0, -logits))
 
     def _grad(self, params: FloatArray) -> FloatArray:
         residual = self._forward(params) - self._labels

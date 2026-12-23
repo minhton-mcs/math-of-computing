@@ -1,0 +1,34 @@
+\section*{Reproducibility}
+\addcontentsline{toc}{section}{Reproducibility}
+
+\begingroup
+\setlength{\fboxsep}{4pt}
+\newcommand{\covercommand}[1]{%
+  \noindent\fbox{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \ttfamily#1}}%
+  \par
+}
+
+\noindent From the repository root, use a virtual environment with Python 3.11 or newer.\par
+\smallskip
+\covercommand{python -m pip install .}
+\medskip
+
+\noindent\textbf{Run the capstone checkers (R8)}\par
+\smallskip
+\covercommand{math-check -{}-output results/checker\_results.json}
+\smallskip
+\noindent This runs all eight required checkers on 424 cases (400 seeded and 24
+adversarial). The JSON file records each case's pass/fail verdict, score, and
+invariant results.\par
+\medskip
+
+\noindent\textbf{Run the Arena experiments}\par
+\smallskip
+\covercommand{math-experiment -{}-arena}
+\smallskip
+\noindent This runs six problem experiments and a noisy Rosenbrock comparison on
+seeds 0--2. It saves configurations, trajectories, and outcomes in
+\texttt{results/arena.json}.\par
+\endgroup
