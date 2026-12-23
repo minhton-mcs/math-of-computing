@@ -25,7 +25,7 @@ Below the title, list each member's student ID, optimizer, landscape, and anchor
 
 ## 1. Motivation and syllabus connections
 
-The introduction explains why optimizer choice depends on the geometry of the loss, the cost of computing gradients, and the noise in an update. It introduces the research questions and outlines the report. The syllabus subsection connects course concepts to training steps and to the P06 and P19 analyses.
+The introduction explains why optimizer choice depends on the geometry of the loss, the cost of computing gradients, and the noise in an update. It introduces the research questions and outlines the report. The syllabus subsection connects course concepts to training steps.
 
 ## 2. Mathematical foundations
 
@@ -45,24 +45,22 @@ The introduction explains why optimizer choice depends on the geometry of the lo
 
 **2.3 Five landscapes.** Give each landscape a numbered subsection with its variables, objective, derivative and challenge. Cover the quadratic gradient Hx and conditioning, Rosenbrock's two partial derivatives and curved valley, the tanh MLP's half mean squared error and chain rule, logistic cross-entropy and sigmoid residual, and Reddi's online linear loss, slope and interval constraint. The stochastic quadratic reuses the quadratic objective.
 
-**Proof sketches.** Diagonalize the quadratic update to obtain the multiplier 1 − ηλ and its stability interval. Refer back to the update equations in §3 and explain why changing MLP curvature limits the quadratic analogy. The derivation of Adam's initialization bias appears in §3.8.
+**Proof sketches.** Diagonalize the quadratic update to obtain the multiplier 1 − ηλ and its stability interval. Refer back to the update equations in §3 and explain why changing MLP curvature limits the quadratic analogy. The derivation of Adam's initialization bias appears in §3.7.
 
 ## 3. Problem-set design
 
-**3.1 From repository to evidence.** Follow one seeded instance through [the code](../src/math_of_computing/). A landscape supplies loss and derivatives. An optimizer updates parameters and state. The environment applies hyperparameter actions and fixes the stochastic context within a step. A problem generator supplies concrete inputs. Each invariant tests a named mathematical property. The checker compares a submission with independent references and returns a score and individual outcomes. Experiment runners record trajectories and budgets. Explain central differences and the single checker command in the [specification](../docs/PROJECT_SPEC.md).
-
-**3.2–3.9 Anchor problems.** For each row, state the question, cite the relevant §2 equation, derive the reference answer briefly and justify the tolerance. Include two or more named invariants, how at least 50 regular instances vary, and the rationale and expected outcomes for every adversarial variant. Use a shared compact table for repeated fields. Copy exact checks from the linked statements.
+**3.1–3.8 Anchor problems.** For each anchor, state the question, cite the relevant §2 equation, derive the reference answer briefly and justify the tolerance. Include two or more named invariants and explain how at least 50 regular instances vary. Give each adversarial variant a bullet with a bold case name, its inputs, expected outcome, and rationale. Copy exact checks from the linked statements.
 
 | Design | Anchor and reference reasoning | Corresponding experimental subsection |
 | --- | --- | --- |
-| 3.2 | [P01](../docs/problems/P01.md) Balance endpoint magnitudes to find the optimal GD step. Address κ = 10⁶ and μ = 0. | 4.1 Predicted and measured parameter contraction, ±1% criterion |
-| 3.3 | [P02](../docs/problems/P02.md) Derive heavy-ball parameters from modal characteristic roots. | 4.2 Spectral radius and finite-time transients |
-| 3.4 | [P03](../docs/problems/P03.md) Examine the top mode across 2/L and its initial amplitude. | 4.3 Growth, boundary oscillation and missing top mode |
-| 3.5 | [P04](../docs/problems/P04.md) Substitute the GD step into the smoothness inequality. | 4.4 Sufficient-decrease inequality and slack |
-| 3.6 | [P19](../docs/problems/P19.md) Propagate covariance under stable dynamics and finite noise variance. Classify Cauchy noise. | 4.5 Empirical covariance error and exceptional cases |
-| 3.7 | [P17](../docs/problems/P17.md) Derive GD and RMSProp sharpness ratios. Explain saddle probes and eigenpair checks. | 4.6 Sharpness traces and classifications for both methods |
-| 3.8 | [P06](../docs/problems/P06.md) Derive raw and corrected moment expectations, then show how initialization affects the first and later Adam steps. | 4.7 Moment errors, followed by the companion logistic experiment |
-| 3.9 | [P11](../docs/problems/P11.md) Sum the cycle slopes to determine the comparator and examine adaptive scaling. | 4.8 Projected Adam and AMSGrad paths and regret |
+| 3.1 | [P01](../docs/problems/P01.md) Balance endpoint magnitudes to find the optimal GD step. Address κ = 10⁶ and μ = 0. | 4.1 Predicted and measured parameter contraction, ±1% criterion |
+| 3.2 | [P02](../docs/problems/P02.md) Derive heavy-ball parameters from modal characteristic roots. | 4.2 Spectral radius and finite-time transients |
+| 3.3 | [P03](../docs/problems/P03.md) Examine the top mode across 2/L and its initial amplitude. | 4.3 Growth, boundary oscillation and missing top mode |
+| 3.4 | [P04](../docs/problems/P04.md) Substitute the GD step into the smoothness inequality. | 4.4 Sufficient-decrease inequality and slack |
+| 3.5 | [P19](../docs/problems/P19.md) Propagate covariance under stable dynamics and finite noise variance. Classify Cauchy noise. | 4.5 Empirical covariance error and exceptional cases |
+| 3.6 | [P17](../docs/problems/P17.md) Derive GD and RMSProp sharpness ratios. Explain saddle probes and eigenpair checks. | 4.6 Sharpness traces and classifications for both methods |
+| 3.7 | [P06](../docs/problems/P06.md) Derive raw and corrected moment expectations, then show how initialization affects the first and later Adam steps. | 4.7 Moment errors, followed by the companion logistic experiment |
+| 3.8 | [P11](../docs/problems/P11.md) Sum the cycle slopes to determine the comparator and examine adaptive scaling. | 4.8 Projected Adam and AMSGrad paths and regret |
 
 ## 4. Experimental results
 
@@ -87,3 +85,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 
 The PDF is written to `report/build/main.pdf`. Edit `metadata.tex` for the cover details and `sections/` for the report text and remaining prompts. The mindmap PDF in `assets/` comes from [OptimizerMap.vue](../presentation/components/OptimizerMap.vue). The cover reuses the VGU logo supplied in the team's Advanced Algorithms report.
+
+To regenerate the P06 learning-curves figure from the saved seed-0 results, run `python3 report/assets/render-p06-learning-curves.py` from the repository root with `pdflatex`, `standalone`, and `pgfplots` installed.

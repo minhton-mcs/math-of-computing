@@ -28,8 +28,8 @@ limitation that motivates each branch.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{assets/optimizer-mindmap.pdf}
-  \caption{The SGD branch illustrates minibatch sampling.}
+  \includegraphics[width=0.76\linewidth]{assets/optimizer-mindmap.pdf}
+  \caption{Mind map of the optimizers. Each arrow labels a limitation of the preceding optimizer.}
   \label{fig:optimizer-mindmap}
 \end{figure}
 \subsection{Optimizer updates, rationale and limitations}\label{foundations:optimizers}
@@ -98,7 +98,7 @@ $\beta_1,\beta_2\in[0,1)$, the raw moments give the following uncorrected update
   \label{eq:adam-raw}
 \end{equation}
 Adam initializes $m_0=v_0=0$ before evaluating the first gradient.
-P06 (Section~\ref{design:p06}) derives how this biases the raw moments and
+Section~\ref{design:p06} derives how this biases the raw moments and
 changes the early step sizes. Adam uses the corrected moments in its update.
 \begin{equation}
   \widehat m_t=\frac{m_t}{1-\beta_1^t}, \qquad
@@ -176,8 +176,6 @@ $\tau=0.5$.
 
 \paragraph{Binary cross-entropy.}
 Training aims to maximize the probability assigned to the observed label.
-The logarithm preserves this ordering, and the minus sign turns
-maximizing the log probability into minimizing a loss.
 
 Entropy $H(P)$ measures the average negative log probability of labels
 under their own distribution $P$. Cross-entropy $H(P,Q)$ averages over the same labels
@@ -197,20 +195,18 @@ gives the training objective $L$.
 \end{equation}
 
 \paragraph{Gradient.}
-Differentiate the cross-entropy with respect to $p_i$ and the sigmoid with
-respect to $z_i$.
-\begin{align*}
-  \frac{\partial\ell_i}{\partial p_i}
-    &=-\frac{y_i}{p_i}+\frac{1-y_i}{1-p_i},\\
-  \frac{\partial p_i}{\partial z_i}
-    &=\frac{e^{-z_i}}{(1+e^{-z_i})^2}=p_i(1-p_i).
-\end{align*}
-The chain rule then gives the probability residual.
-\begin{align*}
-  \frac{\partial\ell_i}{\partial z_i}
-    &=\left(-\frac{y_i}{p_i}+\frac{1-y_i}{1-p_i}\right)p_i(1-p_i)\\
-    &=-y_i(1-p_i)+(1-y_i)p_i=p_i-y_i.
-\end{align*}
+Differentiate the cross-entropy and sigmoid, then apply the chain rule.
+\[
+  \begin{gathered}
+    \frac{\partial\ell_i}{\partial p_i}
+      =-\frac{y_i}{p_i}+\frac{1-y_i}{1-p_i},\qquad
+    \frac{\partial p_i}{\partial z_i}
+      =\frac{e^{-z_i}}{(1+e^{-z_i})^2}=p_i(1-p_i),\\
+    \frac{\partial\ell_i}{\partial z_i}
+      =\left(-\frac{y_i}{p_i}+\frac{1-y_i}{1-p_i}\right)p_i(1-p_i)
+      =-y_i(1-p_i)+(1-y_i)p_i=p_i-y_i.
+  \end{gathered}
+\]
 Because $z_i=x_i^\top w+b$, we have $\nabla_w z_i=x_i$ and
 $\partial z_i/\partial b=1$. Applying the chain rule to each parameter
 and averaging over the samples gives

@@ -1,19 +1,67 @@
 % Target: 2.5 pages.
-\section{Experimental Results}
+\section{Experimental Results}\label{sec:results}
 \draftprompt{Summarize pass rates for regular and adversarial cases, invariant totals and difficulty spread in one table. For each anchor report the prediction, measurement or checker evidence, tolerance, seed and artifact. Replace pending with PASS or FAIL from the required checks.}
-\subsection{P01 --- Optimal gradient descent}\label{result:p01}
+\subsection{Optimal gradient descent}\label{result:p01}
 \anchorverdict{} \draftprompt{Compare the predicted and measured contraction with the one-percent criterion. Add a worked instance. See Section~\ref{design:p01} for the reference.}
-\subsection{P02 --- Optimal heavy-ball}\label{result:p02}
+\subsection{Optimal heavy-ball}\label{result:p02}
 \anchorverdict{} \draftprompt{Compare the spectral rate with the finite-time transient. See Section~\ref{design:p02} for the reference.}
-\subsection{P03 --- GD divergence threshold}\label{result:p03}
+\subsection{GD divergence threshold}\label{result:p03}
 \anchorverdict{} \draftprompt{Show growth, boundary oscillation and a missing top component. See Section~\ref{design:p03} for the reference.}
-\subsection{P04 --- Monotone decrease}\label{result:p04}
+\subsection{Monotone decrease}\label{result:p04}
 \anchorverdict{} \draftprompt{Report the sufficient-decrease inequality and its slack. See Section~\ref{design:p04} for the reference.}
-\subsection{P19 --- SGD stationary covariance}\label{result:p19}
+\subsection{SGD stationary covariance}\label{result:p19}
 \anchorverdict{} \draftprompt{Compare empirical and reference covariance. Add a worked instance with assumptions and a decision. See Section~\ref{design:p19} for the reference.}
-\subsection{P17 --- Edge of stability}\label{result:p17}
+\subsection{Edge of stability}\label{result:p17}
 \anchorverdict{} \draftprompt{Plot GD and preconditioned RMSProp sharpness. Give the observed classifications. See Section~\ref{design:p17} for the reference.}
-\subsection{P06 --- Adam bias correction}\label{result:p06}
-\anchorverdict{} \draftprompt{Report errors for both moment checks and identify the companion logistic experiment. See Section~\ref{design:p06} for the reference.}
-\subsection{P11 --- Adam and AMSGrad on the Reddi sequence}\label{result:p11}
+\subsection{Adam bias correction}\label{result:p06}
+\textbf{PASS.} The checker accepted all 50 regular cases (seeds 0--49) and
+all four adversarial cases. The checker also rejected all 100 deliberately
+incorrect submissions on the regular cases.
+
+The companion logistic regression experiment compares four optimizer
+configurations (bias-corrected Adam, raw Adam without bias correction,
+AdaGrad, and AdamW with $\lambda=0.1$). With identical settings, AdamW at
+$\lambda=0$ is exactly bias-corrected Adam because the decay term in
+Equation~\eqref{eq:adamw} vanishes. For each seed (0--2), all four
+configurations train on the same 36
+observations, start at zero, and run 150 full-batch updates with
+$\eta=0.1$. Adam and AdamW use $(\beta_1,\beta_2)=(0.9,0.999)$.
+
+% Source: results/P06-experiment-seed-{0,1,2}.json
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Optimizer & First step ($\lVert\theta_1-\theta_0\rVert_\infty$) & Final loss gap \\
+    \midrule
+    Adam, corrected & 0.100 & $(4.65\text{--}9.21)\times10^{-9}$ \\
+    Adam, raw & 0.316 & $(1.18\text{--}5.80)\times10^{-9}$ \\
+    AdaGrad & 0.100 & $(1.03\text{--}47.9)\times10^{-4}$ \\
+    AdamW ($\lambda=0.1$) & 0.100 & $(2.47\text{--}28.7)\times10^{-5}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Logistic regression results across seeds 0--2. AdamW with zero weight
+    decay matched bias-corrected Adam on every recorded metric for all three seeds.}
+  \label{tab:p06-logistic}
+\end{table}
+
+Skipping bias correction left both moment estimates biased by their zero
+initialization and made the first Adam update about $3.16$ times larger.
+For seed 0, the training loss first rose at step 8 with raw Adam and step
+26 with corrected Adam (Figure~\ref{fig:p06-learning-curves}). Raw Adam's
+loss rose more often in the first 30 steps on every seed, consistent with
+early overshoot from larger updates under full-batch training. Raw Adam
+recovered and finished slightly closer to the minimum on all three seeds.
+AdaGrad's loss decreased throughout. AdamW's weight decay traded training
+fit for smaller parameter norms. At $\lambda=0.1$, it ended with smaller
+norms and larger training-loss gaps than corrected Adam on every seed.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.475\linewidth]{assets/p06-learning-curves.pdf}
+  \caption{Training cross-entropy and gap to the exact minimum over 150 updates for seed 0. The horizontal axis uses $\log(1+t)$, with every step through 35 and checkpoints every 10 steps thereafter. Circles mark the first loss increase. The zero-decay AdamW curve coincides with corrected Adam.}
+  \label{fig:p06-learning-curves}
+\end{figure}
+\subsection{Adam and AMSGrad on the Reddi sequence}\label{result:p11}
 \anchorverdict{} \draftprompt{Show trajectories and regret with the exact Adam variant and comparator. See Section~\ref{design:p11} for the reference.}

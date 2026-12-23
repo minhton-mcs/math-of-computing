@@ -1,72 +1,46 @@
 % Target: 3.75 pages.
-\section{Problem-Set Design}
-\subsection{Repository structure and verification}
-The eight required anchors follow Topic~3 of the course brief
-\cite[p.~6]{capstone}.
-\draftprompt{Trace one seed through the landscape, optimizer, environment, instance generator, invariant checks and experiment runner. Include float64 central differences and the one-command checker.}
-\draftprompt{For each anchor below, include the question, link to the optimizer math, independent reference derivation and justified tolerance. Give at least two named invariants, at least 50 seeded regular instances and each adversarial case with its rationale and expected outcome. Link the full worked solution.}
-\subsection{P01 --- Optimal gradient descent}\label{design:p01}
-The minimax fixed step and worst-case parameter contraction on a
-positive-definite quadratic are given in \cite[Proposition~1 and Appendix~A]{lessard2016}.
+\section{Problem-Set Design}\label{sec:design}
+\subsection{Optimal gradient descent}\label{design:p01}
+This problem asks for the minimax fixed step and worst-case parameter contraction
+on a positive-definite quadratic.
 \draftprompt{Balance the endpoint multipliers and discuss $\kappa=10^6$ and $\mu=0$.}
-\subsection{P02 --- Optimal heavy-ball}\label{design:p02}
-For the heavy-ball recurrence \cite[sec.~2, Eq.~(9)]{polyak1964}, the
-quadratic tuning and spectral rate are given in \cite[Proposition~1]{lessard2016}.
+\subsection{Optimal heavy-ball}\label{design:p02}
+This problem asks for the heavy-ball tuning and spectral rate on a quadratic.
 \draftprompt{Derive the parameters from the modal characteristic roots.}
-\subsection{P03 --- GD divergence threshold}\label{design:p03}
+\subsection{GD divergence threshold}\label{design:p03}
 The GD factor $1-\eta\lambda$ yields the instability threshold $2/L$
-for a nonzero component along the top eigenspace
-\cite[sec.~2]{cohen2021edge}.
+for a nonzero component along the top eigenspace.
 \draftprompt{Analyze the top mode and its initial amplitude around $2/L$.}
-\subsection{P04 --- Monotone decrease}\label{design:p04}
+\subsection{Monotone decrease}\label{design:p04}
 For the quadratic instances, the upper bound along the negative gradient
-gives sufficient decrease for $0<\eta\le 1/L$
-\cite[sec.~9.3.1, Eq.~(9.17)]{boyd2004}.
+gives sufficient decrease for $0<\eta\le 1/L$.
 \draftprompt{Substitute the GD update into the smoothness inequality.}
-\subsection{P19 --- SGD stationary covariance}\label{design:p19}
+\subsection{SGD stationary covariance}\label{design:p19}
 With $A=I-\eta H$ and additive gradient noise of covariance $C/B$, the
-stationary equation $\Sigma=A\Sigma A^\top+\eta^2 C/B$ is the discrete-time
-covariance identity of \cite[Theorem~1, Eq.~(6)]{liu2021} in our notation.
-The continuous-time approximation used for comparison follows
-\cite[sec.~3.2]{mandt2017}.
+stationary covariance solves the discrete-time Lyapunov equation
+$\Sigma=A\Sigma A^\top+\eta^2 C/B$. This problem compares the solution with a
+continuous-time approximation.
 \draftprompt{Derive the discrete Lyapunov equation and classify the stability and finite-variance exceptions.}
-\subsection{P17 --- Edge of stability}\label{design:p17}
-Full-batch GD experiments motivate the $2/\eta$ threshold for sharpness
-\cite[secs.~2--3]{cohen2021edge}. Part~(b) uses preconditioned sharpness
-for full-batch RMSProp
-\cite[sec.~2 and Fig.~5]{cohen2022adaptive}.
+\subsection{Edge of stability}\label{design:p17}
+Full-batch GD experiments motivate the $2/\eta$ threshold for sharpness.
+Part~(b) uses preconditioned sharpness for full-batch RMSProp.
 \draftprompt{Connect GD and RMSProp sharpness to the local stability scale. Explain eigenpair checks and saddle probes.}
-\subsection{P06 --- Adam bias correction}\label{design:p06}
+\subsection{Adam bias correction}\label{design:p06}
 
 \paragraph{Problem and reference derivation.}
 For one gradient coordinate, Adam's raw first moment in
 Eq.~\eqref{eq:adam-raw} is
 \[
-  m_t=\beta_1m_{t-1}+(1-\beta_1)g_t, \qquad \beta_1\in[0,1),
+  m_t=\beta_1m_{t-1}+(1-\beta_1)g_t, \qquad \beta_1\in[0,1).
 \]
-where $g_t$ is the scalar gradient used in update $t\geq1$. Starting from
-$m_0=0$, the first two updates give
-\[
-  \begin{aligned}
-    m_1 &= (1-\beta_1)g_1, \\
-    m_2 &= \beta_1m_1+(1-\beta_1)g_2
-         = (1-\beta_1)(\beta_1g_1+g_2).
-  \end{aligned}
-\]
-The gradient weights sum to $1-\beta_1$ and $1-\beta_1^2$, respectively.
-For $\beta_1>0$, both totals are below one. Even if both gradients equal
-the same nonzero value, the raw moments are scaled toward zero.
-
-To track the contribution from the starting value, keep $m_0$ explicit
-while unrolling the recurrence. Assume each $g_k$ has the same finite
-mean $\mu=\mathbb{E}[g_k]$. By linearity of expectation and the finite
-geometric series,
+Assume each $g_k$ has the same finite mean $\mu=\mathbb{E}[g_k]$.
+Unroll the recurrence and use linearity of expectation and the geometric sum.
 \[
   \begin{aligned}
     m_t &= \beta_1^t m_0+(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}g_k, \\
     \mathbb{E}[m_t]
-        &= \beta_1^t m_0+(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}\mathbb{E}[g_k] \\
-        &= \beta_1^t m_0+(1-\beta_1^t)\mu.
+        &= \beta_1^t m_0+(1-\beta_1)\sum_{k=1}^t\beta_1^{t-k}\mathbb{E}[g_k]
+         = \beta_1^t m_0+(1-\beta_1^t)\mu.
   \end{aligned}
 \]
 The bias relative to the common mean is
@@ -82,93 +56,51 @@ gradient weight $1-\beta_1^t>0$. With $m_0=0$,
     =\frac{\mathbb{E}[m_t]}{1-\beta_1^t}
     =\frac{(1-\beta_1^t)\mu}{1-\beta_1^t}=\mu.
 \]
-The corrected first moment is therefore unbiased. P06 investigates this
-initialization bias and its correction by asking for both
+The corrected first moment is therefore unbiased. The raw second moment $v_t$
+has the same initialization bias. This problem examines the first-moment bias and
+its correction by asking for both
 $\mathbb{E}[m_t]$ and $\mathbb{E}[\widehat m_t]$.
-
-The same argument applies to the raw second moment $v_t$. If the squared
-gradients share a finite mean $\nu=\mathbb{E}[g_k^2]$, then $v_0=0$ gives
-$\mathbb{E}[v_t]=(1-\beta_2^t)\nu$. Dividing by $1-\beta_2^t$ makes
-$\widehat v_t$ unbiased for $\nu$.
 
 \paragraph{Invariants and scoring.}
 The checker applies both invariants to each of the 54 cases (50 regular
-and four adversarial). It computes the theoretical expectations from each case's
-inputs and compares them with the submitted values. For a common mean
-$\mu$, the two checks are
+and four adversarial). A submitted value $x$ passes its check when its
+absolute error from the theoretical reference $y$ satisfies
+$|x-y|\leq 10^{-12}$. For a common mean $\mu$, the two checks are:
 \begin{itemize}
   \item \texttt{uncorrected-expectation} checks that the submitted raw
     expectation agrees with $(1-\beta_1^t)\mu$.
   \item \texttt{bias-corrected-mean} checks that the submitted corrected
     expectation agrees with the common mean $\mu$.
 \end{itemize}
-A submitted value $x$ passes its check when the absolute error from its
-theoretical reference $y$ satisfies
-\[
-  |x-y|\leq 10^{-12}.
-\]
-This threshold allows for float64 rounding on the supplied cases. The score
-is the fraction of invariants satisfied, and both must pass.
 
 \paragraph{Adversarial cases.}
-Linearity of expectation still applies when the gradient means change.
-Taking the expectation of each term in $m_2$ gives
-$\mathbb{E}[m_2]=(1-\beta_1)(\beta_1\mu_1+\mu_2)$ and
-dividing by $1-\beta_1^2$ gives
-$\mathbb{E}[\widehat m_2]=(\beta_1\mu_1+\mu_2)/(1+\beta_1)$,
-a weighted average of the two means.
+Each pair gives the expected raw and corrected moments, in that order.
 
-\smallskip
-{\small
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}cc>{\raggedright\arraybackslash}X@{}}
-  \toprule
-  Case and inputs & Expected raw & Expected corrected & What the case checks \\
-  \midrule
-  \textbf{Zero momentum}\newline $(\beta_1,t,\mu)=(0,3,-2)$
-    & $-2$ & $-2$
-    & With $\beta_1=0$, the raw moment equals the current gradient. The starting value has zero weight, so the bias vanishes and the correction leaves the expectation at $-2$. \\
-  \midrule
-  \textbf{Vanishing bias}\newline $(\beta_1,t,\mu)=(0.5,50,1)$
-    & $1-2^{-50}$ & $1$
-    & The bias magnitude decays as $0.5^t$. At $t=50$, it is about $8.9\times10^{-16}$, below the absolute tolerance, so $1$ passes in both fields. \\
-  \midrule
-  \textbf{Near-one first step}\newline $\beta_1=0.999999$, $t=1$, $\mu=3$
-    & $3\times10^{-6}$ & $3$
-    & After one update the raw expectation is only one millionth of the gradient mean. Dividing by the tiny first-step weight $1-\beta_1=10^{-6}$ should recover the full mean. \\
-  \midrule
-  \textbf{Changing means}\newline $t=2$, $\beta_1=0.5$,
-  $\mu_1=2$, $\mu_2=1$
-    & $1$ & $4/3$
-    & By linearity of expectation, the same weighted-sum formula applies as in the common-mean case. Bias correction gives a weighted average of the two means, which reduces to the common mean when they are equal. \\
-  \bottomrule
-\end{tabularx}\par}
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item \textbf{Zero momentum.} For $(\beta_1,t,\mu)=(0,3,-2)$,
+    expect $(-2,-2)$. The raw moment equals the current gradient, so there is no
+    initialization bias to correct.
+  \item \textbf{Vanishing bias.} For $(\beta_1,t,\mu)=(0.5,50,1)$,
+    expect $(1-2^{-50},1)$. The bias decays as $0.5^t$ and is about
+    $8.9\times10^{-16}$ at step 50, so $1$ passes both checks.
+  \item \textbf{Near-one first step.} For $(\beta_1,t,\mu)=(0.999999,1,3)$,
+    expect $(3\times10^{-6},3)$. Dividing the raw expectation by $1-\beta_1=10^{-6}$
+    recovers the full mean.
+  \item \textbf{Changing means.} For $\beta_1=0.5$, $t=2$, $\mu_1=2$,
+    and $\mu_2=1$, expect $(1,4/3)$. Linearity of expectation still gives the
+    weighted-sum formula. Correction gives a weighted average of the two means,
+    which reduces to the common mean when they are equal.
+\end{itemize}
 
 \paragraph{Regular instances.}
 Each seed $s$ from 0 to 49 generates one instance with $t=s+1$ completed
-updates. The seed also initializes the random generator that draws
-$\beta_1$ uniformly from $[\max(0.1,10^{-5/t}),0.95)$ and gives the common
-mean $\mu$ a random sign and a uniform magnitude in $[0.1,2)$.
-Varying $t$ checks the power $\beta_1^t$ from the first update through
-later updates. Varying $\beta_1$ tests how quickly the initialization
-bias decays, while varying $\mu$ checks both signs and different bias
-magnitudes. The lower bound on $\beta_1$ keeps the raw and corrected
-expectations at least $10^{-6}$ apart in all 50 instances.
-See the \href{https://github.com/minhton-mcs/math-of-computing/blob/master/docs/problems/P06.md}{worked solution}
-and Section~\ref{result:p06} for the checker results and companion
-full-batch logistic regression experiment.
+updates. The seed also controls the random draws for Adam's momentum
+parameter $\beta_1$ and the common gradient mean $\mu$.
 
-\subsection{P11 --- Adam and AMSGrad on the Reddi sequence}\label{design:p11}
+\subsection{Adam and AMSGrad on the Reddi sequence}\label{design:p11}
 The original counterexample gives average regret that does not vanish
-for the specified Adam update. P11 also uses the positive-$\epsilon$
-variant and compares against the AMSGrad update
-\cite[Theorems~1 and~6 and Algorithm~2]{reddi2018}.
+for the specified Adam update. This problem also uses the positive-$\epsilon$
+variant and compares against the AMSGrad update.
 \draftprompt{Sum cycle slopes and explain the projected adaptive updates.}
-\paragraph{Optional extensions.}\phantomsection\label{design:extensions}
-P05 uses the standard Nesterov tuning and its quadratic spectral rate
-\cite[Proposition~1]{lessard2016}. P10 specializes the effective-rate
-condition and running maximum to spike-and-tail gradients
-\cite[Eq.~(2) and Algorithm~2]{reddi2018}. P12 evaluates the regret and
-momentum expressions in Appendix~D of the 2018 conference version. The
-2019 revision changes a coefficient in the regret bound \cite{reddi2019}.
-P13 uses the weighted projection in AMSGrad and its nonexpansiveness in
-the same metric \cite[Algorithm~2 and Appendix~G, Lemma~4]{reddi2018}.
