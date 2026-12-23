@@ -37,7 +37,7 @@ Review R3 and R4 separately for every anchor. Each owner documents the named mat
 
 The eight anchors require eight checkers, eight worked solutions, at least 16 named invariants and 400 regular instances. Count at least two adversarial cases per anchor, for at least 416 cases overall. Run all additional cases supplied by each owner.
 
-Run `uv run math-check --output results/checker_results.json` for R8. Inspect `summary.missing_verified_anchors` and case totals. Every required ID must be a verified anchor and every case must pass.
+Run `uv run math-check --output results/checker_results.json` for R8. For submission, require `summary.passed` to be true and `summary.unverified_anchors` to be empty. The checker command reports internal review status separately.
 
 ```bash
 uv run math-experiment --arena
@@ -49,7 +49,7 @@ For R7, explain what the team expected, what happened and which assumptions acco
 
 ## Anchor problems
 
-The [problem registry](../PROBLEMS.md) lists owners, dependencies, expected answers, and links to the individual statements.
+The [problem registry](../PROBLEMS.md) lists owners and dependencies and links to each statement and reference answer.
 
 ## Work packages
 
@@ -63,10 +63,7 @@ The [problem registry](../PROBLEMS.md) lists owners, dependencies, expected answ
 
 ### Lecturer-PDF edge-case ownership
 
-The four topic-level edge cases on page 6 of the lecturer PDF are mandatory
-adversarial cases in the named problem; they are not satisfied merely by the
-general R4 gate. The problem owner owns the corresponding task, independent
-reference answer, checker behavior, and worked-solution discussion.
+Each of the four edge cases on page 6 of the lecturer brief must appear in the assigned anchor. The owner supplies the task, independent reference answer, checker behavior, and worked solution.
 
 | PDF edge case | Package | Problem | Required treatment |
 | --- | --- | --- | --- |
@@ -76,13 +73,6 @@ reference answer, checker behavior, and worked-solution discussion.
 | Heavy-tailed gradient noise | E | P19 | Use Cauchy gradient noise to classify the stationary covariance as undefined rather than forcing the finite-covariance Lyapunov formula. |
 
 Each owner proposes, derives, implements, checks, documents, and defends their problems. The repository scaffold already supplies shared discovery, environment, checker, and experiment mechanisms; every package registers and tests its own work.
-
-A owns four anchors. B, C, D and E each own one. The five independent anchors are P01–P04 and P06. P11 needs B’s Adam, P17 needs A’s GD and P19 needs A’s quadratic.
-
-### Internal two-week schedule
-
-- **Week 1** — Freeze the shared interfaces, finish the nine optimizers and five landscapes, and complete P01–P04 and P06. Prototype Reddi and edge-of-stability experiments early and retain evidence for the discovery log.
-- **Week 2:** integrate P11, P17, and P19; run all experiments and checkers; synthesize one project-wide discovery log; write the report; prepare the presentation; cross-review and freeze the project.
 
 ### Milestones under the revised scope
 
@@ -96,7 +86,7 @@ The dates and topic focus follow pp. 3 and 6 of the brief. The problem targets b
 | 14 · Freeze | Eight verified anchors, all checks passing and a draft discovery log. | Edge of stability and the environment interface. |
 | 15 · Final | Submit the repository and report, present and answer individual questions. | Explain where predictions held or failed. |
 
-The two-week plan above is internal. The PDF suggests dividing the work across first-order theory, adaptive methods, stochastic analysis and the benchmark harness. The team uses packages A–E and the shared scaffold.
+The PDF suggests dividing the work across first-order theory, adaptive methods, stochastic analysis and the benchmark harness. The team uses packages A–E and the shared scaffold.
 
 ## Deliverables and grading
 

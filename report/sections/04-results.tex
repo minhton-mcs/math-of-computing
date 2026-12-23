@@ -18,9 +18,9 @@
 all four adversarial cases. The checker also rejected all 100 deliberately
 incorrect submissions on the regular cases.
 
-The companion logistic regression experiment compares four optimizer
-configurations (bias-corrected Adam, raw Adam without bias correction,
-AdaGrad, and AdamW with $\lambda=0.1$). With identical settings, AdamW at
+The companion logistic regression experiment compares bias-corrected Adam,
+raw Adam without bias correction, AdaGrad, and AdamW with $\lambda=0.1$.
+With identical settings, AdamW at
 $\lambda=0$ is exactly bias-corrected Adam because the decay term in
 Equation~\eqref{eq:adamw} vanishes. For each seed (0--2), all four
 configurations train on the same 36

@@ -1,4 +1,4 @@
-"""The scaffold runner must write evidence even while compliance is incomplete."""
+"""The runner must write evidence even when required anchors are missing."""
 
 import json
 import os
@@ -18,8 +18,8 @@ def test_empty_all_runner_writes_failing_results(tmp_path, monkeypatch) -> None:
     assert exit_code == 1
     assert results["summary"]["passed"] is False
     assert results["summary"]["registered_problems"] == 0
-    assert results["summary"]["required_verified_problems"] == 8
-    assert results["summary"]["missing_verified_anchors"] == [
+    assert results["summary"]["required_anchors"] == 8
+    assert results["summary"]["missing_anchors"] == [
         "P01", "P02", "P03", "P04", "P06", "P11", "P17", "P19"
     ]
 

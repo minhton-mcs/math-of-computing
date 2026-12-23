@@ -65,7 +65,7 @@ OBSERVED = "observed"
 NOT_OBSERVED = "not_observed"
 LABELS = (OBSERVED, NOT_OBSERVED, NOT_APPLICABLE)
 
-# Regular-instance configuration (ANCHOR_PROBLEMS.md, P17).
+# Regular-instance configuration (docs/problems/P17.md).
 REGULAR_LEARNING_RATE = 1.0
 REGULAR_STEPS = 1000
 REGULAR_CHECKPOINT_EVERY = 50

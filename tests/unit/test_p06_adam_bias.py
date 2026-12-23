@@ -87,6 +87,16 @@ def test_p06_rejects_missing_correction_and_wrong_step_exponent():
     assert not problem.check({**correct, "expected_m": 0.38 + 2e-12}, task).passed
 
 
+def test_p06_rejects_wrong_answers_when_large_moments_coincide():
+    problem = P06AdamBias()
+    task = StationaryGradientTask(beta1=0.9, t=10**400, gradient_mean=1e30)
+    answer = {"expected_m": task.gradient_mean, "expected_m_corrected": task.gradient_mean}
+    assert problem.check(answer, task).passed
+    assert all(
+        not problem.check(wrong, task).passed for wrong in problem.incorrect_submissions(task)
+    )
+
+
 @pytest.mark.parametrize("seed", [True, -1, 0.5])
 def test_p06_invalid_seed(seed):
     with pytest.raises(ValueError, match="seed"):

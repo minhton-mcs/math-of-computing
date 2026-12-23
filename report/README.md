@@ -6,7 +6,7 @@ Follow the [brief, pp. 2 and 6](../docs/Capstone_Project_Topics.pdf) and [eight-
 
 ## Page budget and LaTeX layout
 
-Use one unnumbered opening page for the VGU title, workload distribution, and AI disclosure. Start Arabic page numbering at the introduction, number equations by section, and generate the bibliography automatically. Let body sections flow across pages and keep the report within **10–15 physical pages**.
+Use A4 paper with 19 mm side margins and 25 mm top and bottom margins. Use compact line and heading spacing, with paragraph breaks marked by indentation. Use one unnumbered opening page for the VGU title, workload distribution, and AI disclosure. Start Arabic page numbering at the introduction, number equations by section, and generate the bibliography automatically. Let body sections flow across pages and keep the report within **10–15 physical pages**.
 
 | Section | Pages | LaTeX source under sections/ |
 | --- | ---: | --- |
@@ -45,7 +45,7 @@ The introduction explains why optimizer choice depends on the geometry of the lo
 
 **2.3 Five landscapes.** Give each landscape a numbered subsection with its variables, objective, derivative and challenge. Cover the quadratic gradient Hx and conditioning, Rosenbrock's two partial derivatives and curved valley, the tanh MLP's half mean squared error and chain rule, logistic cross-entropy and sigmoid residual, and Reddi's online linear loss, slope and interval constraint. The stochastic quadratic reuses the quadratic objective.
 
-**Proof sketches.** Diagonalize the quadratic update to obtain the multiplier 1 − ηλ and its stability interval. Refer back to the update equations in §3 and explain why changing MLP curvature limits the quadratic analogy. The derivation of Adam's initialization bias appears in §3.7.
+**Proof sketches.** Diagonalize the quadratic update to obtain the multiplier 1 − ηλ and its stability interval. Refer to the update equations in §2.2 and explain why changing MLP curvature limits the quadratic analogy. The derivation of Adam's initialization bias appears in §3.7.
 
 ## 3. Problem-set design
 
@@ -77,7 +77,7 @@ Use the [shared discovery log](../docs/DISCOVERY_LOG.md) to group the anchor ent
 
 ## Build the draft
 
-Run from the repository root with LaTeX, BibTeX, the `IEEEtran` bibliography style and T5 Vietnamese font encoding support installed. On Debian and Ubuntu, `texlive-publishers` provides `IEEEtran` and `texlive-lang-other` provides T5 support.
+Run from the repository root with LaTeX, BibTeX, the `titlesec` package, the `IEEEtran` bibliography style and T5 Vietnamese font encoding support installed. On Debian and Ubuntu, `texlive-latex-extra` provides `titlesec`, `texlive-publishers` provides `IEEEtran` and `texlive-lang-other` provides T5 support.
 
 ```sh
 cd report

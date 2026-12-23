@@ -6,7 +6,7 @@ This package is discovered automatically. Draft files remain unregistered; compl
 2. Implement initialization, loss, handwritten gradient, and deterministic gradient-check cases. Complete the HVP in `mlp.py` and projection in `reddi_online.py`; add other capabilities only when the problem requires them.
 3. Add `register_landscape(YourLandscape())` once at the bottom when complete.
 4. Test float64 shapes, non-mutation, analytic results, and central-difference relative error below `1e-6`.
-5. Run the targeted tests and then `pytest -m "not compliance"`.
+5. Run the targeted tests and then `uv run pytest`.
 
 Required registry names are `quadratic`, `rosenbrock`, `logistic-regression`, `mlp`, and `reddi-online`. Do not edit `registry.py`.
 

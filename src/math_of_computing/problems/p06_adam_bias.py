@@ -66,7 +66,7 @@ class P06AdamBias:
         problem_id="P06",
         owner="B",
         kind="anchor",
-        status="implemented",
+        status="verified",
         title="Adam first-moment bias correction",
         dependency="Independent",
         optimizers=("adam",),
@@ -91,8 +91,14 @@ class P06AdamBias:
     def reference_solution(self, task: Task) -> dict[str, float]:
         """Sum the geometric weights independently of the optimizer."""
         if isinstance(task, StationaryGradientTask):
+            # Even the largest beta below one gives beta**t < exp(-64)
+            # after 2**59 updates, so its complement rounds to one.
+            steps = min(task.t, 2**59)
+            weight = (
+                -math.expm1(steps * math.log(task.beta1)) if task.beta1 > 0 else 1.0
+            )
             return {
-                "expected_m": (1.0 - task.beta1**task.t) * task.gradient_mean,
+                "expected_m": weight * task.gradient_mean,
                 "expected_m_corrected": task.gradient_mean,
             }
         if isinstance(task, _TwoStepGradientMeans):
@@ -138,7 +144,10 @@ class P06AdamBias:
         raw, corrected = reference["expected_m"], reference["expected_m_corrected"]
         # The two common shortcuts are indistinguishable on the limiting cases.
         if abs(raw - corrected) <= _ATOL:
-            return tuple({**reference, key: reference[key] + 1.0} for key in _FIELDS)
+            return tuple(
+                {**reference, key: -value if abs(value) > 0.5 else value + 1.0}
+                for key, value in reference.items()
+            )
         return (
             {**reference, "expected_m": corrected},
             {**reference, "expected_m_corrected": raw},
@@ -163,9 +172,7 @@ class P06AdamBias:
         invariants = {}
         for name, key in zip(self.metadata.invariant_names, _FIELDS, strict=True):
             invariants[name] = InvariantResult(
-                passed=math.isclose(
-                    submission[key], expected[key], rel_tol=0.0, abs_tol=_ATOL
-                ),
+                passed=abs(submission[key] - expected[key]) <= _ATOL,
                 expected=expected[key],
                 actual=submission[key],
                 tolerance=_ATOL,

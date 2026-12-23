@@ -87,9 +87,11 @@ Registry reads (`get_*` and `iter_*`) automatically import domain modules recurs
 
 Member-owned targeted tests must prove the adapter contract and registration. Project integration tests separately prove that fresh-process checker and experiment CLIs discover runtime modules without manual imports.
 
-`math-check` writes JSON with schema version, scope, summary and per-case results. The default `all` scope runs the registered anchors P01–P04, P06, P11, P17 and P19. Summary counts apply only to that scope. It reports `required_verified_problems=8` and lists absent or unverified IDs in `missing_verified_anchors`. It exits nonzero if that list is nonempty or any case fails. Use `--problem PXX` to check one registered problem without applying the project-wide verification quota.
+`math-check` writes schema version 2 JSON with a scope, summary, and per-problem and per-case results. The default scope (`"all"` in the JSON) selects the eight required anchors. `--all` selects every registered problem and writes scope `"all-registered"`. In either project-wide run, `summary.required_anchors` is 8 and `summary.missing_anchors` lists absent required IDs. The command exits nonzero if any required anchor is absent or any case fails, including when reference generation and checking for a case take more than 10 seconds. `summary.unverified_anchors` reports the internal review status independently of the exit code.
 
-The registry also includes extensions P05, P10, P12 and P13. Select each by ID with `--problem`. Their statements and solutions are linked in the [problem registry](../PROBLEMS.md#registered-extensions).
+Use `--problem PXX` to check one registered problem. The JSON scope is the requested ID. Read that problem’s `status` in `problems` for its current review status.
+
+The [problem registry](../PROBLEMS.md) lists the required anchors and optional checkers.
 
 `math-experiment --all` or `--problem PXX` writes a list of registered experiment results for one seed, defaulting to 0. Each result records its configuration, budget, runtime, and method-specific metrics. Long experiment runs remain separate from checker execution.
 

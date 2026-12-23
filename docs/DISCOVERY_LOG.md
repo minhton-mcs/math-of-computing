@@ -1,22 +1,6 @@
 # Shared discovery log
 
-This is one compiled account of what the project learned across work packages. It is not a daily journal, commit history, or collection of five individual logs. During implementation, retain only substantive evidence; near the freeze, merge related observations into the findings below and remove repetition.
-
-The final 1–2 page report section should explain a coherent progression: what the team expected, what it tried, what failed or surprised it, what the evidence supports, and how the mathematics explains the outcome.
-
-## Compiled finding template
-
-### Finding — Short claim
-
-- **Question and hypothesis:** the shared question and the prediction made before interpreting results.
-- **Contributing work:** relevant problem IDs, work packages, revisions, configurations, seeds, and result/figure paths.
-- **Attempts and dead ends:**
-  - Calling `solve_discrete_lyapunov` at `ρ(A) = 1`, either `η = 2/L` or a zero Hessian eigenvalue, raises `LinAlgError` instead of returning an answer, so the checker requires an explicit `unstable_or_boundary` classification.
-  - The check `η < 2/L` alone is not enough: with `H = diag(0,1)` the null-space coordinate is a random walk, so stability needs `0 < ηλ_i < 2` for every eigenvalue.
-- **Combined evidence:** the most relevant measurements or checker results across the contributing work.
-- **Interpretation:** what the evidence supports, what remains uncertain, and which theorem, derivation, or assumption explains it.
-- **Project impact:** how the finding changed a problem, checker, experiment, interface, or conclusion.
-- **Optional connection** — If a finding uses another field, explain the relationship and its limits.
+These findings supply the evidence for the report’s discovery section. Record the prediction, configuration, observed outcome, and mathematical explanation for each finding. Link measurements to their source artifacts. [Report guide](../report/README.md#5-discovery-log)
 
 ## Findings
 
@@ -46,12 +30,12 @@ WP A expected $\eta > 2/L$ to make the GD update unstable on a positive definite
 
 WP A expected the smoothness-based decrease bound to hold for $0<\eta\le 1/L$ even when strong convexity fails. The local checker passed `psd-flat-direction` with $H = \operatorname{diag}(0,8)$ and $\eta=1/8$. The flat mode contributes zero to the gradient, leaving the loss decrease governed by the other mode. In `step-too-large`, $H = \operatorname{diag}(1,8)$, $\eta=2.1/8$ and $x_0=(0,1)$ give an excited top-mode multiplier of $-1.1$. Squaring that multiplier gives a one-step loss increase from $4$ to $4.84$. [P04 worked solution](problems/P04.md) · [Package A local checker results](../results/PACKAGE_A_CHECKS_LOCAL.json)
 
-The saved Package A checker and experiment files came from a local harness equivalent to the shared core. The checkout reproduced the P01–P04 checker results and the P02 seed-0 loss trace. [Original Package A notes](PACKAGE_A_FINDINGS.md)
+The saved Package A artifacts came from the package’s local harness. The shared checkout reproduced the P01–P04 checker results and the P02 seed-0 loss trace. The momentum overshoot has an analogue in a damped inertial oscillator, where stored kinetic energy can drive a transient excursion as the long-run envelope decays. [Local checker results](../results/PACKAGE_A_CHECKS_LOCAL.json) · [Local experiment results](../results/PACKAGE_A_EXPERIMENTS_LOCAL.json)
 
 ### Finding — SGD's noise floor follows the exact discrete Lyapunov equation, not its small-step limit
 
 - **Question and hypothesis:** does constant-step SGD on a quadratic settle at the covariance the theory predicts? Prediction made beforehand: the exact discrete recursion `Σ = AΣAᵀ + η²C/B` matches the observed covariance within sampling error, and the continuous Ornstein–Uhlenbeck limit `HΣ + ΣH = ηC/B` under-predicts it at moderate `ηλ`.
-- **Contributing work:** P19 (WP E), using WP A's quadratic and WP E's SGD adapter. Experiment `math-experiment --problem P19 --seed {0,1,2}`, with `H = diag(1,3)`, `C = [[1,.4],[.4,1]]`, `η = 0.4`, `B = 2`, 20,000 steps and 200 burn-in steps.
+- **Contributing work:** P19 (WP E), using WP A's quadratic and WP E's SGD adapter. Experiment `math-experiment --problem P19 --seed {0,1,2}`, with `H = diag(1,3)`, `C = [[1,.4],[.4,1]]`, `η = 0.4`, `B = 2`, 20,000 steps and 200 burn-in steps. [Three-seed Arena report](../results/arena.json)
 - **Attempts and dead ends:**
   - The first draft accepted any `η < 2/L` as stable. The singular-Hessian case `H = diag(0,1)` disproved that: the null-space coordinate is a random walk, so every `0 < ηλ_i < 2` is required.
   - Calling `solve_discrete_lyapunov` at `ρ(A) = 1` raises `LinAlgError` instead of returning an answer, so the checker requires an explicit `unstable_or_boundary` classification.
@@ -72,7 +56,7 @@ The saved Package A checker and experiment files came from a local harness equiv
   - The continuous approximation is one of the checker's rejected wrong answers.
   - The heavy-tailed lecturer case is handled as "undefined", and the checker does not compute a sample variance for it.
 
-### Finding — Edge-of-stability trajectories are reproducible only bit-for-bit
+### Finding — Floating-point operation order changes individual P17 trajectories
 
 - **Question and hypothesis:** can a P17 checker compare a submitted GD trajectory with its own replay using ordinary float64 tolerances? Expected yes, since the gradient formula is the same.
 - **Contributing work:** P17 (WP D), `landscapes/mlp.py`, `problems/_sharpness.py`; `d = 1, m = 4`, 33 points, `y = sin(3x)`, `eta = 1`, 1,000 GD steps, seeds 0–49.
@@ -85,7 +69,7 @@ The saved Package A checker and experiment files came from a local harness equiv
 ### Finding — RMSProp trains at the preconditioned edge of stability; its starting ratio is a warm-up artifact
 
 - **Question and hypothesis:** does full-batch RMSProp on the P17 network show the edge-of-stability pattern for its preconditioned sharpness `lambda_max(P^-1 H)`, `P = diag(sqrt(v) + epsilon)`, as Cohen et al. (2022, arXiv:2207.14484, Section 4) report for adaptive methods? Expected the GD pattern: a ratio `r = eta lambda / 2` that starts low, rises, and hovers near 1.
-- **Contributing work:** P17 part (b) and the P17 experiment (WP D); `optimizers/rmsprop.py`, `problems/_sharpness.py`, `experiments/p17_edge_of_stability.py`, `results/P17_experiment.json`. Checker configuration: `eta = 0.01`, `rho = 0.9`, `epsilon = 1e-8`, 1,000 steps, checkpoints every 50, seeds 0–49. Experiment: seed 0, `eta` = 0.0025–0.04, 3,000 steps, checkpoints every 25. Checkpoint `k` is preconditioned by `v_{k+1}`, the average used by the step from `theta_k`.
+- **Contributing work:** P17 part (b) and the P17 experiment (WP D); `optimizers/rmsprop.py`, `problems/_sharpness.py`, `experiments/p17_edge_of_stability.py`, [saved seed-0 sweep](../results/P17_experiment.json). Checker configuration: `eta = 0.01`, `rho = 0.9`, `epsilon = 1e-8`, 1,000 steps, checkpoints every 50, seeds 0–49. Experiment: seed 0, `eta` = 0.0025–0.04, 3,000 steps, checkpoints every 25. Checkpoint `k` is preconditioned by `v_{k+1}`, the average used by the step from `theta_k`.
 - **Attempts and dead ends:** a prototype evaluated `r_0` with `P = I`, because `v_0 = 0` gives `P = epsilon I` and the meaningless `r_0 = eta lambda / (2 epsilon)`; using `v_{k+1}` removed that artifact. The GD rule, which requires `r_0 < 0.9`, then classified 18 of 50 seeds `not_observed` although all 50 end near 1. A first version of part (b) dropped the rise condition and this log recorded that RMSProp "does not sharpen into" the edge. The experiment's denser checkpoints refuted that: by step 10 every seed is at most `0.18`, and the ratio then rises. Part (b) now tests the rise at the first checkpoint after the averaging time `1/(1 - rho)`.
 - **Combined evidence:** without bias correction `v_1 = (1 - rho) g_0^2`, which makes `r_0` exactly `sqrt(10) = 3.162` times the value with `v_1 = g_0^2` (mean ratio over 50 seeds). `r_0` spans `[0.181, 6.684]`; at step 50 every seed lies in `[0.109, 0.206]`; final-window medians span `[0.994, 1.006]`, tighter than GD's `[0.978, 1.074]`; all 50 seeds are `observed` with smallest margin `0.094`. In the sweep, every `eta` from 0.0025 to 0.04 settles at a final-20% median within `3e-4` of 1, while the raw-Hessian ratio `eta lambda_max(H) / 2` stays at `0.007–0.07`. For `eta <= 0.005` the loss never rises after reaching the edge, and for `eta = 0.01` it rises on 1 of 2,900 steps, with the ratio at 1; for `eta >= 0.02`, 44–50% of steps after reaching the edge raise the loss. The HVP estimator agrees with dense `eigh` within `1.8e-10`.
 - **Interpretation:** the stability threshold `2/eta` applies to the preconditioned sharpness, and RMSProp equilibrates there across a 16-fold range of `eta`, as Cohen et al. (2022) report. The early spike is a warm-up artifact of the zero-initialized, uncorrected second moment; once `v` has averaged over about `1/(1 - rho)` steps, the ratio starts low and rises. The raw Hessian sharpness stays far below `2/eta`, so a GD-style sharpness measurement would wrongly conclude that RMSProp is nowhere near the edge. Not established: why small `eta` sits at the edge with (almost) no loss increases, and why the final band is tighter than GD's. One candidate is that the preconditioner shrinks with the gradient, raising `P^-1 H` toward the threshold without moving `theta` into sharper regions; the raw ratio staying small is consistent with this but does not prove it.

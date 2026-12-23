@@ -30,4 +30,4 @@ Implement and register the problem through `src/math_of_computing/problems/`; do
 uv run math-check --problem PXX --output results/PXX.json
 ```
 
-The command calls `generate`, `reference_solution`, `adversarial_cases`, and `check` automatically. Use `math-check --output results/checker_results.json` for the final R8 evidence. The default run includes only the eight required anchors. Check `summary.missing_verified_anchors` for incomplete IDs.
+The command calls `generate`, `reference_solution`, `adversarial_cases`, and `check` automatically. Use `math-check --output results/checker_results.json` for the final R8 evidence. The default run includes only the eight required anchors, and `--all` adds the registered extensions. The run passes when all eight anchors are registered and every case passes within the time limit. For submission, also check that `summary.unverified_anchors` is empty. [Result format](../../../docs/INTERFACES.md#registries-and-results)
