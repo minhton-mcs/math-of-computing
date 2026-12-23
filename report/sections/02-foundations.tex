@@ -133,11 +133,11 @@ independent of its gradient history.
 
 \subsubsection{AMSGrad}\label{foundations:amsgrad}
 Kingma and Ba's convergence proof for Adam \cite{kingma2015} assumes
-$\Gamma_{t+1}=\operatorname{diag}(\sqrt{v_{t+1}})/\alpha_{t+1}
--\operatorname{diag}(\sqrt{v_t})/\alpha_t\succeq 0$. Because Adam's
-exponential average $v_t$ forgets rare large gradients, $\Gamma_{t+1}$ can turn
-negative and let step sizes rebound on misleading gradients \cite{reddi2018}.
-Following Algorithm~2 of \cite{reddi2018}, the default AMSGrad adapter sets
+$\Gamma_{t+1}=\sqrt{V_{t+1}}/\alpha_{t+1}-\sqrt{V_t}/\alpha_t\succeq 0$,
+where $V_t=\operatorname{diag}(v_t)$ is the diagonal matrix formed from $v_t$.
+Because Adam's exponential average $v_t$ forgets rare large gradients,
+$\Gamma_{t+1}$ can turn negative and let step sizes rebound on misleading
+gradients \cite{reddi2018}. Following Algorithm~2 of \cite{reddi2018}, the default AMSGrad adapter sets
 $m_0=v_0=\hat v_0=0$, omits bias correction, and tracks the coordinatewise
 running maximum $\hat v_t$ (repurposing $\hat v_t$ from Eq.~\eqref{eq:adam}):
 \begin{equation}

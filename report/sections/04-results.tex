@@ -67,7 +67,7 @@ norms and larger training-loss gaps than corrected Adam on every seed.
 \textbf{PASS.} All 50 regular cases (seeds 0--49) and all five adversarial
 cases passed all four invariants ($\text{score}=1.0$, $\text{rtol}=10^{-8}$,
 $\text{atol}=10^{-10}$, max runtime $0.28\text{ s}$) in
-\texttt{results/p11.json} and \texttt{results/\allowbreak checker\_results.json}, while
+\texttt{results/p11.json} and \texttt{results/\allowbreak checker\_\allowbreak results.json}, while
 swapped Adam/AMSGrad answers, wrong optimum classifications, non-finite
 regrets, and malformed schemas were rejected.
 
@@ -103,7 +103,7 @@ checker case (\texttt{results/p11.json}, original Reddi Adam).
 
 Across seeds 0--2, bias-corrected Adam rebounds to $+1.0000$ every cycle
 (minimum iterate $+0.127$ to $+0.396$) with linear regret above Theorem~1's
-bound, whereas AMSGrad hits $-1$ by step 37 on seed 0, ends near $-0.99$, and
+bound, whereas AMSGrad hits $-1$ by step 37 on seed 0, ends below $-0.99$, and
 cuts average regret by $34\times$--$53\times$ (Figure~\ref{fig:p11-arena}).
 Because $(1-\beta_2^t)\to 1$ rapidly while spikes recur, debiasing does not
 restore $\Gamma_{t+1}\succeq 0$, whereas $\hat v_t$ preserves the spike scale.
