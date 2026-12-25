@@ -182,9 +182,29 @@ Every coordinate receives the same proportional decay $\eta\lambda$,
 independent of its gradient history.
 
 \subsubsection{AMSGrad}\label{foundations:amsgrad}
-AMSGrad takes a coordinatewise running maximum of the second-moment estimate
-\cite{reddi2018}.
-\draftprompt{Explain how a past spike affects later steps.}
+Kingma and Ba's convergence proof for Adam \cite{kingma2015} assumes
+$\Gamma_{t+1}=\sqrt{V_{t+1}}/\alpha_{t+1}-\sqrt{V_t}/\alpha_t\succeq 0$,
+where $V_t=\operatorname{diag}(v_t)$ is the diagonal matrix formed from $v_t$.
+Because Adam's exponential average $v_t$ forgets rare large gradients,
+$\Gamma_{t+1}$ can turn negative and let step sizes rebound on misleading
+gradients \cite{reddi2018}. Following Algorithm~2 of \cite{reddi2018}, the default AMSGrad adapter sets
+$m_0=v_0=\hat v_0=0$, omits bias correction, and tracks the coordinatewise
+running maximum $\hat v_t$ (repurposing $\hat v_t$ from Eq.~\eqref{eq:adam}):
+\begin{equation}
+  \begin{aligned}
+    m_t &= \beta_1 m_{t-1}+(1-\beta_1)g_t, &
+    v_t &= \beta_2 v_{t-1}+(1-\beta_2)g_t^2,\\
+    \hat v_t &= \max(\hat v_{t-1},v_t), &
+    x_t &= \Pi_{\mathcal{X}}\!\left(x_{t-1}-\alpha_t\frac{m_t}{\sqrt{\hat v_t}+\epsilon}\right),
+  \end{aligned}
+  \label{eq:amsgrad}
+\end{equation}
+where $\Pi_{\mathcal{X}}$ projects onto $\mathcal{X}$ (identity on
+$\mathbb{R}^d$), $\alpha_t$ is the step schedule, and $\epsilon$ sits outside
+the square root. With non-increasing $\alpha_t=\alpha/\sqrt{t}$, non-decreasing
+$\hat v_t$ forces $\Gamma_{t+1}\succeq 0$ and restores $O(\sqrt{T})$ regret
+\cite{reddi2018}, at the cost that an early gradient spike can keep later step
+sizes permanently smaller than Adam's.
 \subsection{Landscape objectives and derivatives}\label{foundations:landscapes}
 \subsubsection{Quadratic}\label{foundations:quadratic}
 The Hessian spectrum controls the conditioning of the positive-definite
@@ -324,6 +344,35 @@ and averaging over the samples gives
   \label{eq:logistic-gradient}
 \end{equation}
 \subsubsection{Reddi online problem}\label{foundations:reddi}
-The periodic linear losses on $[-1,1]$ are based on Reddi, Kale and Kumar's
-counterexample and synthetic comparison \cite{reddi2018}.
-\draftprompt{Define the constrained linear losses, their slopes and the fixed comparator.}
+Reddi, Kale, and Kumar \cite{reddi2018} construct a periodic 1D sequence of
+linear losses on $\mathcal{X}=[-B,B]$ (default $B=1$) with projection
+$\Pi_{[-B,B]}(y)=\operatorname{clip}(y,-B,B)$. For period $m\geq 2$ and slopes
+$C,b>0$, round $t\geq 1$ evaluates
+\begin{equation}
+  f_t(x)=
+  \begin{cases}
+    C x, & t\bmod m = 1,\\
+    -b x, & \text{otherwise,}
+  \end{cases}
+  \qquad
+  \nabla f_t(x)=
+  \begin{cases}
+    C, & t\bmod m = 1,\\
+    -b, & \text{otherwise.}
+  \end{cases}
+  \label{eq:reddi-loss}
+\end{equation}
+Theorem~1 of \cite{reddi2018} sets $m=3$, $b=1$, $C>2$; Section~5 sets $m=101$,
+$C=1010$, $b=10$. Over $K=T/m$ cycles,
+$\sum_{t=1}^T f_t(x)=K\bigl(C-(m-1)b\bigr)x$, so the hindsight comparator
+$x^\star\in\operatorname*{arg\,min}_{x\in[-B,B]}\sum_{t=1}^T f_t(x)$ equals
+$-B$ if $C>(m-1)b$, $+B$ if $C<(m-1)b$, and is non-unique if $C=(m-1)b$.
+Performance is measured by cumulative and average online regret,
+\begin{equation}
+  R_T = \sum_{t=1}^{T}\bigl(f_t(x_{t-1})-f_t(x^\star)\bigr),
+  \qquad
+  \bar R_T = \frac{R_T}{T},
+  \label{eq:reddi-regret}
+\end{equation}
+scored before each update $t$. Rare spikes $+C$ outweigh frequent weak slopes
+$-b$ in total loss, yet short-memory scaling can let the $-b$ steps dominate.

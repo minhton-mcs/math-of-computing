@@ -298,7 +298,84 @@ updates. The seed also controls the random draws for Adam's momentum
 parameter $\beta_1$ and the common gradient mean $\mu$.
 
 \subsection{Adam and AMSGrad on the Reddi sequence}\label{design:p11}
-The original counterexample gives average regret that does not vanish
-for the specified Adam update. This problem also uses the positive-$\epsilon$
-variant and compares against the AMSGrad update.
-\draftprompt{Sum cycle slopes and explain the projected adaptive updates.}
+
+\paragraph{Problem and reference derivation.}
+Given $(C,b,m,B)$ from Eq.~\eqref{eq:reddi-loss}, horizon $T$ divisible by $m$,
+$x_0\in[-B,B]$, $(\alpha,\beta_1,\beta_2,\epsilon)$ with
+$\alpha_t=\alpha/\sqrt{t}$, and an update convention (\texttt{reddi-original},
+\texttt{reddi-\allowbreak theorem6-\allowbreak eps-inside}, or
+\texttt{bias-\allowbreak corrected-\allowbreak adam-vs-\allowbreak reddi-amsgrad}), this
+anchor classifies $x^\star$ and compares projected Adam
+(Eqs.~\eqref{eq:adam-raw}--\eqref{eq:adam}) against AMSGrad
+(Eq.~\eqref{eq:amsgrad}) under Eq.~\eqref{eq:reddi-regret}.
+
+Under Theorem~1 of \cite{reddi2018} ($m=3$, $b=B=1$, $C>2$, $\beta_1=0$,
+$\beta_2=1/(1+C^2)$, $0<\alpha<\sqrt{1-\beta_2}$, $\epsilon=0$, $x_0=1$), the
+cycle sum $(C-2)x$ gives $x^\star=-1$. At spike step $t=3k+1$ ($g_t=+C$),
+$v_t\geq(1-\beta_2)C^2$ cancels $C$ and caps the left step at
+$\alpha/\sqrt{t(1-\beta_2)}<1$, leaving the iterate in $(0,1)$. On the next two
+steps ($g=-1$), $\beta_2 C^2=1-\beta_2$ lets $v_s$ decay to at most
+$2(1-\beta_2)$, so the two rightward steps undo the left step and projection
+pins Adam back at $+1$ every cycle, yielding linear regret
+$R_T^{\text{Adam}}\geq\frac{2C-4}{3}T$ \cite{reddi2018}. Theorem~6 of
+\cite{reddi2018} extends this to $\epsilon>0$ inside $\sqrt{v_t+\epsilon}$:
+scaling slopes by $\sqrt{\epsilon}$ with $\beta_2=2/((1+C^2)C^2)$ still gives
+$R_T^{\text{Adam}}\geq\frac{(2C-4)\sqrt{\epsilon}}{3}T$. Conversely, AMSGrad's
+running max $\hat v_t$ retains the $C^2$ scale across steps 2--3, so its
+non-increasing factor $a_t=\alpha_t/\sqrt{\hat v_t}$ drifts by at most
+$-(C-2)a_t$ per unclipped cycle toward $x^\star=-1$ with $O(\sqrt{T})$ regret.
+An independent \texttt{float64} scalar simulator (never importing the
+\texttt{Adam} or \texttt{AMSGrad} adapters) computes the reference alongside
+the closed-form comparator and lower bound.
+
+\paragraph{Invariants and scoring.}
+Across all 55 cases (50 regular, five adversarial), numeric fields use
+$\text{rtol}=10^{-8}$ and $\text{atol}=10^{-10}$ (matching deterministic $O(T)$
+\texttt{float64} scalar recurrences for $T\leq 20{,}200$) and exact equality on
+booleans:
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item \texttt{optimum-classification}: matches \texttt{optimum\_unique},
+    $x^\star$, and \texttt{counterexample\_active} to the sign of $C-(m-1)b$.
+  \item \texttt{adam-drift}: checks the reference and, on active cases,
+    requires $x_T^{\text{Adam}}=+B$ (within $10^{-9}$),
+    $\min_t x_t^{\text{Adam}}>0$, and $R_T^{\text{Adam}}$ above the Theorem~1/6
+    bound (or $x_T^{\text{Adam}}>0.9B$ on Section~5).
+  \item \texttt{amsgrad-remedy}: checks reference match and convergence to the
+    optimal region ($x_T^{\text{AMSGrad}}<-0.9B$ on Theorem~1/6; $<-0.5B$ on
+    Section~5).
+  \item \texttt{regret-separation}: requires $R_T^{\text{AMSGrad}}<R_T^{\text{Adam}}$
+    and $\bar R_T^{\text{AMSGrad}}<0.25\,\bar R_T^{\text{Adam}}$ on active
+    Theorem~1/6 cases.
+\end{itemize}
+
+\paragraph{Adversarial cases.}
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item \textbf{Theorem~6 $\epsilon$-inside.} $C=4$, $\epsilon=1$ inside
+    $\sqrt{v_t+\epsilon}$, $\beta_2=2/((1+C^2)C^2)$, $T=900$: Adam stays at
+    $+1$ ($R_T=1217.60\geq 1200$) and AMSGrad reaches $-0.9887$; refutes that
+    $\epsilon>0$ fixes Adam.
+  \item \textbf{Degenerate zero net slope.} $C=2$, $m=3$, $b=1$, $T=300$: flat
+    cycle loss $(2-2)x\equiv 0$ on $[-1,1]$; expects non-unique optimum
+    ($x^\star=\text{None}$) and inactive counterexample.
+  \item \textbf{Reversed optimum ($C<2$).} $C=1.5$, $m=3$, $b=1$, $T=300$: net
+    slope $-0.5<0$ flips the optimum to $x^\star=+1$ (inactive); catches
+    hardcoded $x^\star=-1$.
+  \item \textbf{Ill-conditioned large $C$.} $C=100$,
+    $\beta_2=1/(1+100^2)\approx 10^{-4}$, $T=900$: tests \texttt{float64}
+    stability under a $100{:}1$ spike ratio (Adam $R_T=58{,}818.27\geq 58{,}800$;
+    AMSGrad ends at $-0.9995$).
+  \item \textbf{Realistic momentum (Section~5).} $C=1010$, $b=10$, $m=101$,
+    $\beta_1=0.9$, $\beta_2=0.99$, $\epsilon=10^{-8}$, $\alpha=1$, $x_0=0$,
+    $T=20{,}200$ \cite{reddi2018}: Adam still drifts to $+1.0000$ while AMSGrad
+    reaches $-0.6700$.
+\end{itemize}
+
+\paragraph{Regular instances.}
+Seeds 0--49 draw $C\sim\mathcal{U}(3,12)$, set $\beta_2=1/(1+C^2)$, sample
+$\alpha/\sqrt{1-\beta_2}\sim\mathcal{U}(0.5,0.9)$, and pick $T\in[900,1200]$
+divisible by 3, with $m=3$, $b=B=1$, $\beta_1=0$, $\epsilon=0$, $x_0=1$, and
+\texttt{reddi-original} (Theorem~1 regime).
