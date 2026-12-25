@@ -29,8 +29,25 @@
 \end{itemize}
 
 \subsection{\memberHoang}\label{discovery:hoang}
-\paragraph{Edge of stability.} Interpret curvature alongside the actual iterate dynamics. See Section~\ref{result:p17}.
-
+\begin{itemize}
+  \item \textbf{The edge depends on which curvature is measured.} RMSProp settles
+    at $r=1$ only for the preconditioned sharpness. With the raw Hessian, the
+    median $r$ stays below $0.07$ (Table~\ref{tab:p17-sweep}). The $2/\eta$ rule
+    applies to $P^{-1}H$.
+  \item \textbf{A warm-up artifact misled the first rule.} Requiring $r<0.9$ at
+    step 0 labelled 18 of 50 RMSProp runs \texttt{not\_observed}, although all of them
+    ended near $1$. The zero start of $s$ inflated $r$, so the rule now reads
+    RMSProp's start after the averaging window (Section~\ref{design:p17}).
+  \item \textbf{The rule can still miss a fast run.} In the sweep, RMSProp with
+    $\eta=0.04$ on seed 2 already had $r=0.97$ at step 25, its first valid checkpoint.
+    It was labelled \texttt{not\_observed} despite a final median of $1.0004$.
+  \item \textbf{The path is fragile but the band is not.} Reordering the
+    floating-point operations of the same gradient moved GD's final median on seed 0
+    from $1.075$ to $1.058$, because rounding errors are not damped near $r=1$. The
+    checker therefore fixes one float64 replay and judges the band.
+  \item \textbf{Close eigenvalues stall power iteration.} For seed 0 at step 0
+    ($0.3392$ and $0.3361$), 2{,}000 iterations failed and block iteration was needed.
+\end{itemize}
 \subsection{\memberMinh}\label{discovery:minh}
 \begin{itemize}
   \item \textbf{AdamW with zero decay.} With identical settings, AdamW at $\lambda=0$ is exactly Adam because the decay term in Equation~\eqref{eq:adamw} vanishes. All recorded metrics matched across the three seeds.

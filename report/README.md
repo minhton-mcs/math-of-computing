@@ -87,3 +87,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 The PDF is written to `report/build/main.pdf`. Edit `metadata.tex` for the cover details and `sections/` for the report text and remaining prompts. The mindmap PDF in `assets/` comes from [OptimizerMap.vue](../presentation/components/OptimizerMap.vue). The cover reuses the VGU logo supplied in the team's Advanced Algorithms report.
 
 To regenerate the P06 learning-curves figure from the saved seed-0 results, run `python3 report/assets/render-p06-learning-curves.py` from the repository root with `pdflatex`, `standalone`, and `pgfplots` installed.
+
+To regenerate the P17 edge-of-stability figure, run `.venv/bin/python report/assets/render-p17-edge-of-stability.py` from the repository root with the project and the same LaTeX packages installed. The script replays seed 0, checks it against `results/checker_results.json`, and saves the plotted trace in `results/P17-trace-seed-0.json`.

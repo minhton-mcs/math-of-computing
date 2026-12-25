@@ -104,11 +104,33 @@ squared gradient, the effective learning rate can become very small after
 many updates.
 
 \subsubsection{RMSProp}\label{foundations:rmsprop}
-The coordinate scaling uses an exponential average of squared gradients
-\cite{hinton2012}. The adapter adds $\epsilon$ outside the
-square root, as in \cite{cohen2022adaptive}.
-\draftprompt{Discuss sensitivity to the averaging window.}
+RMSProp keeps AdaGrad's coordinate scaling but replaces the growing sum with
+an exponential average of squared gradients \cite{hinton2012}, so old
+gradients are gradually forgotten and the step size can recover.
+\begin{equation}
+  s_0=0, \qquad s_t=\rho s_{t-1}+(1-\rho)g_t^2, \qquad
+  x_t=x_{t-1}-\eta\frac{g_t}{\sqrt{s_t}+\epsilon}
+     =x_{t-1}-\eta P_t^{-1}g_t.
+  \label{eq:rmsprop}
+\end{equation}
+Each coordinate is divided by the recent typical size of its own gradient. The
+preconditioner $P_t=\operatorname{diag}(\sqrt{s_t}+\epsilon)$, with $\epsilon$
+outside the square root as in \cite{cohen2022adaptive}, writes this division as a
+matrix. We use $\rho=0.9$ and $\epsilon=10^{-8}$.
 
+\paragraph{Averaging window.} A gradient that is $k$ steps old has weight
+$(1-\rho)\rho^k$, so the average covers roughly the last $1/(1-\rho)$ steps, or
+10 steps for $\rho=0.9$. At $\rho=0$ the memory disappears and, ignoring
+$\epsilon$, the update is $-\eta\operatorname{sign}(g_t)$. As $\rho$ approaches
+$1$, the scale reacts slowly when gradient magnitudes change.
+
+\paragraph{Limitations.} Since $s_t\geq(1-\rho)g_t^2$, no coordinate moves
+farther than $\eta/\sqrt{1-\rho}$ in one step. The first step reaches this
+bound, about $3.16\eta$ for $\rho=0.9$, because $s_0=0$ and RMSProp has no bias
+correction, which Adam adds (Section~\ref{foundations:adam}). The division also
+cancels the natural shrinking of gradients near a minimum, so a constant $\eta$
+can keep the iterates oscillating. A short window can also forget a rare large
+gradient, the weakness studied in Section~\ref{design:p11}.
 \subsubsection{Adam}\label{foundations:adam}
 The preceding methods develop two ideas. Momentum remembers past signed
 gradients through the displacement, smoothing the update direction.
@@ -199,10 +221,44 @@ and SGD received the same noisy gradient, so their runs are identical and this
 benchmark does not separate them; a fair test would give GD the exact gradient.
 
 \subsubsection{Small MLP}\label{foundations:mlp}
-The landscape uses backpropagation for the gradient and differentiates
-the gradient in a given direction to obtain
-Hessian--vector products \cite{pearlmutter1994}.
-\draftprompt{Give the half mean squared error and the tanh derivatives.}
+The multilayer perceptron (MLP) is a network with one hidden layer, $m$ tanh
+units, and no bias terms. The parameter vector $\theta$, which plays the role of
+$x$ in Section~\ref{foundations:formulation}, stacks the input weights $w_j$ and
+the output weights $c_j$. For inputs $x_i$ and targets $y_i$, write
+$h_{ij}=\tanh(w_j^\top x_i)$. The loss is half the mean squared error.
+\begin{equation}
+  f_\theta(x_i)=\sum_{j=1}^{m}c_jh_{ij},\qquad
+  e_i=f_\theta(x_i)-y_i,\qquad
+  L(\theta)=\frac{1}{2n}\sum_{i=1}^{n}e_i^2.
+  \label{eq:mlp-loss}
+\end{equation}
+We fit $y=\sin(3x)$ at $n=33$ equally spaced points on $[-1,1]$ with $m=4$ (8
+parameters).
+
+\paragraph{Gradient.} Since $\tanh'(z)=1-\tanh^2(z)$, the chain rule gives
+\begin{equation}
+  \frac{\partial L}{\partial c_j}=\frac1n\sum_{i=1}^{n}e_ih_{ij},\qquad
+  \nabla_{w_j}L=\frac1n\sum_{i=1}^{n}e_i\,c_j(1-h_{ij}^2)\,x_i.
+  \label{eq:mlp-gradient}
+\end{equation}
+Central differences in float64 confirm this gradient within the required
+relative error of $10^{-6}$.
+
+\paragraph{Curvature.} With $J_i=\nabla_\theta f_\theta(x_i)$, the product rule
+gives the Hessian and its action on a direction $q$.
+\begin{equation}
+  H(\theta)=\frac1n\sum_{i=1}^{n}
+    \bigl[J_iJ_i^\top+e_i\nabla_\theta^2f_\theta(x_i)\bigr],\qquad
+  H(\theta)q=\frac{d}{d\alpha}\nabla L(\theta+\alpha q)\Big|_{\alpha=0}.
+  \label{eq:mlp-hessian}
+\end{equation}
+The first term is positive semidefinite, but the second can be negative, so the
+loss is not convex. The origin, for example, is a stationary point that need not
+be a minimum. The second formula is a Hessian--vector product. It differentiates
+the backpropagation pass along $q$ and never forms $H$ \cite{pearlmutter1994}.
+Unlike the quadratic, this landscape has a Hessian that changes with $\theta$.
+Its largest eigenvalue $\lambda_{\max}(H)$, called the \emph{sharpness}, can
+therefore rise or fall during training.
 \subsubsection{Logistic regression}\label{foundations:logistic}
 Logistic regression models the probability that a sample belongs to class
 $1$ given its features, written $p_i=\Pr(y_i=1\mid x_i)$

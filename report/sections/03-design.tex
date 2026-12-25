@@ -129,9 +129,100 @@ Table~\ref{tab:p19-adversarial}) cover heavy-tailed noise, the stability
 boundary $\eta=2/L$, a singular Hessian, and a case just inside the boundary.
 
 \subsection{Edge of stability}\label{design:p17}
-Full-batch GD experiments motivate the $2/\eta$ threshold for sharpness.
-Part~(b) uses preconditioned sharpness for full-batch RMSProp.
-\draftprompt{Connect GD and RMSProp sharpness to the local stability scale. Explain eigenpair checks and saddle probes.}
+
+\paragraph{Motivation.} On a quadratic, the curvature is fixed and GD is stable
+only below the threshold $2/\eta$ (Section~\ref{design:p03}). A network's
+curvature changes as it trains. Full-batch GD on neural networks tends to raise
+the sharpness until it reaches about $2/\eta$ and then hovers there, a regime
+called the \emph{edge of stability} \cite{cohen2021edge}. This problem asks
+whether GD and RMSProp both reach that edge on the MLP of
+Section~\ref{foundations:mlp}, and which curvature must be measured to see it.
+
+\paragraph{Stability ratio.} Near a point, replace the loss by its quadratic
+model with Hessian $H$. One GD step multiplies the error along an eigenvector
+with eigenvalue $\lambda$ by $1-\eta\lambda$, which grows in magnitude once
+$\lambda>2/\eta$. For RMSProp, treat the preconditioner $P$ in
+Eq.~\eqref{eq:rmsprop} as fixed over a few steps. The error is then multiplied
+by $I-\eta P^{-1}H$, so $P^{-1}H$ takes the place of $H$. This matrix is not
+symmetric, but it is similar to one that is,
+\[
+  P^{-1}H=P^{-1/2}\bigl(P^{-1/2}HP^{-1/2}\bigr)P^{1/2},
+\]
+so both have the same real eigenvalues. The largest one is the
+\emph{preconditioned sharpness} \cite{cohen2022adaptive}. Dividing each
+sharpness by $2/\eta$ gives one ratio per method.
+\begin{equation}
+  r_{\mathrm{GD}}=\frac{\eta}{2}\,\lambda_{\max}(H),\qquad
+  r_{\mathrm{RMSProp}}=\frac{\eta}{2}\,
+    \lambda_{\max}\bigl(P^{-1/2}HP^{-1/2}\bigr).
+  \label{eq:edge-ratio}
+\end{equation}
+The local model is stable along its sharpest direction for $0<r<1$ and unstable for
+$r>1$. This explains why $r=1$ is the reference value. It does not prove that
+training reaches it, because $H$ and $P$ both change along the path. That part
+is an empirical claim, which the experiment tests.
+
+\paragraph{Task and decision rule.} Both methods start from the same
+$\theta_0$ and take 1{,}000 full-batch steps, with $\eta=1$ for GD and
+$\eta=0.01$ for RMSProp. Every 50 steps, a submission reports the loss, the
+sharpness $\lambda$ with its unit eigenvector $q$ and residual, and $r$. It then
+labels each run.
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item \texttt{observed}: $r$ starts below $0.9$, the median of its last five
+    values lies in $[0.9,1.1]$, and the mean of the last five losses is below the
+    initial loss.
+  \item \texttt{edge\_of\_stability\_not\_applicable}: the start is stationary,
+    $\lVert\nabla L(\theta_0)\rVert\leq10^{-12}$.
+\end{itemize}
+Every other run is \texttt{not\_observed}. GD's starting ratio is read at step 0. RMSProp's is read at step 50, the first
+checkpoint after its 10-step averaging window. Its value at step 0 is misleading
+because $s_1=(1-\rho)g_1^2$ is ten times too small, which inflates $r$ by
+$\sqrt{10}$.
+
+\paragraph{Reference answer.} The reference finds the largest eigenvalue by power
+iteration with Hessian--vector products. It iterates on $H+\lVert H\rVert_FI$,
+whose eigenvalues are all nonnegative, so it targets the largest eigenvalue of $H$
+and not the largest in magnitude. Three random starts guard against an unlucky start,
+and block iteration takes over when the leading eigenvalues are too close.
+
+\paragraph{Invariants and scoring.} The checker takes a separate route. It replays
+both optimizers itself, builds the dense Hessian from Eq.~\eqref{eq:mlp-hessian},
+and calls NumPy's \texttt{eigh}. Eigenvalue and residual tolerances are relative to
+$\max(1,|\lambda|)$.
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item \texttt{hvp-eigenvalue} (GD) checks that $\lVert q\rVert=1$, that
+    $\lVert Hq-\lambda q\rVert$ is within $10^{-6}$, and that $\lambda$ is the
+    largest eigenvalue within $10^{-5}$.
+  \item \texttt{edge-of-stability} (GD) checks that losses match the replay within a
+    relative $10^{-8}$, that $r=\eta\lambda/2$, and that the label follows the rule.
+  \item \texttt{rmsprop-preconditioned-edge} applies all of these checks to
+    RMSProp with $P^{-1/2}HP^{-1/2}$.
+\end{itemize}
+\paragraph{Adversarial cases.} All three use one tanh unit and start at the
+origin, where the gradient is zero. The expected label is
+\texttt{edge\_of\_stability\_not\_applicable} for both methods.
+\begin{itemize}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item \textbf{Exact saddle.} For the sample $(x,y)=(1,1)$, $H$ has eigenvalues
+    $\pm1$. RMSProp keeps $s=0$, so $P=\epsilon I$ and $r=5\times10^5$, yet it
+    never moves. A large ratio alone does not mean instability.
+  \item \textbf{Wrong sign.} On the same saddle, power iteration started at
+    $(1,1)/\sqrt2$ stays there and returns $\lambda=-1$ with zero residual. This is a
+    valid eigenpair but not the largest, so the checker must reject it.
+  \item \textbf{Near-saddle quartic.} For the samples $(1,1)$ and $(2,-0.5)$, the
+    gradient and Hessian both vanish, so $r=0$ and the second-order test says
+    nothing. The exact loss changes at $(w,c)=(0.05,\pm0.01)$ are
+    $-3.11\times10^{-7}$ and $+9.33\times10^{-7}$, so the origin is not a minimum.
+\end{itemize}
+
+\paragraph{Regular instances.} Seeds 0--49 draw the 8 entries of $\theta_0$ from
+$\mathcal N(0,0.1^2)$. The data, step sizes, and checkpoints stay fixed, so
+every instance has the same solution structure.
 \subsection{Adam bias correction}\label{design:p06}
 
 \paragraph{Problem and reference derivation.}

@@ -85,7 +85,75 @@ there is no finite floor to compute.
 % Source: results/checker_results.json (P19), results/arena.json (scenario P19, seeds 0-2)
 
 \subsection{Edge of stability}\label{result:p17}
-\anchorverdict{} \draftprompt{Plot GD and preconditioned RMSProp sharpness. Give the observed classifications. See Section~\ref{design:p17} for the reference.}
+\textbf{PASS.} The checker accepted all 50 regular cases (seeds 0--49) and all
+three adversarial cases. The worst relative eigenvalue error was
+$2.3\times10^{-10}$, far inside the $10^{-5}$ tolerance, and the slowest case took
+$4.9$ seconds against the 10-second limit. The checker also
+rejected all 450 deliberately incorrect submissions on the regular cases.
+% Sources: results/checker_results.json (P17); P17EdgeOfStability.incorrect_submissions, seeds 0-49
+
+\paragraph{Both methods reach the edge.} All 50 seeds are labelled
+\texttt{observed} for both methods. For GD, $r$ starts at $0.163$--$0.188$ and its
+final median is $0.978$--$1.074$. For RMSProp, $r$ is $0.109$--$0.206$ at step 50 and
+its final median is $0.994$--$1.006$, a much tighter band.
+
+% Source: results/P17-trace-seed-0.json
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=.94\linewidth]{assets/p17-edge-of-stability.pdf}
+  \caption{Stability ratio $r$ and training loss at every step for seed 0, with
+    $\eta=1$ for GD and $\eta=0.01$ for RMSProp. The dotted line measures the RMSProp
+    run with the raw Hessian $H$.}
+  \label{fig:p17-edge}
+\end{figure}
+
+Figure~\ref{fig:p17-edge} shows how each method behaves at the edge. GD crosses
+$r=1$ at step 481 and climbs to $1.27$. The instability then raises the loss from
+$0.0045$ to $0.176$ within 15 steps, after which $r$ drops to $0.83$ and the loss
+recovers. The cycle repeats near step 870. RMSProp crosses at step 87, overshoots to
+$3.72$ at step 114, and stays within $0.998$--$1.037$ from step 200 onward. With the
+raw Hessian, the same run never exceeds $0.018$ and wrongly appears far from its limit.
+
+\paragraph{How RMSProp returns to the edge.} Between steps 114 and 118, $r$ fell
+from $3.72$ to $0.71$ although the raw sharpness rose slightly, from $0.97$ to
+$1.01$. The preconditioner made the correction. The gradient norm briefly more than doubled,
+and the mean of $\sqrt{s}$ over the coordinates grew by a factor of $1.7$, which
+shortened the steps. Cohen et al.\ describe the same feedback for Adam
+\cite{cohen2022adaptive}. GD has no preconditioner, so its $r$ can only fall when
+the raw sharpness falls.
+
+\paragraph{Learning-rate sweep.} Table~\ref{tab:p17-sweep} extends training to
+3{,}000 steps on seeds 0--2. RMSProp's median $r$ is within $0.0004$ of $1$ at every
+rate, a 16-fold range. GD at $\eta=0.25$ is still below the edge after 3{,}000 steps,
+and at $\eta=2$ it diverges on seed 1. The step size also decides how RMSProp behaves
+once $r$ first reaches $0.9$. For $\eta\leq0.01$ the loss rises on at most one of the
+remaining steps, while for $\eta\geq0.02$ it rises on $44$--$50\%$ of them. Reaching the edge does not mean better
+training, since the largest step of each method ends with its highest loss.
+
+% Source: results/arena.json (scenario P17, seeds 0-2)
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrr@{\hspace{2.2em}}lrrrr@{}}
+    \toprule
+    \multicolumn{4}{c}{GD} & \multicolumn{5}{c}{RMSProp} \\
+    \cmidrule(r{1.6em}){1-4}\cmidrule{5-9}
+    $\eta$ & Median $r$ & Loss & Observed &
+    $\eta$ & Median $r$ & Raw $H$ & Loss & Observed \\
+    \midrule
+    0.25 & 0.280--0.376 & 3.5--3.9 & 0 of 3 & 0.0025 & 1.000 & 0.007 & 1.5 & 3 of 3 \\
+    0.5 & 0.816--1.025 & 2.0--2.4 & 2 of 3 & 0.005 & 1.000 & 0.015 & 1.4 & 3 of 3 \\
+    1 & 1.000 & 10.1 & 3 of 3 & 0.01 & 1.000 & 0.029 & 1.7 & 3 of 3 \\
+    2 & 1.004 & 55.8--59.7 & 2 of 3 & 0.02 & 1.000 & 0.051 & 3.0 & 3 of 3 \\
+     & & & & 0.04 & 1.000 & 0.054--0.069 & 6.2--6.9 & 2 of 3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Learning-rate sweep on seeds 0--2. Medians cover the last 20\% of
+    checkpoints, and ``Raw $H$'' is the same median without preconditioning. Final
+    losses are in units of $10^{-3}$. Ranges span the completed runs, which exclude
+    the diverged GD run at $\eta=2$.}
+  \label{tab:p17-sweep}
+\end{table}
 \subsection{Adam bias correction}\label{result:p06}
 \textbf{PASS.} The checker accepted all 50 regular cases (seeds 0--49) and
 all four adversarial cases. The checker also rejected all 100 deliberately
