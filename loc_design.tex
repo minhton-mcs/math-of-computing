@@ -1,0 +1,64 @@
+\subsection{Optimal gradient descent}\label{design:p01}
+For $f(x)=\frac12x^\top Hx$ with $H\succ0$ and spectrum in $[\mu,L]$,
+P01 asks for the fixed step minimizing worst-case parameter contraction.
+Diagonalization gives $e_{k+1,i}=(1-\eta\lambda_i)e_{k,i}$ and
+$\rho(\eta)=\max\{|1-\eta\mu|,|1-\eta L|\}$.
+Balancing endpoint multipliers yields
+\begin{equation}
+\eta^*=\frac2{L+\mu},\quad
+\rho^*=\frac{L-\mu}{L+\mu}=\frac{\kappa-1}{\kappa+1}.
+\label{eq:p01-rate}
+\end{equation}
+The checker independently evaluates the endpoint multipliers and the
+one-step norm ratio on $H=\operatorname{diag}(\mu,L)$; numeric tolerance
+$\texttt{rtol}=10^{-8}$ is tighter than the lecturer's $\pm1\%$ requirement.
+Fifty regular seeds share a positive-definite structure. The required
+adversarial cases are $H=\operatorname{diag}(1,10^6)$ (test the exact rate
+without long trajectories) and $H=\operatorname{diag}(0,1)$ (classify the
+strongly convex minimax theorem as inapplicable). See
+\texttt{docs/problems/P01.md} for the full worked solution.
+
+\subsection{Optimal heavy-ball}\label{design:p02}
+P02 asks for the Polyak parameters and asymptotic spectral rate. Each
+Hessian eigenmode obeys
+$e_{k+1}=(1+\beta-\eta\lambda)e_k-\beta e_{k-1}$,
+with polynomial $z^2-(1+\beta-\eta\lambda)z+\beta$.
+Choosing repeated roots $+\rho$ and $-\rho$ at the spectral endpoints gives
+\begin{equation}
+\eta^*=\frac4{(\sqrt L+\sqrt\mu)^2},\quad
+\beta^*=\left(\frac{\sqrt L-\sqrt\mu}{\sqrt L+\sqrt\mu}\right)^2,\quad
+\rho_{\mathrm{HB}}=\frac{\sqrt\kappa-1}{\sqrt\kappa+1}.
+\label{eq:p02-rate}
+\end{equation}
+The checker examines endpoint matching and characteristic-root magnitudes;
+50 regular seeded instances and adversarial $\kappa=1$ and $\kappa=10^6$
+validate both the one-step special case and ill-conditioning. Repeated
+roots motivate the relaxed polynomial-root tolerance, not an invented
+one-step loss-contraction claim \cite{polyak1964}.
+
+\subsection{GD divergence threshold}\label{design:p03}
+P03 classifies $\rho(I-\eta H)$ and distinguishes global instability
+from one particular trajectory. The largest eigenmode multiplier equals
+$-1$ at $\eta_c=2/L$, causing a nondecaying sign alternation; above it,
+$|1-\eta L|>1$. An unstable trajectory requires the initial iterate to
+excite an unstable eigenspace. The checker directly replays 20 scalar-mode
+updates, alongside the spectral answer, for 50 regular seeds.
+The adversarial cases $H=\operatorname{diag}(1,10)$, $\eta=0.2$,
+$x_0=(0,1)$ and $\eta=0.22$, $x_0=(1,0)$ separate boundary oscillation
+from an unexcited unstable mode.
+
+\subsection{Monotone decrease}\label{design:p04}
+P04 derives sufficient decrease from the $L$-smooth descent lemma. With
+$g=\nabla f(x)$ and $x_+=x-\eta g$,
+\begin{equation}
+f(x_+)\le f(x)-\eta(1-L\eta/2)\|g\|^2
+\le f(x)-\frac\eta2\|g\|^2 \quad (0<\eta\le1/L).
+\label{eq:p04-descent}
+\end{equation}
+The quadratic also obeys the exact identity
+$f(x_+)-f(x)=-\eta\|g\|^2+(\eta^2/2)g^\top Hg$.
+Checker invariants test both identities, loss monotonicity and the
+submitted applicability flag. Fifty regular seeds use $\eta=0.8/L$;
+adversarial cases cover singular $H\succeq0$ and $\eta>2/L$.
+The condition $\eta\le1/L$ is sufficient, not necessary: when
+$1/L<\eta<2/L$, the general smoothness bound can still establish descent.

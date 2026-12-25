@@ -1,0 +1,23 @@
+\subsection{\memberLoc}\label{discovery:loc}
+\paragraph{Exact certificates beat long trajectories on ill-conditioned quadratics.}
+At $\kappa=10^6$, the GD factor $\rho^*$ is extremely close to one.
+Our approach checks endpoint eigenvalues and the exact one-step norm ratio
+instead of fitting an impractically long trajectory (P01).
+\paragraph{Theorem assumptions must be checked explicitly.}
+When $\mu=0$, a null-space component does not contract, and the strongly
+convex condition number and minimax conclusion do not apply (P01).
+\paragraph{Momentum transients differ from asymptotic behavior.}
+Heavy-ball's repeated characteristic roots can cause $k\rho^k$ terms.
+The seed-0 loss first rises sharply but ultimately falls far below GD's
+loss at the same step budget (P02, Figure~\ref{fig:loc-p02}).
+\paragraph{Map instability is not trajectory divergence.}
+An update may possess an unstable eigenmode while an initial point with
+zero projection onto that mode still converges (P03).
+\paragraph{Sufficient does not mean necessary.}
+The bound $\eta\le1/L$ guarantees the stronger descent inequality,
+but steps in $(1/L,2/L)$ can still decrease the loss (P04).
+\paragraph{Cross-domain connection.}
+Each heavy-ball eigenmode follows a second-order linear difference equation,
+analogous to a damped oscillator. Its characteristic roots describe both
+oscillatory transients and asymptotic damping; this analogy is exact for
+the quadratic modal recurrence, not a blanket claim about nonconvex networks.
