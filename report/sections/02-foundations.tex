@@ -39,8 +39,16 @@ returned by the oracle at $x_{t-1}$ in update $t\geq 1$. Vector squares,
 square roots and divisions below act coordinatewise.
 
 \subsubsection{Gradient descent (GD)}\label{foundations:gd}
-GD follows $-\nabla f$ \cite{boyd2004}.
-\draftprompt{Explain curvature sensitivity and sketch the modal proof for the GD multiplier.}
+\paragraph{Background.} Gradient descent moves against the current full
+ gradient, $x_{t}=x_{t-1}-\eta\nabla f(x_{t-1})$, with fixed step $\eta>0$.
+ Its simplicity makes it the baseline for measuring the benefits of momentum.
+ On $f(x)=\frac12x^\top Hx$ with $H=Q\Lambda Q^\top$, the update is
+ $x_t=(I-\eta H)x_{t-1}$. Each spectral coordinate scales by
+ $1-\eta\lambda_i$, so a steep mode can oscillate or diverge even while a
+ flat mode barely moves. For $0<\mu\le\lambda_i\le L$, uniform contraction
+ holds exactly when $0<\eta<2/L$; the optimal worst-case step and rate are
+ derived in Section~\ref{design:p01}. GD is sensitive to the condition number
+ $\kappa=L/\mu$ \cite{boyd2004}.
 
 \subsubsection{Stochastic gradient descent (SGD)}\label{foundations:sgd}
 \paragraph{Background.} SGD is gradient descent with a sampled gradient: each
@@ -76,13 +84,32 @@ iterates settle into a cloud around $x^*$ whose size, the noise floor, grows
 with $\eta$ and shrinks with $B$ (computed exactly in Section~\ref{design:p19}).
 
 \subsubsection{Momentum (heavy-ball)}\label{foundations:heavy-ball}
-Polyak's heavy-ball method adds the previous displacement
-\cite{polyak1964}.
-\draftprompt{Explain momentum transients.}
+\paragraph{Background.} Heavy-ball adds inertial memory through
+ \begin{equation}
+ v_t=\beta v_{t-1}-\eta\nabla f(x_{t-1}),\qquad
+ x_t=x_{t-1}+v_t,\quad v_0=0, \label{eq:hb}
+ \end{equation}
+ where $\beta\ge0$. On a quadratic eigenmode,
+ $e_{t+1}=(1+\beta-\eta\lambda)e_t-\beta e_{t-1}$; the characteristic roots
+ explain acceleration and oscillation. The optimal Polyak tuning gives
+ spectral radius $(\sqrt\kappa-1)/(\sqrt\kappa+1)$ instead of GD's
+ $(\kappa-1)/(\kappa+1)$ \cite{polyak1964}. A repeated root can introduce
+ $t\rho^t$ terms: a faster asymptotic rate is not a guarantee of monotone
+ finite-step loss.
 
 \subsubsection{Nesterov acceleration}\label{foundations:nesterov}
-Nesterov evaluates the gradient at a look-ahead point
-\cite{nesterov2004}.
+\paragraph{Background.} Nesterov evaluates the gradient at the momentum
+ look-ahead point rather than at the current point:
+ \begin{equation}
+ y_{t-1}=x_{t-1}+\beta v_{t-1},\quad
+ v_t=\beta v_{t-1}-\eta\nabla f(y_{t-1}),\quad
+ x_t=x_{t-1}+v_t.\label{eq:nesterov}
+ \end{equation}
+ This is the velocity convention in the shared adapter interface. On a
+ quadratic, $\nabla f(y_{t-1})=Hy_{t-1}$ makes the look-ahead update
+ analytically explicit. Nesterov is distinct from the heavy-ball update in
+ Eq.~\eqref{eq:hb}, and its performance depends on the tuning and objective
+ assumptions \cite{nesterov2004}.
 
 \subsubsection{AdaGrad}\label{foundations:adagrad}
 AdaGrad (Adaptive Gradient) addresses the same imbalance as RMSProp in
@@ -210,7 +237,16 @@ sizes permanently smaller than Adam's.
 The Hessian spectrum controls the conditioning of the positive-definite
 quadratic \cite{boyd2004} and the modal rates of the fixed-step
 methods \cite{lessard2016}.
-\draftprompt{Describe the gradient and the gradient context for the stochastic wrapper.}
+
+\paragraph{Exact reference landscape.} We use
+ $f(x)=\frac12x^\top Hx$ with symmetric $H$, $\nabla f(x)=Hx$ and
+ $\nabla^2f(x)=H$. For $H\succ0$, $x^*=0$ and the extremal eigenvalues
+ $\mu,L$ define the condition number $\kappa=L/\mu$. Rotating to the
+ eigenbasis reduces GD and heavy-ball to independent scalar recurrences,
+ allowing exact answers that do not depend on a candidate optimizer's code.
+ The registered stochastic quadratic for P19 reuses the same $H$ and adds
+ zero-mean gradient noise; its covariance is owned by Package E.
+
 \subsubsection{Rosenbrock}\label{foundations:rosenbrock}
 The benchmark uses Rosenbrock's two-dimensional curved-valley function
 \cite{rosenbrock1960}, a standard hard test because its minimizer is known

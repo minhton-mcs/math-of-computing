@@ -2,13 +2,56 @@
 \section{Experimental Results}\label{sec:results}
 \draftprompt{Summarize pass rates for regular and adversarial cases, invariant totals and difficulty spread in one table. For each anchor report the prediction, measurement or checker evidence, tolerance, seed and artifact. Replace pending with PASS or FAIL from the required checks.}
 \subsection{Optimal gradient descent}\label{result:p01}
-\anchorverdict{} \draftprompt{Compare the predicted and measured contraction with the one-percent criterion. Add a worked instance. See Section~\ref{design:p01} for the reference.}
+\textbf{PASS (repository verified, 22 December 2026).}
+The saved local P01 experiment (seed 0) uses $\mu=1$, $L=20$ and
+$\eta^*=2/21=0.0952381$, predicting $\rho^*=19/21=0.9047619$.
+The quadratic loss drops from $0.182421$ to $1.109664\times10^{-6}$ after
+60 steps (Figure~\ref{fig:loc-p01}). This demonstrates convergence; the
+one-step eigenspace check, not the loss trace, certifies the parameter rate.
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{.485\linewidth}
+\centering\includegraphics[width=\linewidth]{assets/loc-p01-loss.png}
+\caption{Local P01 seed-0 GD loss. Source: PACKAGE\_A\_\allowbreak EXPERIMENTS\_\allowbreak LOCAL.json.}
+\label{fig:loc-p01}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\linewidth}
+\centering\includegraphics[width=\linewidth]{assets/loc-p02-loss.png}
+\caption{Local P02 seed-0 loss traces, identical initial point, log scale.}
+\label{fig:loc-p02}
+\end{minipage}
+\end{figure}
+The mandatory $\kappa=10^6$ and $\mu=0$ cases are addressed by the
+analytic checker (Section~\ref{design:p01}).
+
 \subsection{Optimal heavy-ball}\label{result:p02}
-\anchorverdict{} \draftprompt{Compare the spectral rate with the finite-time transient. See Section~\ref{design:p02} for the reference.}
+\textbf{PASS (repository verified, 22 December 2026).}
+For the saved local seed-0 comparison with $\mu=1$, $L=100$, the exact
+asymptotic factors are $\rho_{GD}=99/101\approx0.980198$ and
+$\rho_{HB}=9/11\approx0.818182$. At step 10 the recorded GD and heavy-ball
+losses are $0.590201$ and $5.803214$; by step 80 they are $0.0358868$ and
+$2.129264\times10^{-10}$. Initial momentum overshoot is therefore
+compatible with the smaller asymptotic spectral rate (Figure~\ref{fig:loc-p02}).
+
 \subsection{GD divergence threshold}\label{result:p03}
-\anchorverdict{} \draftprompt{Show growth, boundary oscillation and a missing top component. See Section~\ref{design:p03} for the reference.}
+\textbf{PASS (repository verified, 22 December 2026).}
+The checker evaluates the exact $2/L$ threshold and 20 independent modal
+updates for each of 50 regular seeds and two adversarial cases. At the
+boundary the top component alternates with constant magnitude; above it
+an excited mode grows, while an unexcited top mode stays zero. No separate
+P03 experiment trace is included in the supplied local experiment artifact.
+
 \subsection{Monotone decrease}\label{result:p04}
-\anchorverdict{} \draftprompt{Report the sufficient-decrease inequality and its slack. See Section~\ref{design:p04} for the reference.}
+\textbf{PASS (repository verified, 22 December 2026).}
+The checker verifies Eq.~\eqref{eq:p04-descent} and the exact quadratic
+identity on 50 regular seeds and two adversarial cases. It also handles
+$1/L<\eta<2/L$ without the incorrect claim that loss must increase once
+the more restrictive sufficient-decrease premise fails. There is no separate
+P04 trajectory plot in the saved local experiment artifact.
+
+% Provenance: master docs/problems/P01-P04.md (verified 22 Dec 2026);
+% local results/PACKAGE_A_EXPERIMENTS_LOCAL.json (P01/P02 only).
+
 \subsection{SGD stationary covariance}\label{result:p19}
 \paragraph{Experiment setup.} To check the floor in practice, the registered
 SGD adapter runs on the stochastic quadratic from Section~\ref{design:p19} for
